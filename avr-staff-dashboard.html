@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCO Nexus | AVR Staff Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <style>
+        :root {
+            --navy: #1A2B6B;
+            --accent-blue: #2B5BE6;
+            --accent-green: #10B981;
+            --gold: #F5A623;
+            --bg-white: #FFFFFF;
+            --bg-offwhite: #F8FAFF;
+            --muted: #64748B;
+            --border: #E2EAF4;
+            --red: #EF4444;
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --sidebar-width: 260px;
+
+            /* Campus Accent default */
+            --campus-accent: var(--accent-blue);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-offwhite);
+            color: var(--navy);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--navy);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            color: var(--navy);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            line-height: 1.1;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .logo-title span {
+            font-family: var(--font-heading);
+            color: var(--gold);
+        }
+
+        .campus-badge-sidebar {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--campus-accent);
+            letter-spacing: 0.5px;
+        }
+
+        .user-block {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .user-info .name {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .user-info .role {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav li:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-nav li.active {
+            color: white;
+            background: rgba(37, 99, 235, 0.15);
+            border-left-color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .sidebar-nav li svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.8;
+        }
+
+        .sidebar-nav li.active svg {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .top-header {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 50;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .bell-icon {
+            position: relative;
+            cursor: pointer;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        .bell-icon:hover {
+            color: var(--navy);
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--red);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .header-profile .avatar-sm {
+            width: 32px;
+            height: 32px;
+            font-size: 0.8rem;
+            background: var(--accent-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .header-profile span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Page Content */
+        .page-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards & Grids */
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            height: calc(100vh - 180px);
+        }
+
+        .queue-list {
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .detail-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+        }
+
+        .queue-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid var(--gold);
+        }
+
+        .queue-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .queue-item.active {
+            border-color: var(--accent-blue);
+            background: var(--bg-offwhite);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .summary-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .summary-val {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .val-blue {
+            color: var(--accent-blue);
+        }
+
+        .val-amber {
+            color: var(--gold);
+        }
+
+        .val-green {
+            color: var(--accent-green);
+        }
+
+        .val-red {
+            color: var(--red);
+        }
+
+        /* Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid var(--border);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-offwhite);
+        }
+
+        /* Badges & Buttons */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: rgba(245, 166, 35, 0.15);
+            color: #d97706;
+        }
+
+        .status-approved {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--red);
+        }
+
+        .status-maintenance {
+            background: var(--border);
+            color: var(--muted);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .dot-green {
+            background: var(--accent-green);
+        }
+
+        .dot-amber {
+            background: var(--gold);
+        }
+
+        .dot-red {
+            background: var(--red);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--navy);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-offwhite);
+            border-color: var(--muted);
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-success {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--gold);
+            color: white;
+        }
+
+        .btn-icon {
+            padding: 0.35rem;
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-icon:hover {
+            background: var(--border);
+            color: var(--navy);
+        }
+
+        /* Custom Campus Banner */
+        .campus-banner {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            background: var(--campus-accent);
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            list-style: none;
+            position: relative;
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        .activity-feed::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .activity-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: -1.4rem;
+            top: 0.25rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 2px solid white;
+        }
+
+        .act-msg {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .act-time {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* Filter Bar & Tabs */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .form-control {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .search-box {
+            flex-grow: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding-left: 2.5rem;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 0;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--accent-blue);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-blue);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        /* Chart */
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(11, 32, 69, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .form-control-full {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: var(--bg-offwhite);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            align-items: flex-start;
+            font-size: 0.9rem;
+        }
+
+        .check-item input[type="checkbox"] {
+            margin-top: 4px;
+            accent-color: var(--accent-blue);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            background: white;
+            border-left: 4px solid var(--accent-blue);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+
+            .grid-layout,
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                height: auto;
+            }
+
+            .queue-list {
+                overflow-y: visible;
+                margin-bottom: 1.5rem;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                height: 100vh;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                width: 100%;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .grid-4,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">
+                    <div class="logo-title">SCO <span>Nexus</span></div>
+                </div>
+            </div>
+            <div class="campus-badge-sidebar" id="sidebarCampusBadge">📍 Loading...</div>
+        </div>
+
+        <div class="user-block">
+            <div class="avatar" id="sidebarAvatar">AS</div>
+            <div class="user-info">
+                <div class="name">AVR Staff</div>
+                <div class="role" id="sidebarRoleBadge">Loading...</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li id="nav-overview" class="active" onclick="navigate('overview', 'Dashboard Overview')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg> Overview
+                </li>
+                <li id="nav-requests" onclick="navigate('requests', 'Booking Requests')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg> Booking Requests
+                </li>
+                <li id="nav-verify" onclick="navigate('verify', 'Verification Queue')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <circle cx="12" cy="13" r="3"></circle>
+                        <line x1="14.5" y1="15.5" x2="16.5" y2="17.5"></line>
+                    </svg> Verification Queue <span id="verif-badge"
+                        style="background:var(--gold); color:white; font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:10px; margin-left:auto;">4</span>
+                </li>
+                <li id="nav-inventory" onclick="navigate('inventory', 'Venue & Equipment')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <path d="M9 22v-4h6v4"></path>
+                    </svg> Venue & Equipment
+                </li>
+                <li id="nav-reports" onclick="navigate('reports', 'Daily Reports')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg> Daily Reports
+                </li>
+                <li id="nav-notifications" onclick="navigate('notifications', 'Notifications')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg> Notifications
+                </li>
+            </ul>
+        </nav>
+
+        <div class="logout-btn" onclick="logout()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg> Logout
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div style="display:flex; align-items:center; gap:1rem;">
+                <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <h2 class="page-title" id="page-title">Dashboard Overview</h2>
+            </div>
+
+            <div class="header-actions">
+                <div class="bell-icon" onclick="navigate('notifications', 'Notifications')">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <div class="badge-count" id="notifBadge">2</div>
+                </div>
+                <div class="header-profile"
+                    onclick="document.getElementById('profile-dropdown').classList.toggle('active')">
+                    <div class="avatar-sm">AS</div>
+                    <span id="headerName">AVR Staff · Campus</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Page Content -->
+        <div class="page-container">
+
+            <!-- 1. OVERVIEW -->
+            <section id="sec-overview" class="page-section active">
+
+                <div class="campus-banner" id="overviewBanner">
+                    <div>
+                        <h2 id="bannerTitle" style="margin-bottom:0.25rem;">AVR X — Campus</h2>
+                        <p id="bannerSub" style="opacity:0.9; font-size:0.9rem;">Department / Location</p>
+                    </div>
+                    <div
+                        style="background:rgba(255,255,255,0.2); padding:0.5rem 1rem; border-radius:8px; font-weight:bold;">
+                        AVR Staff Operations
+                    </div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="card summary-card">
+                        <div class="summary-val val-blue">6</div>
+                        <div class="summary-label">New Requests Today</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-amber">4</div>
+                        <div class="summary-label">Pending Verification</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-green">8</div>
+                        <div class="summary-label">Verified Today</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-red">2</div>
+                        <div class="summary-label">Equipment Overdue</div>
+                    </div>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Today's Queue -->
+                    <div class="card">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h3>Today's Booking Queue</h3>
+                            <button class="btn btn-outline btn-sm" onclick="navigate('verify', 'Verification Queue')">Go
+                                to Queue</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ref No.</th>
+                                        <th>Name</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>VR-042</td>
+                                        <td>Juan Dela Cruz</td>
+                                        <td>10:00 AM</td>
+                                        <td><span class="status-badge status-pending"
+                                                style="color:var(--gold); background:rgba(245,166,35,0.15);">Pending
+                                                Verif</span></td>
+                                        <td>
+                                            <button class="btn-icon" onclick="navigate('verify', 'Verification Queue')"
+                                                title="Verify">🔍</button>
+                                            <button class="btn-icon" onclick="openBookingModal('VR-042')">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-101</td>
+                                        <td>Dr. Rizal</td>
+                                        <td>1:00 PM</td>
+                                        <td><span class="status-badge status-pending"
+                                                style="color:var(--gold); background:rgba(245,166,35,0.15);">Pending
+                                                Verif</span></td>
+                                        <td>
+                                            <button class="btn-icon" onclick="navigate('verify', 'Verification Queue')"
+                                                title="Verify">🔍</button>
+                                            <button class="btn-icon" onclick="openBookingModal('EQ-101')">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>VR-099</td>
+                                        <td>CITE Org</td>
+                                        <td>3:00 PM</td>
+                                        <td><span class="status-badge status-pending"
+                                                style="color:var(--accent-blue); background:rgba(37,99,235,0.15);">Pending
+                                                Approval</span></td>
+                                        <td><button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('VR-099')">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Eq Strip -->
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Equipment Pulse</h3>
+                        <div id="eqPulseList"
+                            style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.85rem;">
+                            <!-- Filled via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. BOOKING REQUESTS -->
+            <section id="sec-requests" class="page-section">
+                <div class="card">
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" class="form-control" placeholder="Search incoming requests...">
+                        </div>
+                        <select class="form-control">
+                            <option>All Types</option>
+                            <option>Venue</option>
+                            <option>Equipment</option>
+                        </select>
+                        <select class="form-control">
+                            <option>All Statuses</option>
+                            <option>Pending Verification</option>
+                            <option>Pending Approval</option>
+                            <option>Approved</option>
+                        </select>
+                        <select class="form-control">
+                            <option>All Users</option>
+                            <option>Student</option>
+                            <option>Faculty</option>
+                            <option>External</option>
+                        </select>
+                        <input type="date" class="form-control">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking No.</th>
+                                    <th>Filer</th>
+                                    <th>User Type</th>
+                                    <th>Type</th>
+                                    <th>Date Filed</th>
+                                    <th>Scheduled Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>VR-20250517-042</td>
+                                    <td>Juan Dela Cruz</td>
+                                    <td>Student</td>
+                                    <td>Venue</td>
+                                    <td>May 17</td>
+                                    <td>May 19, 2025</td>
+                                    <td><span class="status-badge status-pending"
+                                            style="color:var(--gold); background:rgba(245,166,35,0.15);">Pending
+                                            Verif</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('VR-20250517-042', 'pending')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>EQ-20250516-101</td>
+                                    <td>Maria Clara</td>
+                                    <td>Faculty</td>
+                                    <td>Equipment</td>
+                                    <td>May 16</td>
+                                    <td>May 18, 2025</td>
+                                    <td><span class="status-badge status-pending"
+                                            style="color:var(--accent-blue); background:rgba(37,99,235,0.15);">Pending
+                                            Appr</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('EQ-20250516-101', 'forwarded')">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>EQ-20250515-099</td>
+                                    <td>Dr. Jose Rizal</td>
+                                    <td>Faculty</td>
+                                    <td>Equipment</td>
+                                    <td>May 15</td>
+                                    <td>May 17, 2025</td>
+                                    <td><span class="status-badge status-approved">Approved</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('EQ-20250515-099', 'approved')">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. VERIFICATION QUEUE -->
+            <section id="sec-verify" class="page-section">
+                <div class="two-column">
+                    <!-- Left: Queue -->
+                    <div class="queue-list">
+                        <div class="queue-item active" onclick="loadVerifyDetails('VR-20250517-042', this)">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                <strong>VR-20250517-042</strong>
+                                <span style="font-size:0.75rem; color:var(--muted);">10 mins ago</span>
+                            </div>
+                            <p style="font-size:0.9rem; margin-bottom:0.25rem;">Juan Dela Cruz</p>
+                            <p style="font-size:0.8rem; color:var(--muted);">Asset: <span class="vf-asset-name">AVR
+                                    Room</span></p>
+                        </div>
+                        <div class="queue-item" onclick="loadVerifyDetails('EQ-20250517-043', this)">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                <strong>EQ-20250517-043</strong>
+                                <span style="font-size:0.75rem; color:var(--muted);">1 hour ago</span>
+                            </div>
+                            <p style="font-size:0.9rem; margin-bottom:0.25rem;">Student Council</p>
+                            <p style="font-size:0.8rem; color:var(--muted);">Asset: Sound System</p>
+                        </div>
+                        <div class="queue-item" onclick="loadVerifyDetails('VR-20250516-012', this)">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                <strong>VR-20250516-012</strong>
+                                <span style="font-size:0.75rem; color:var(--muted);">2 hours ago</span>
+                            </div>
+                            <p style="font-size:0.9rem; margin-bottom:0.25rem;">CITE Faculty</p>
+                            <p style="font-size:0.8rem; color:var(--muted);">Asset: <span class="vf-asset-name">AVR
+                                    Room</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Details -->
+                    <div class="detail-panel" id="verifyPanel">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h2 style="font-size:1.4rem;">Verify Request</h2>
+                            <span class="status-badge status-pending"
+                                style="color:var(--gold); background:rgba(245,166,35,0.15);">Pending Verification</span>
+                        </div>
+
+                        <div style="font-family:monospace; color:var(--navy); font-weight:bold; margin-bottom:1rem; font-size:1.1rem;"
+                            id="vfRef">VR-20250517-042</div>
+
+                        <div class="grid-2"
+                            style="font-size:0.85rem; margin-bottom:1.5rem; background:var(--bg-offwhite); padding:1rem; border-radius:8px; border:1px solid var(--border);">
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">Filer Name</span><span
+                                    id="vfName">Juan Dela Cruz</span></div>
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">User Type</span>Student</div>
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">Schedule</span>May 19, 10:00 AM
+                            </div>
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">Asset</span><span
+                                    id="vfAssetDetail">AVR Room</span></div>
+                        </div>
+
+                        <div class="checklist" style="background:transparent; padding:0; border:none;">
+                            <h4
+                                style="margin-bottom:1rem; color:var(--navy); border-bottom:1px solid var(--border); padding-bottom:0.5rem;">
+                                Verification Checklist</h4>
+                            <div id="vfChecklistContainer">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:2rem;">
+                            <button class="btn btn-primary" onclick="processVerify('forward')"
+                                style="width:100%; padding:0.85rem;">Verify & Forward to AVR Head</button>
+                            <div style="display:flex; gap:0.75rem;">
+                                <button class="btn btn-warning" onclick="processVerify('flag')" style="flex:1;">Flag
+                                    Issue</button>
+                                <button class="btn btn-outline" onclick="openNotifyModal()" style="flex:1;">Notify
+                                    Booker</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. VENUE & EQUIPMENT (OPERATIONS) -->
+            <section id="sec-inventory" class="page-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('inv', 'avr')">AVR Room</div>
+                    <div class="tab" onclick="switchTab('inv', 'eq')">Equipment</div>
+                </div>
+
+                <!-- Tab: AVR Room -->
+                <div id="tab-inv-avr" class="tab-content active">
+                    <div class="grid-layout">
+                        <div class="card">
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem;">
+                                <div>
+                                    <h2 id="invRoomName" style="color:var(--navy);">AVR X — Campus</h2>
+                                    <p id="invRoomLoc" style="color:var(--muted); font-size:0.9rem;">Location</p>
+                                </div>
+                                <span class="status-badge status-approved" id="invRoomStatusBadge"
+                                    style="font-size:0.9rem; padding:0.5rem 1rem;">Available</span>
+                            </div>
+                            <div style="display:flex; gap:1rem; margin-bottom:1.5rem;">
+                                <button class="btn btn-primary" onclick="updateRoomStatus('In Use')">Release Room (In
+                                    Use)</button>
+                                <button class="btn btn-outline" onclick="updateRoomStatus('Available')">Close Room
+                                    (Returned)</button>
+                            </div>
+                            <div
+                                style="height:250px; background:var(--bg-offwhite); border:1px solid var(--border); border-radius:8px; display:flex; justify-content:center; align-items:center; color:var(--muted);">
+                                [Weekly Calendar View - Read Only for Staff]
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 style="margin-bottom:1rem;">Room Info</h3>
+                            <ul style="list-style:none; font-size:0.9rem; line-height:2;">
+                                <li><strong>Capacity:</strong> <span id="invRoomCap">-- pax</span></li>
+                                <li><strong>Campus:</strong> <span id="invRoomCampus">--</span></li>
+                                <li><strong style="color:var(--red);">Note:</strong> Room status lock/maintenance
+                                    overrides are managed by AVR Head.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Equipment -->
+                <div id="tab-inv-eq" class="tab-content">
+                    <div class="card">
+                        <h3>Equipment Handout Operations</h3>
+                        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem;">Release equipment to
+                            borrowers or confirm returns.</p>
+
+                        <div class="table-container">
+                            <table id="invEqTable">
+                                <thead>
+                                    <tr>
+                                        <th>Equipment Name</th>
+                                        <th>Category</th>
+                                        <th>Total</th>
+                                        <th>Avail</th>
+                                        <th>In Use</th>
+                                        <th>Damaged</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Staff Activity Log</h3>
+                        <ul class="activity-feed">
+                            <li class="activity-item">
+                                <div class="act-msg">Microphone released to VR-042 (Juan Dela Cruz).</div>
+                                <div class="act-time">10 mins ago</div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="act-msg">Projector returned from EQ-090. Condition: Good.</div>
+                                <div class="act-time">2 hours ago</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. DAILY REPORTS -->
+            <section id="sec-reports" class="page-section">
+                <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; align-items:center;">
+                    <h2 style="color:var(--navy);">Today's Operational Summary</h2>
+                    <button class="btn btn-primary" onclick="window.print()">Print Daily Report</button>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Today's Booking Completions</h3>
+                        <div class="table-container">
+                            <table style="font-size:0.85rem;">
+                                <thead>
+                                    <tr>
+                                        <th>Ref</th>
+                                        <th>Asset</th>
+                                        <th>Status</th>
+                                        <th>Time Released</th>
+                                        <th>Time Returned</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>VR-042</td>
+                                        <td>AVR Room</td>
+                                        <td><span class="status-badge status-pending">In Progress</span></td>
+                                        <td>10:00 AM</td>
+                                        <td>--</td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-090</td>
+                                        <td>Projector</td>
+                                        <td><span class="status-badge status-approved">Completed</span></td>
+                                        <td>08:00 AM</td>
+                                        <td>11:30 AM</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Weekly Booking Count</h3>
+                        <div class="chart-container" style="height:180px;"><canvas id="chartWeekly"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom:1rem;">Incident Log (Damage/Overdue)</h3>
+                    <div class="table-container">
+                        <table style="font-size:0.85rem;">
+                            <thead>
+                                <tr>
+                                    <th>Ref / Item</th>
+                                    <th>Issue Type</th>
+                                    <th>Reported By</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EQ-088 (Microphone)</td>
+                                    <td><span style="color:var(--red);">Damaged (cable issue)</span></td>
+                                    <td>AVR Staff</td>
+                                    <td>Yesterday, 4:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <td>EQ-100 (Tripod)</td>
+                                    <td><span style="color:var(--gold);">Overdue (> 2 hrs)</span></td>
+                                    <td>System</td>
+                                    <td>Today, 2:00 PM</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. NOTIFICATIONS -->
+            <section id="sec-notifications" class="page-section">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                        <h3>All Notifications</h3>
+                        <button class="btn btn-outline btn-sm"
+                            onclick="showToast('Cleared', 'All notifications marked as read.')">Mark All as
+                            Read</button>
+                    </div>
+                    <div style="display:flex; flex-direction:column;">
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-offwhite);">
+                            <div style="color:var(--accent-blue);"><svg width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">New Request Submitted</p>
+                                <p style="font-size:0.85rem; color:var(--muted);">VR-20250517-042 requires verification.
+                                </p>
+                                <p style="font-size:0.75rem; color:var(--muted); margin-top:0.25rem;">Just now</p>
+                            </div>
+                        </div>
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-offwhite);">
+                            <div style="color:var(--gold);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                                    </path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">Reminder: Booking Ends Soon</p>
+                                <p style="font-size:0.85rem; color:var(--muted);">VR-042 concludes in 15 minutes.</p>
+                                <p style="font-size:0.75rem; color:var(--muted); margin-top:0.25rem;">5 mins ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+
+    <!-- Notify Booker Modal -->
+    <div class="modal-overlay" id="notifyModal">
+        <div class="modal-card" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeModal('notifyModal')">&times;</button>
+            <h2 style="margin-bottom:1rem;">Notify Booker</h2>
+            <div class="form-group">
+                <label class="form-label">Message Template</label>
+                <textarea class="form-control-full" rows="5">Dear Juan Dela Cruz,
+
+Regarding your booking request (VR-20250517-042), we need additional information before we can proceed with verification.
+
+Please ensure the adviser signature is attached on the second page.
+
+Regards,
+AVR Staff</textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="sendNotification()">Send Notification</button>
+        </div>
+    </div>
+
+    <!-- View Modal (Read Only Slip) -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+            <h2 style="margin-bottom:0.5rem;">Booking Preview</h2>
+            <div style="font-family:monospace; color:var(--muted); margin-bottom:1.5rem;" id="modalRef">--</div>
+
+            <div class="grid-2" style="margin-bottom:1.5rem; font-size:0.9rem;">
+                <div><span class="form-label">Filer Name</span>Juan Dela Cruz</div>
+                <div><span class="form-label">User Type</span>Student</div>
+                <div><span class="form-label">Date of Usage</span>May 19, 2025</div>
+                <div><span class="form-label">Time</span>10:00 AM - 12:00 PM</div>
+                <div style="grid-column: span 2;"><span class="form-label">Asset Requested</span><span
+                        id="modalAsset">AVR Room</span></div>
+            </div>
+
+            <div
+                style="display:flex; justify-content:flex-end; gap:1rem; border-top:1px solid var(--border); padding-top:1.5rem;">
+                <button class="btn btn-outline" onclick="openNotifyModal()">Message Booker</button>
+                <button class="btn btn-primary" onclick="closeModal('bookingModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Damage Modal -->
+    <div class="modal-overlay" id="damageModal">
+        <div class="modal-card" style="max-width:500px;">
+            <button class="modal-close" onclick="closeModal('damageModal')">&times;</button>
+            <h2 style="margin-bottom:1rem; color:var(--red);">Report Equipment Damage</h2>
+            <div class="form-group">
+                <label class="form-label">Issue Description</label>
+                <textarea class="form-control-full" rows="3" placeholder="Describe the damage..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Reported By / Borrower</label>
+                <input type="text" class="form-control-full" placeholder="Name of borrower">
+            </div>
+            <p style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem;">Submitting this will flag the item as
+                Damaged and notify the AVR Head.</p>
+            <button class="btn btn-danger" style="width:100%;" onclick="submitDamage()">Mark as Damaged</button>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Session & Campus Logic
+        const urlParams = new URLSearchParams(window.location.search);
+        let urlCampus = urlParams.get('campus');
+
+        // Ensure role is avr-staff
+        if (sessionStorage.getItem('sco_role') !== 'staff' && sessionStorage.getItem('sco_role') !== 'avr-staff') { // Added 'staff' fallback in case
+            // If they aren't authorized at all, bounce them. I'll strictly enforce avr-staff since that's the explicit role.
+            if (sessionStorage.getItem('sco_role') !== 'avr-staff') {
+                window.location.href = 'staff-login.html';
+            }
+        }
+
+        // Determine Campus
+        let campus = sessionStorage.getItem('sco_campus');
+        if (urlCampus && ['morelos', 'main'].includes(urlCampus.toLowerCase())) {
+            campus = urlCampus.toLowerCase();
+            sessionStorage.setItem('sco_campus', campus);
+        } else if (!campus) {
+            campus = 'main'; // default fallback
+            sessionStorage.setItem('sco_campus', campus);
+        }
+
+        const isMorelos = campus === 'morelos';
+        const root = document.documentElement;
+        // Staff accent is always blue per requirements, but let's keep consistency with the badge.
+        // The prompt says "Same as AVR Head dashboard. Staff accent: #2B5BE6 blue." 
+        // We'll use blue primarily, but we can set the campus badge slightly different if needed. We'll stick to blue as instructed.
+        root.style.setProperty('--campus-accent', 'var(--accent-blue)');
+
+        // Data Config
+        const config = {
+            morelos: {
+                badgeName: "📍 Morelos Campus",
+                bannerTitle: "AVR 1 — Morelos Campus",
+                bannerSub: "Basic Education IMC",
+                capacity: "80 pax",
+                eqPulse: ["Microphone", "Portable Amp", "Speakers", "Projector", "Tripod", "Screen", "Cables", "Extensions"],
+                checklist: ["Form completely filled out", "Adviser/Coordinator signature present", "Submitted 3-5 days in advance", "No schedule conflict"],
+                equipmentData: [
+                    { name: "Microphone (Wired)", cat: "Audio", total: 5, avail: 3, use: 2, dmg: 0 },
+                    { name: "Microphone (Wireless)", cat: "Audio", total: 3, avail: 2, use: 1, dmg: 0 },
+                    { name: "Portable Amplifier", cat: "Audio", total: 2, avail: 2, use: 0, dmg: 0 },
+                    { name: "LCD Multimedia Projector", cat: "Visual", total: 4, avail: 1, use: 2, dmg: 1 }
+                ]
+            },
+            main: {
+                badgeName: "📍 Main Campus",
+                bannerTitle: "AVR 2 — Main Campus",
+                bannerSub: "AVR Office",
+                capacity: "150 pax",
+                eqPulse: ["Audio Mixer", "Mics", "Stage Speakers", "High-lumens Projector", "Motorized Screen", "Cables", "Power Strips"],
+                checklist: ["Letter of Intent attached", "Club Adviser + Dean signatures present", "No schedule conflict on master calendar", "VP Administration clearance if required"],
+                equipmentData: [
+                    { name: "Multi-channel Audio Mixer", cat: "Audio", total: 1, avail: 1, use: 0, dmg: 0 },
+                    { name: "Microphone (Wired)", cat: "Audio", total: 10, avail: 5, use: 4, dmg: 1 },
+                    { name: "Active Stage Speakers", cat: "Audio", total: 4, avail: 4, use: 0, dmg: 0 },
+                    { name: "High-lumens LCD Projector", cat: "Visual", total: 3, avail: 1, use: 2, dmg: 0 }
+                ]
+            }
+        };
+
+        const activeConfig = isMorelos ? config.morelos : config.main;
+
+        // Init DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('sidebarCampusBadge').textContent = activeConfig.badgeName;
+            document.getElementById('sidebarRoleBadge').textContent = isMorelos ? "Morelos Campus" : "Main Campus";
+            document.getElementById('headerName').textContent = `AVR Staff · ${isMorelos ? 'Morelos' : 'Main'} Campus`;
+
+            document.getElementById('bannerTitle').textContent = activeConfig.bannerTitle;
+            document.getElementById('bannerSub').textContent = activeConfig.bannerSub;
+            document.getElementById('invRoomName').textContent = activeConfig.bannerTitle;
+            document.getElementById('invRoomLoc').textContent = activeConfig.bannerSub;
+            document.getElementById('invRoomCap').textContent = activeConfig.capacity;
+            document.getElementById('invRoomCampus').textContent = isMorelos ? 'Morelos Campus' : 'Main Campus';
+
+            // Apply Asset names to Queue
+            document.querySelectorAll('.vf-asset-name').forEach(el => el.textContent = isMorelos ? 'AVR 1' : 'AVR 2');
+
+            // Eq Pulse
+            const pulseHTML = activeConfig.eqPulse.map(eq => {
+                const statusColor = Math.random() > 0.8 ? 'dot-red' : (Math.random() > 0.5 ? 'dot-amber' : 'dot-green');
+                const statusText = statusColor === 'dot-red' ? 'Damaged' : (statusColor === 'dot-amber' ? 'In Use' : 'Available');
+                return `<div><span class="status-dot ${statusColor}"></span>${eq} <span style="float:right; color:var(--muted);">${statusText}</span></div>`;
+            }).join('');
+            document.getElementById('eqPulseList').innerHTML = pulseHTML;
+
+            // Populate Eq Table (Staff actions only)
+            const tbody = document.querySelector('#invEqTable tbody');
+            activeConfig.equipmentData.forEach(eq => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${eq.name}</strong></td>
+                    <td>${eq.cat}</td>
+                    <td>${eq.total}</td>
+                    <td><span class="status-badge status-approved">${eq.avail}</span></td>
+                    <td><span class="status-badge status-pending">${eq.use}</span></td>
+                    <td><span class="status-badge ${eq.dmg > 0 ? 'status-rejected' : 'status-maintenance'}">${eq.dmg}</span></td>
+                    <td>
+                        <select class="form-control" style="padding:0.25rem; font-size:0.75rem;" onchange="handleEqAction(this)">
+                            <option>Action...</option><option>Release to Borrower</option><option>Confirm Return</option><option value="damage">Mark as Damaged</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Populate Verification Checklist
+            const vListHTML = activeConfig.checklist.map(item => `<label class="check-item"><input type="checkbox"> <span>${item}</span></label>`).join('');
+            document.getElementById('vfChecklistContainer').innerHTML = vListHTML;
+        });
+
+        // Global functions
+        function logout() { sessionStorage.clear(); window.location.href = 'staff-login.html'; }
+
+        function navigate(sectionId, title) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('sec-' + sectionId).classList.add('active');
+            document.querySelectorAll('.sidebar-nav li').forEach(el => el.classList.remove('active'));
+            document.getElementById('nav-' + sectionId).classList.add('active');
+            document.getElementById('page-title').textContent = title;
+            if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+
+            if (sectionId === 'reports' && !window.chartsInitialized) {
+                new Chart(document.getElementById('chartWeekly'), {
+                    type: 'bar',
+                    data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], datasets: [{ label: 'Bookings', data: [3, 5, 2, 8, 4], backgroundColor: '#2B5BE6' }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+                window.chartsInitialized = true;
+            }
+        }
+
+        function switchTab(group, tabId) {
+            const parentSection = event.target.closest('section');
+            parentSection.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+            parentSection.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${group}-${tabId}`).classList.add('active');
+        }
+
+        // Modals
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function openBookingModal(ref) {
+            document.getElementById('modalRef').textContent = ref;
+            document.getElementById('modalAsset').textContent = ref.startsWith('VR') ? (isMorelos ? 'AVR 1' : 'AVR 2') : 'Equipment Request';
+            openModal('bookingModal');
+        }
+
+        function openNotifyModal() {
+            if (document.getElementById('bookingModal').classList.contains('active')) closeModal('bookingModal');
+            openModal('notifyModal');
+        }
+
+        function sendNotification() {
+            closeModal('notifyModal');
+            showToast('Sent', '📧 Notification sent to booker.');
+        }
+
+        function loadVerifyDetails(ref, element) {
+            document.querySelectorAll('.queue-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('vfRef').textContent = ref;
+            document.getElementById('vfAssetDetail').textContent = ref.startsWith('VR') ? (isMorelos ? 'AVR 1' : 'AVR 2') : 'Equipment';
+            // Reset checkboxes
+            document.querySelectorAll('#vfChecklistContainer input').forEach(chk => chk.checked = false);
+        }
+
+        function processVerify(action) {
+            if (action === 'forward') {
+                showToast('Verified', 'Request verified and forwarded to AVR Head for final approval.');
+                // Simulate removal
+                const activeItem = document.querySelector('.queue-item.active');
+                if (activeItem) {
+                    activeItem.style.opacity = '0.5';
+                    setTimeout(() => activeItem.style.display = 'none', 500);
+                }
+            } else if (action === 'flag') {
+                const reason = prompt("Enter reason for flagging this request:");
+                if (reason) {
+                    showToast('Flagged', 'Request flagged and sent to AVR Head review.');
+                }
+            }
+            updateBadge();
+        }
+
+        function updateRoomStatus(status) {
+            const badge = document.getElementById('invRoomStatusBadge');
+            badge.textContent = status;
+            if (status === 'In Use') {
+                badge.className = 'status-badge status-pending';
+                showToast('Room Released', 'Room marked as occupied.');
+            } else {
+                badge.className = 'status-badge status-approved';
+                showToast('Room Closed', 'Room marked as vacant/returned.');
+            }
+        }
+
+        function handleEqAction(select) {
+            const val = select.value;
+            select.selectedIndex = 0; // reset
+            if (val === 'Action...') return;
+
+            if (val === 'Release to Borrower') {
+                const ref = prompt("Enter Booking Reference Number:");
+                if (ref) showToast('Released', `Equipment released for ${ref}.`);
+            } else if (val === 'Confirm Return') {
+                const condition = confirm("Is the equipment in Good condition? (Cancel to report damage)");
+                if (condition) {
+                    showToast('Returned', 'Equipment returned to available inventory.');
+                } else {
+                    openModal('damageModal');
+                }
+            } else if (val === 'damage') {
+                openModal('damageModal');
+            }
+        }
+
+        function submitDamage() {
+            closeModal('damageModal');
+            showToast('Reported', 'Incident reported to AVR Head and item marked as damaged.');
+        }
+
+        function updateBadge() {
+            const badge = document.getElementById('verif-badge');
+            const navBadge = document.getElementById('notifBadge');
+            let c = parseInt(badge.textContent);
+            if (c > 0) { badge.textContent = c - 1; navBadge.textContent = c - 1; }
+        }
+
+        function showToast(title, msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div style="background:rgba(37,99,235,0.1); color:var(--accent-blue); padding:0.5rem; border-radius:50%;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                <div><strong style="display:block; font-size:0.9rem; margin-bottom:0.15rem;">${title}</strong><span style="font-size:0.8rem; color:var(--muted);">${msg}</span></div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
+        }
+    </script>
+</body>
+
+</html>

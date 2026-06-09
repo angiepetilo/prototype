@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCO Nexus | Staff Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <style>
+:root {
+  --navy:          #1A2B6B;
+  --blue:          #2B5BE6;
+  --sky:           #5BB8F5;
+  --sky-light:     #EBF5FF;
+  --gold:          #F5A623;
+  --gold-light:    #FEF6E7;
+  --dark:          #1A1A2E;
+  --white:         #FFFFFF;
+  --page:          #F5F6FA;
+  --border:        #E2E8F0;
+  --border-focus:  #2B5BE6;
+  --text-h:        #1A1A2E;
+  --text-b:        #2D3748;
+  --text-m:        #718096;
+  --shadow-sm:     0 1px 3px rgba(26,26,46,0.08);
+  --shadow-md:     0 4px 12px rgba(26,26,46,0.10);
+  --shadow-lg:     0 8px 24px rgba(26,26,46,0.12);
+  --sidebar-bg:    #1A1A2E;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
+}
+
+    
+        
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-page);
+            color: var(--primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            color: var(--primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            line-height: 1.1;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .logo-title span {
+            font-family: var(--font-heading);
+            color: var(--accent);
+        }
+
+        .user-block {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary-mid);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .user-info .name {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .user-info .role {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 0.25rem;
+            display: inline-block;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav li:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-nav li.active {
+            color: white;
+            background: rgba(37, 99, 235, 0.15);
+            border-left-color: var(--primary-mid);
+            font-weight: 600;
+        }
+
+        .sidebar-nav li svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.8;
+        }
+
+        .sidebar-nav li.active svg {
+            opacity: 1;
+            color: var(--primary-mid);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .top-header {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 50;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .bell-icon {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .bell-icon:hover {
+            color: var(--primary);
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--red);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .header-profile .avatar-sm {
+            width: 32px;
+            height: 32px;
+            font-size: 0.8rem;
+            background: var(--primary-mid);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .header-profile span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Page Content */
+        .page-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards & Grids */
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            height: calc(100vh - 180px);
+        }
+
+        .queue-list {
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .detail-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+        }
+
+        .queue-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid var(--accent);
+        }
+
+        .queue-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .queue-item.active {
+            border-color: var(--primary-mid);
+            background: var(--bg-page);
+            border-left: 4px solid var(--primary-mid);
+        }
+
+        .summary-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .summary-val {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .val-blue {
+            color: var(--primary-mid);
+        }
+
+        .val-amber {
+            color: var(--accent);
+        }
+
+        .val-green {
+            color: var(--green);
+        }
+
+        .val-red {
+            color: var(--red);
+        }
+
+        /* Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid var(--border);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-page);
+        }
+
+        /* Badges & Buttons */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: rgba(245, 166, 35, 0.15);
+            color: #d97706;
+        }
+
+        .status-approved {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--red);
+        }
+
+        .status-maintenance {
+            background: var(--border);
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .dot-green {
+            background: var(--green);
+        }
+
+        .dot-blue {
+            background: var(--primary-mid);
+        }
+
+        .dot-amber {
+            background: var(--accent);
+        }
+
+        .dot-red {
+            background: var(--red);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-page);
+            border-color: var(--text-muted);
+        }
+
+        .btn-primary {
+            background: var(--primary-mid);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-icon {
+            padding: 0.35rem;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-icon:hover {
+            background: var(--border);
+            color: var(--primary);
+        }
+
+        /* Filter Bar & Tabs */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .form-control {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .search-box {
+            flex-grow: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding-left: 2.5rem;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 0;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary-mid);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-mid);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13,27,53,0.45);
+            ;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .form-control-full {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: var(--bg-page);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .check-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            align-items: flex-start;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .check-item input[type="checkbox"] {
+            margin-top: 4px;
+            accent-color: var(--primary-mid);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            background: white;
+            border-left: 4px solid var(--primary-mid);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Permit Modal Specific */
+        .permit-body {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .permit-body .row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .permit-body .col-label {
+            width: 150px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .permit-body .col-value {
+            flex-grow: 1;
+            font-weight: 500;
+        }
+
+        /* Eq Pulse specific */
+        .eq-mini-card {
+            background: var(--bg-page);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+
+            .grid-layout,
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                height: auto;
+            }
+
+            .queue-list {
+                overflow-y: visible;
+                margin-bottom: 1.5rem;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                height: 100vh;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                width: 100%;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .grid-4,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+
+
+</style>
+<style id="fsuu-force">
+
+/* PAGE */
+body { background: #F5F6FA !important; color: #2D3748 !important; }
+
+/* TOP BAR */
+.topbar {
+  background: #5BB8F5 !important;
+  color: #1A2B6B !important;
+}
+.topbar a, .topbar span, .topbar-left span {
+  color: #1A2B6B !important;
+}
+
+/* NAVBAR */
+nav, .nav-inner {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(26,26,46,0.06) !important;
+}
+.logo-text .sco   { color: #1A2B6B !important; font-weight: 700 !important; }
+.logo-text .nexus { color: #2B5BE6 !important; }
+.logo-text .sub   { color: #718096 !important; }
+.nav-links a      { color: #2D3748 !important; }
+.nav-links a:hover { background: #EBF5FF !important; color: #2B5BE6 !important; }
+.nav-links .btn-primary,
+a.btn-primary,
+button.btn-primary {
+  background: #2B5BE6 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+/* HERO — THIS IS THE MAIN FIX */
+.hero,
+section.hero,
+#hero,
+[class*="hero-section"] {
+  background: #1A2B6B !important;
+  background-color: #1A2B6B !important;
+  background-image: none !important;
+}
+.hero h1,
+.hero-left h1,
+.hero h1 * { color: #FFFFFF !important; opacity: 1 !important; }
+.hero h1 .accent,
+.hero .accent { color: #F5A623 !important; }
+.hero p,
+.hero-left p  { color: rgba(255,255,255,0.85) !important; opacity: 1 !important; }
+.hero-badge   {
+  color: rgba(255,255,255,0.92) !important;
+  background: rgba(91,184,245,0.18) !important;
+  border-color: rgba(91,184,245,0.35) !important;
+  opacity: 1 !important;
+}
+.hero-badge .dot { background: #F5A623 !important; }
+.hero-card {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+}
+.hero-card h3,
+.avr-name    { color: rgba(255,255,255,0.92) !important; }
+.btn-hero-primary {
+  background: #F5A623 !important;
+  color: #1A2B6B !important;
+}
+.btn-hero-outline {
+  background: transparent !important;
+  border: 1.5px solid rgba(255,255,255,0.40) !important;
+  color: #FFFFFF !important;
+}
+
+/* STATS STRIP */
+.stats-strip { background: #FFFFFF !important; border-color: #E2E8F0 !important; }
+.stat-num    { color: #1A2B6B !important; opacity: 1 !important; }
+.stat-num span { color: #2B5BE6 !important; }
+.stat-label  { color: #718096 !important; }
+
+/* FEATURES */
+.features    { background: #FFFFFF !important; }
+.feature-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  opacity: 1 !important;
+}
+.feature-card.featured { background: #1A2B6B !important; }
+.feat-icon   { background: #EBF5FF !important; }
+.feat-icon svg { fill: #2B5BE6 !important; }
+.feature-card h3 { color: #1A1A2E !important; }
+.feature-card p  { color: #718096 !important; }
+.feature-card.featured h3 { color: #FFFFFF !important; }
+.feature-card.featured p  { color: rgba(255,255,255,0.70) !important; }
+
+/* SECTION TAGS */
+.section-tag {
+  background: #EBF5FF !important;
+  color: #1A56B0 !important;
+}
+.section-header h2 { color: #1A2B6B !important; }
+.section-header p  { color: #718096 !important; }
+
+/* HOW IT WORKS */
+.how { background: #F5F6FA !important; }
+.step-num {
+  background: #1A2B6B !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+.step h4 { color: #1A1A2E !important; }
+.step p  { color: #718096 !important; }
+
+/* WHO CAN USE */
+.user-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E2E8F0 !important;
+  opacity: 1 !important;
+}
+.user-card h3 { color: #1A1A2E !important; }
+.user-card p  { color: #718096 !important; }
+
+/* CTA BANNER */
+.cta-banner {
+  background: #1A2B6B !important;
+  background-image: none !important;
+}
+.cta-banner h2 { color: #FFFFFF !important; }
+.cta-banner p  { color: rgba(255,255,255,0.72) !important; }
+.cta-btn {
+  background: #F5A623 !important;
+  color: #1A2B6B !important;
+}
+
+/* FOOTER */
+footer { background: #1A1A2E !important; }
+footer h4 { color: #FFFFFF !important; }
+footer ul li a { color: rgba(255,255,255,0.55) !important; }
+footer ul li a:hover { color: #5BB8F5 !important; }
+.footer-bottom { color: rgba(255,255,255,0.30) !important; }
+
+/* LOGIN PAGE */
+body.login-page,
+.login-bg { background: #F5F6FA !important; }
+.login-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-top: 6px solid #1A2B6B !important;
+}
+.login-card h2 { color: #1A1A2E !important; }
+.role-pill.active,
+.role-pill.selected { background: #1A2B6B !important; color: #FFFFFF !important; }
+.campus-pill.active,
+.campus-pill.selected { background: #2B5BE6 !important; color: #FFFFFF !important; }
+.btn-signin,
+button[type="submit"] {
+  background: #2B5BE6 !important;
+  color: #FFFFFF !important;
+  border-radius: 999px !important;
+}
+
+/* SIDEBAR */
+.sidebar,
+aside,
+[class*="sidebar"] {
+  background: #1A1A2E !important;
+  background-image: none !important;
+}
+.sidebar .logo-text .nexus { color: #5BB8F5 !important; }
+.sidebar .nav-link         { color: rgba(255,255,255,0.72) !important; }
+.sidebar .nav-link:hover   { background: rgba(255,255,255,0.08) !important; }
+.sidebar .nav-link.active  {
+  background: rgba(91,184,245,0.15) !important;
+  border-left: 3px solid #5BB8F5 !important;
+  color: #FFFFFF !important;
+}
+
+/* DASHBOARD HEADER */
+.dash-header,
+.header-bar,
+.top-header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+/* DASHBOARD CARDS */
+.summary-card,
+.stat-card,
+[class*="summary-card"],
+[class*="stat-card"] {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  opacity: 1 !important;
+}
+
+/* TABLES */
+.table-container,
+[class*="table-wrap"] {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+/* STATUS BADGES */
+.badge-available { background: #F0FFF4 !important; color: #276749 !important; }
+.badge-booked    { background: #FFF5F5 !important; color: #C53030 !important; }
+.badge-reserved  { background: #EBF8FF !important; color: #2C5282 !important; }
+.badge-pending   { background: #FFFBEB !important; color: #975A16 !important; }
+
+/* BOOKING HUB */
+.hero-section,
+.page-hero { background: #F5F6FA !important; }
+.choice-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E2E8F0 !important;
+  opacity: 1 !important;
+}
+
+/* REMOVE ALL REMAINING GRADIENTS SITE-WIDE */
+[style*="linear-gradient"] {
+  background-image: none !important;
+}
+
+</style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">
+                    <div class="logo-title">SCO <span>Nexus</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-block">
+            <div class="avatar" id="sidebarAvatar">ST</div>
+            <div class="user-info">
+                <div class="name">SCO Staff</div>
+                <div class="role">Staff</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li id="nav-overview" class="active" onclick="navigate('overview', 'Dashboard Overview')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg> Overview
+                </li>
+                <li id="nav-requests" onclick="navigate('requests', 'Studio Booking Requests')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg> Booking Requests
+                </li>
+                <li id="nav-process" onclick="navigate('process', 'Process Approvals')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg> Process Approvals
+                </li>
+                <li id="nav-inventory" onclick="navigate('inventory', 'Venue & Equipment (Studio)')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg> Venue & Equipment
+                </li>
+                <li id="nav-reports" onclick="navigate('reports', 'Reports')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg> Reports
+                </li>
+                <li id="nav-notifications" onclick="navigate('notifications', 'Notifications')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg> Notifications
+                </li>
+            </ul>
+        </nav>
+
+        <div class="logout-btn" onclick="logout()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg> Logout
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div style="display:flex; align-items:center; gap:1rem;">
+                <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <h2 class="page-title" id="page-title">Dashboard Overview</h2>
+            </div>
+
+            <div class="header-actions">
+                <div class="bell-icon" onclick="navigate('notifications', 'Notifications')">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <div class="badge-count" id="notifBadge">3</div>
+                </div>
+                <div class="header-profile"
+                    onclick="document.getElementById('profile-dropdown').classList.toggle('active')">
+                    <div class="avatar-sm">ST</div>
+                    <span>SCO Staff</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Page Content -->
+        <div class="page-container">
+
+            <!-- 1. OVERVIEW -->
+            <section id="sec-overview" class="page-section active">
+
+                <div class="grid-4">
+                    <div class="card summary-card">
+                        <div class="summary-val val-blue">4</div>
+                        <div class="summary-label">New Studio Requests</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-amber" id="awaitingCount">3</div>
+                        <div class="summary-label">Awaiting Processing</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-green">6</div>
+                        <div class="summary-label">Processed Today</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-red">1</div>
+                        <div class="summary-label">Equipment Overdue</div>
+                    </div>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Today's Queue -->
+                    <div class="card">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h3>Today's Studio Booking Queue</h3>
+                            <button class="btn btn-outline btn-sm" onclick="navigate('process', 'Process Approvals')">Go
+                                to Processing</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Booking No.</th>
+                                        <th>Name</th>
+                                        <th>Purpose</th>
+                                        <th>Time Slot</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr id="qRow1">
+                                        <td>WS-20250517-001</td>
+                                        <td>Juan Dela Cruz</td>
+                                        <td>Podcast Recording</td>
+                                        <td>10:00 AM</td>
+                                        <td>
+                                            <button class="btn-icon" style="color:var(--green);"
+                                                onclick="quickApprove('qRow1')" title="Approve">✅</button>
+                                            <button class="btn-icon" style="color:var(--red);"
+                                                onclick="quickReject('qRow1')" title="Reject">❌</button>
+                                            <button class="btn-icon" onclick="openPermitModal('WS-20250517-001')"
+                                                title="View">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr id="qRow2">
+                                        <td>WS-20250517-002</td>
+                                        <td>Maria Clara</td>
+                                        <td>Faculty Webinar</td>
+                                        <td>1:00 PM</td>
+                                        <td>
+                                            <button class="btn-icon" style="color:var(--green);"
+                                                onclick="quickApprove('qRow2')" title="Approve">✅</button>
+                                            <button class="btn-icon" style="color:var(--red);"
+                                                onclick="quickReject('qRow2')" title="Reject">❌</button>
+                                            <button class="btn-icon" onclick="openPermitModal('WS-20250517-002')"
+                                                title="View">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr id="qRow3">
+                                        <td>WS-20250517-003</td>
+                                        <td>CITE Org</td>
+                                        <td>Live Demo</td>
+                                        <td>3:00 PM</td>
+                                        <td>
+                                            <button class="btn-icon" style="color:var(--green);"
+                                                onclick="quickApprove('qRow3')" title="Approve">✅</button>
+                                            <button class="btn-icon" style="color:var(--red);"
+                                                onclick="quickReject('qRow3')" title="Reject">❌</button>
+                                            <button class="btn-icon" onclick="openPermitModal('WS-20250517-003')"
+                                                title="View">👁</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Eq Strip -->
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Studio Equipment Status</h3>
+                        <div id="eqPulseList"
+                            style="display:flex; flex-direction:column; gap:0.5rem; overflow-y:auto; max-height:300px;">
+                            <!-- Filled via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. BOOKING REQUESTS -->
+            <section id="sec-requests" class="page-section">
+                <div class="card">
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" class="form-control" placeholder="Search bookings...">
+                        </div>
+                        <select class="form-control">
+                            <option>All Statuses</option>
+                            <option>Pending</option>
+                            <option>Approved</option>
+                            <option>Rejected</option>
+                        </select>
+                        <select class="form-control">
+                            <option>All Users</option>
+                            <option>Student</option>
+                            <option>Faculty</option>
+                        </select>
+                        <input type="date" class="form-control">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking No.</th>
+                                    <th>Filer</th>
+                                    <th>Purpose</th>
+                                    <th>Participants</th>
+                                    <th>Date & Time</th>
+                                    <th>User Type</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>WS-20250517-001</td>
+                                    <td>Juan Dela Cruz</td>
+                                    <td>Podcast</td>
+                                    <td>3</td>
+                                    <td>May 17, 10:00 AM</td>
+                                    <td>Student</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openPermitModal('WS-20250517-001')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>WS-20250517-002</td>
+                                    <td>Maria Clara</td>
+                                    <td>Webinar</td>
+                                    <td>2</td>
+                                    <td>May 17, 1:00 PM</td>
+                                    <td>Faculty</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openPermitModal('WS-20250517-002')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>WS-20250516-099</td>
+                                    <td>Dr. Jose Rizal</td>
+                                    <td>Interview</td>
+                                    <td>4</td>
+                                    <td>May 16, 9:00 AM</td>
+                                    <td>Faculty</td>
+                                    <td><span class="status-badge status-approved">Approved</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openPermitModal('WS-20250516-099', true)">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PROCESS APPROVALS -->
+            <section id="sec-process" class="page-section">
+                <div class="two-column">
+                    <!-- Left: Queue -->
+                    <div class="queue-list">
+                        <div class="queue-item active" onclick="loadProcessDetails('WS-20250517-001', this)">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                <strong>WS-20250517-001</strong>
+                                <span style="font-size:0.75rem; color:var(--text-muted);">10 mins ago</span>
+                            </div>
+                            <p style="font-size:0.9rem; margin-bottom:0.25rem;">Juan Dela Cruz</p>
+                            <p style="font-size:0.8rem; color:var(--text-muted);">Purpose: Podcast Recording</p>
+                        </div>
+                        <div class="queue-item" onclick="loadProcessDetails('WS-20250517-002', this)">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                <strong>WS-20250517-002</strong>
+                                <span style="font-size:0.75rem; color:var(--text-muted);">1 hour ago</span>
+                            </div>
+                            <p style="font-size:0.9rem; margin-bottom:0.25rem;">Maria Clara</p>
+                            <p style="font-size:0.8rem; color:var(--text-muted);">Purpose: Faculty Webinar</p>
+                        </div>
+                        <div class="queue-item" onclick="loadProcessDetails('WS-20250517-003', this)">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                <strong>WS-20250517-003</strong>
+                                <span style="font-size:0.75rem; color:var(--text-muted);">2 hours ago</span>
+                            </div>
+                            <p style="font-size:0.9rem; margin-bottom:0.25rem;">CITE Org</p>
+                            <p style="font-size:0.8rem; color:var(--text-muted);">Purpose: Live Demo</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Details -->
+                    <div class="detail-panel" id="processPanel">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h2 style="font-size:1.4rem;">Process Approval</h2>
+                            <span class="status-badge status-pending">Pending</span>
+                        </div>
+
+                        <div style="font-family:monospace; color:var(--primary); font-weight:bold; margin-bottom:1rem; font-size:1.1rem;"
+                            id="procRef">WS-20250517-001</div>
+
+                        <div class="grid-2"
+                            style="font-size:0.85rem; margin-bottom:1.5rem; background:var(--bg-page); padding:1rem; border-radius: var(--radius-md); border:1px solid var(--border);">
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">Filer Name</span><span
+                                    id="procName">Juan Dela Cruz</span></div>
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">Purpose</span><span
+                                    id="procPurpose">Podcast Recording</span></div>
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">Schedule</span>May 17, 10:00 AM
+                            </div>
+                            <div><span class="form-label" style="margin-bottom:0.1rem;">Participants</span>3 persons
+                            </div>
+                        </div>
+
+                        <div class="checklist">
+                            <h4 style="margin-bottom:1rem; color:var(--primary);">Approval Requirements Checklist</h4>
+                            <label class="check-item"><input type="checkbox" onchange="checkApprovalReqs()">
+                                <span>Letter of Intent submitted (View attachment)</span></label>
+                            <label class="check-item"><input type="checkbox" onchange="checkApprovalReqs()">
+                                <span>Content outline / script provided</span></label>
+                            <label class="check-item"><input type="checkbox" onchange="checkApprovalReqs()">
+                                <span>Participant names listed and clear</span></label>
+                            <label class="check-item"><input type="checkbox" onchange="checkApprovalReqs()">
+                                <span>Purpose aligns with FSUU branding standards</span></label>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:2rem;">
+                            <button class="btn btn-success" id="btnApprove" disabled onclick="executeApproval()"
+                                style="width:100%; padding:0.85rem;">Approve Request (Generates Slip)</button>
+                            <div style="display:flex; gap:0.75rem;">
+                                <button class="btn btn-danger" onclick="executeReject()" style="flex:1;">Reject</button>
+                                <button class="btn btn-outline" onclick="openNotifyModal()" style="flex:1;">Request More
+                                    Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. VENUE & EQUIPMENT -->
+            <section id="sec-inventory" class="page-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('inv', 'studio')">Webcast Studio</div>
+                    <div class="tab" onclick="switchTab('inv', 'eq')">Studio Equipment</div>
+                </div>
+
+                <!-- Tab: Studio -->
+                <div id="tab-inv-studio" class="tab-content active">
+                    <div class="grid-layout">
+                        <div class="card">
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem;">
+                                <div>
+                                    <h2 style="color:var(--primary);">Morelos Webcast Studio</h2>
+                                    <p style="color:var(--text-muted); font-size:0.9rem;">Morelos Campus, FSUU</p>
+                                </div>
+                                <span class="status-badge status-approved" id="studioStatusBadge"
+                                    style="font-size:0.9rem; padding:0.5rem 1rem;">Available</span>
+                            </div>
+
+                            <div style="display:flex; gap:1rem; margin-bottom:1.5rem; align-items:center;">
+                                <span style="font-size:0.85rem; font-weight:bold;">Set Status:</span>
+                                <select class="form-control" onchange="updateStudioStatus(this.value)">
+                                    <option value="Available">Available (Green)</option>
+                                    <option value="In Use">In Use (Blue)</option>
+                                    <option value="Under Maintenance">Under Maintenance (Amber)</option>
+                                    <option value="Closed">Closed (Red)</option>
+                                </select>
+                            </div>
+
+                            <div
+                                style="height:250px; background:var(--bg-page); border:1px solid var(--border); border-radius: var(--radius-md); display:flex; justify-content:center; align-items:center; color:var(--text-muted);">
+                                [Weekly Calendar View (Mon-Sun)]
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 style="margin-bottom:1rem;">Studio Details</h3>
+                            <ul style="list-style:none; font-size:0.9rem; line-height:2;">
+                                <li><strong>Capacity:</strong> 3–5 persons on camera</li>
+                                <li><strong>Location:</strong> Morelos Campus, FSUU</li>
+                                <li><strong>Description:</strong> Professional webcast and podcast studio for FSUU
+                                    content production. Home of "On the Sunny Side" web series.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Equipment -->
+                <div id="tab-inv-eq" class="tab-content">
+                    <div class="card">
+                        <h3>Full Equipment Management Table</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">Manage all broadcast and
+                            recording gear.</p>
+
+                        <div class="table-container">
+                            <table id="invEqTable">
+                                <thead>
+                                    <tr>
+                                        <th>Equipment Name</th>
+                                        <th>Description</th>
+                                        <th>Total Units</th>
+                                        <th>Avail</th>
+                                        <th>In Use</th>
+                                        <th>Damaged</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Activity Log</h3>
+                        <ul class="activity-feed" id="activityFeed">
+                            <li class="activity-item">
+                                <div class="act-msg">Sony Alpha Camera marked as Returned by Staff.</div>
+                                <div class="act-time">10 mins ago</div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="act-msg">Ring Light marked as Damaged by Staff — Notes: Broken stand during
+                                    recording.</div>
+                                <div class="act-time">May 17, 2025 · 10:32 AM</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. REPORTS -->
+            <section id="sec-reports" class="page-section">
+                <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; align-items:center;">
+                    <h2 style="color:var(--primary);">Reports Dashboard</h2>
+                    <button class="btn btn-primary"
+                        onclick="showToast('Exporting', 'PDF Report generated successfully.')">Generate Printable
+                        Report</button>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Daily Report (Bookings)</h3>
+                        <div class="table-container">
+                            <table style="font-size:0.85rem;">
+                                <thead>
+                                    <tr>
+                                        <th>Ref</th>
+                                        <th>Asset</th>
+                                        <th>Status</th>
+                                        <th>Time Slot</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>WS-001</td>
+                                        <td>Webcast Studio</td>
+                                        <td><span class="status-badge status-pending">In Progress</span></td>
+                                        <td>10:00 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>WS-002</td>
+                                        <td>Webcast Studio</td>
+                                        <td><span class="status-badge status-approved">Approved</span></td>
+                                        <td>1:00 PM</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Weekly Studio Usage</h3>
+                        <div class="chart-container" style="height:180px;"><canvas id="chartWeekly"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom:1rem;">Equipment Usage Report</h3>
+                    <div class="table-container">
+                        <table style="font-size:0.85rem;">
+                            <thead>
+                                <tr>
+                                    <th>Equipment</th>
+                                    <th>Times Used (Month)</th>
+                                    <th>Return Rate</th>
+                                    <th>Damage Incidents</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sony Alpha Camera</td>
+                                    <td>12</td>
+                                    <td>100%</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>Wireless Lavalier Mic Kit</td>
+                                    <td>15</td>
+                                    <td>93%</td>
+                                    <td><span style="color:var(--red);">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Desktop Dynamic Mic</td>
+                                    <td>20</td>
+                                    <td>100%</td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. NOTIFICATIONS -->
+            <section id="sec-notifications" class="page-section">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                        <h3>All Notifications</h3>
+                        <button class="btn btn-outline btn-sm"
+                            onclick="showToast('Cleared', 'All notifications marked as read.')">Mark All as
+                            Read</button>
+                    </div>
+                    <div style="display:flex; flex-direction:column;">
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-page);">
+                            <div style="color:var(--primary-mid);"><svg width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">New Studio Booking Submitted</p>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">WS-20250517-001 requires processing.
+                                </p>
+                                <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">Just now</p>
+                            </div>
+                        </div>
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-page);">
+                            <div style="color:var(--accent);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                                    </path>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">Equipment Overdue</p>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Sony Alpha Camera from WS-20250516-099
+                                    is overdue.</p>
+                                <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">1 hour ago</p>
+                            </div>
+                        </div>
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-page);">
+                            <div style="color:var(--red);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                    </path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">Director Override</p>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Director overrode a staff decision on
+                                    WS-20250510-044 (Reason: VIP priority).</p>
+                                <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">Yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+
+    <!-- Notify Booker Modal -->
+    <div class="modal-overlay" id="notifyModal">
+        <div class="modal-card" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeModal('notifyModal')">&times;</button>
+            <h2 style="margin-bottom:1rem;">Notify Booker</h2>
+            <div class="form-group">
+                <label class="form-label">Message Template</label>
+                <textarea class="form-control-full" rows="5">Dear Juan Dela Cruz,
+
+Regarding your booking request (WS-20250517-001), we need additional information before we can process approval.
+
+Please provide the content outline/script.
+
+Regards,
+SCO Staff</textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="sendNotification()">Send Notification</button>
+        </div>
+    </div>
+
+    <!-- Permit Details Modal (PMO Format) -->
+    <div class="modal-overlay" id="permitModal">
+        <div class="modal-card" style="max-width:650px;">
+            <button class="modal-close" onclick="closeModal('permitModal')">&times;</button>
+            <div
+                style="text-align:center; margin-bottom:1.5rem; border-bottom:2px solid var(--primary); padding-bottom:1rem;">
+                <h2 style="font-family: var(--font-heading); color:var(--primary); margin-bottom:0.25rem;">SCO Nexus Digital
+                    Reservation Slip</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Strategic Communications Office, FSUU</p>
+                <p style="font-family:monospace; font-size:1.1rem; font-weight:bold; margin-top:0.5rem;" id="permitRef">
+                    WS-20250517-001</p>
+            </div>
+
+            <div class="permit-body">
+                <div class="row">
+                    <div class="col-label">Filer Name</div>
+                    <div class="col-value">Juan Dela Cruz</div>
+                </div>
+                <div class="row">
+                    <div class="col-label">User Type</div>
+                    <div class="col-value">Student</div>
+                </div>
+                <div class="row">
+                    <div class="col-label">Date of Usage</div>
+                    <div class="col-value">May 17, 2025</div>
+                </div>
+                <div class="row">
+                    <div class="col-label">Time Slot</div>
+                    <div class="col-value">10:00 AM - 12:00 PM</div>
+                </div>
+                <div class="row">
+                    <div class="col-label">Purpose</div>
+                    <div class="col-value">Podcast Recording</div>
+                </div>
+                <div class="row">
+                    <div class="col-label">Participants</div>
+                    <div class="col-value">3 persons</div>
+                </div>
+                <div class="row">
+                    <div class="col-label">Letter of Intent</div>
+                    <div class="col-value" style="color:var(--green);">Uploaded (View Document)</div>
+                </div>
+                <div class="row">
+                    <div class="col-label">Script/Content</div>
+                    <div class="col-value">Interview outline attached</div>
+                </div>
+                <div class="row" style="border:none;">
+                    <div class="col-label">Equipment Requested</div>
+                    <div class="col-value">2x Lavalier Mic, 1x Sony A7III, Ring Light</div>
+                </div>
+            </div>
+
+            <div id="permitActions"
+                style="display:flex; justify-content:flex-end; gap:1rem; border-top:1px solid var(--border); padding-top:1.5rem; margin-top:1rem;">
+                <button class="btn btn-outline" onclick="openNotifyModal()">Request More Info</button>
+                <button class="btn btn-danger" onclick="executeReject()">Reject</button>
+                <button class="btn btn-success" onclick="executeApproval()">Approve Request</button>
+            </div>
+            <div id="permitPrint"
+                style="display:none; justify-content:center; border-top:1px solid var(--border); padding-top:1.5rem; margin-top:1rem;">
+                <button class="btn btn-primary" onclick="window.print()">Print Digital Slip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Damage Modal -->
+    <div class="modal-overlay" id="damageModal">
+        <div class="modal-card" style="max-width:500px;">
+            <button class="modal-close" onclick="closeModal('damageModal')">&times;</button>
+            <h2 style="margin-bottom:1rem; color:var(--red);">Report Equipment Damage</h2>
+            <div class="form-group">
+                <label class="form-label">Equipment</label>
+                <input type="text" class="form-control-full" id="damageEqName" readonly
+                    style="background:var(--bg-page);">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Issue Description & What Happened</label>
+                <textarea class="form-control-full" id="damageNotes" rows="3"
+                    placeholder="Describe the damage..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Responsible Party (Borrower)</label>
+                <input type="text" class="form-control-full" placeholder="Name of borrower">
+            </div>
+            <button class="btn btn-danger" style="width:100%;" onclick="submitDamage()">Mark as Damaged</button>
+        </div>
+    </div>
+
+    <script>
+        // Ensure role is staff
+        if (sessionStorage.getItem('sco_role') !== 'staff') {
+            window.location.href = 'staff-login.html';
+        }
+
+        // Equipment Data
+        const eqData = [
+            { id: 'eq-1', name: "Sony Alpha Camera (A7III/A6400)", desc: "Primary & wide-angle capture", total: 3, avail: 2, use: 1, dmg: 0 },
+            { id: 'eq-2', name: "Wireless Lavalier Mic Kit", desc: "For hosts & guests", total: 4, avail: 3, use: 1, dmg: 0 },
+            { id: 'eq-3', name: "Desktop Dynamic Microphone", desc: "Podcast-style desk mic", total: 4, avail: 4, use: 0, dmg: 0 },
+            { id: 'eq-4', name: "Audio Mixer / Podcast Console", desc: "Multi-channel audio mixing", total: 1, avail: 1, use: 0, dmg: 0 },
+            { id: 'eq-5', name: "Live Video Switcher (ATEM Mini)", desc: "Multi-camera broadcast control", total: 1, avail: 1, use: 0, dmg: 0 },
+            { id: 'eq-6', name: "Studio LED Panel Lights", desc: "Primary studio illumination", total: 4, avail: 4, use: 0, dmg: 0 },
+            { id: 'eq-7', name: "Ring Light + Softbox", desc: "Fill lighting & backdrop illumination", total: 2, avail: 2, use: 0, dmg: 0 },
+            { id: 'eq-8', name: "Teleprompter Rig", desc: "Script reading over primary camera lens", total: 1, avail: 1, use: 0, dmg: 0 }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderEqPulse();
+            renderEqTable();
+        });
+
+        // Global functions
+        function logout() { sessionStorage.clear(); window.location.href = 'staff-login.html'; }
+
+        function navigate(sectionId, title) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('sec-' + sectionId).classList.add('active');
+            document.querySelectorAll('.sidebar-nav li').forEach(el => el.classList.remove('active'));
+            document.getElementById('nav-' + sectionId).classList.add('active');
+            document.getElementById('page-title').textContent = title;
+            if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+
+            if (sectionId === 'reports' && !window.chartsInitialized) {
+                new Chart(document.getElementById('chartWeekly'), {
+                    type: 'bar',
+                    data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], datasets: [{ label: 'Bookings', data: [2, 4, 1, 3, 5], backgroundColor: 'var(--primary-mid)' }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+                window.chartsInitialized = true;
+            }
+        }
+
+        function switchTab(group, tabId) {
+            const parentSection = event.target.closest('section');
+            parentSection.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+            parentSection.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${group}-${tabId}`).classList.add('active');
+        }
+
+        // Modals
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function openPermitModal(ref, isApproved = false) {
+            document.getElementById('permitRef').textContent = ref;
+            if (isApproved) {
+                document.getElementById('permitActions').style.display = 'none';
+                document.getElementById('permitPrint').style.display = 'flex';
+            } else {
+                document.getElementById('permitActions').style.display = 'flex';
+                document.getElementById('permitPrint').style.display = 'none';
+            }
+            openModal('permitModal');
+        }
+
+        function openNotifyModal() {
+            closeModal('permitModal');
+            openModal('notifyModal');
+        }
+
+        function sendNotification() {
+            closeModal('notifyModal');
+            showToast('Sent', '📧 Notification sent to booker.');
+        }
+
+        // Quick Actions
+        function quickApprove(rowId) {
+            document.getElementById(rowId).style.display = 'none';
+            showToast('Approved', 'Request fast-tracked and approved.');
+            updateQueueCount();
+        }
+        function quickReject(rowId) {
+            const reason = prompt("Reason for rejection:");
+            if (reason) {
+                document.getElementById(rowId).style.display = 'none';
+                showToast('Rejected', 'Request rejected.');
+                updateQueueCount();
+            }
+        }
+
+        // Process Approvals Logic
+        function loadProcessDetails(ref, element) {
+            document.querySelectorAll('.queue-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('procRef').textContent = ref;
+            // Reset checkboxes
+            document.querySelectorAll('.checklist input').forEach(chk => chk.checked = false);
+            document.getElementById('btnApprove').disabled = true;
+        }
+
+        function checkApprovalReqs() {
+            const checks = document.querySelectorAll('.checklist input');
+            let allChecked = true;
+            checks.forEach(c => { if (!c.checked) allChecked = false; });
+            document.getElementById('btnApprove').disabled = !allChecked;
+        }
+
+        function executeApproval() {
+            closeModal('permitModal');
+            showToast('Approved', 'Digital slip generated and slot blocked.');
+            const activeItem = document.querySelector('.queue-item.active');
+            if (activeItem) { activeItem.style.display = 'none'; }
+            updateQueueCount();
+        }
+
+        function executeReject() {
+            const reason = prompt("Reason for rejection:");
+            if (reason) {
+                closeModal('permitModal');
+                showToast('Rejected', 'Request rejected and booker notified.');
+                const activeItem = document.querySelector('.queue-item.active');
+                if (activeItem) { activeItem.style.display = 'none'; }
+                updateQueueCount();
+            }
+        }
+
+        function updateQueueCount() {
+            const badge = document.getElementById('awaitingCount');
+            let c = parseInt(badge.textContent);
+            if (c > 0) badge.textContent = c - 1;
+        }
+
+        // Studio Status
+        function updateStudioStatus(status) {
+            const badge = document.getElementById('studioStatusBadge');
+            badge.textContent = status;
+            badge.className = 'status-badge';
+            if (status === 'Available') badge.classList.add('status-approved');
+            else if (status === 'In Use') { badge.classList.add('status-pending'); badge.style.color = 'var(--primary-mid)'; badge.style.background = 'rgba(37,99,235,0.15)'; }
+            else if (status === 'Under Maintenance') badge.classList.add('status-pending');
+            else if (status === 'Closed') badge.classList.add('status-rejected');
+            showToast('Status Updated', `Studio marked as ${status}.`);
+        }
+
+        // Equipment Functions
+        function renderEqPulse() {
+            const html = eqData.map(eq => {
+                let statusColor = 'dot-green'; let statusText = 'Available';
+                if (eq.dmg > 0) { statusColor = 'dot-red'; statusText = 'Maintenance'; }
+                else if (eq.use > 0 && eq.avail === 0) { statusColor = 'dot-blue'; statusText = 'In Use'; }
+
+                return `
+                <div class="eq-mini-card">
+                    <div style="font-weight:600; margin-bottom:0.25rem;">${eq.name}</div>
+                    <div><span class="status-dot ${statusColor}"></span>${statusText}</div>
+                </div>`;
+            }).join('');
+            document.getElementById('eqPulseList').innerHTML = html;
+        }
+
+        function renderEqTable() {
+            const tbody = document.querySelector('#invEqTable tbody');
+            tbody.innerHTML = '';
+            eqData.forEach(eq => {
+                const tr = document.createElement('tr');
+                if (eq.dmg > 0) tr.style.background = 'rgba(239, 68, 68, 0.05)';
+                tr.innerHTML = `
+                    <td><strong>${eq.name}</strong> ${eq.dmg > 0 ? '<span class="status-badge status-rejected" style="font-size:0.65rem; margin-left:0.5rem;">⚠️ Damaged</span>' : ''}</td>
+                    <td style="font-size:0.8rem;">${eq.desc}</td>
+                    <td>${eq.total}</td>
+                    <td><span class="status-badge status-approved">${eq.avail}</span></td>
+                    <td><span class="status-badge" style="background:rgba(37,99,235,0.15); color:var(--primary-mid);">${eq.use}</span></td>
+                    <td><span class="status-badge ${eq.dmg > 0 ? 'status-rejected' : 'status-maintenance'}">${eq.dmg}</span></td>
+                    <td>
+                        <select class="form-control" style="padding:0.25rem; font-size:0.75rem;" onchange="handleEqAction(this, '${eq.id}')">
+                            <option value="">Action...</option>
+                            ${eq.use > 0 ? '<option value="return">Mark as Returned</option>' : ''}
+                            ${eq.avail > 0 ? '<option value="damage">Mark as Damaged</option>' : ''}
+                            ${eq.dmg > 0 ? '<option value="repair">Mark as Repaired</option>' : ''}
+                            <option value="edit">Edit Units</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            renderEqPulse();
+        }
+
+        function handleEqAction(select, eqId) {
+            const val = select.value;
+            select.selectedIndex = 0;
+            if (!val) return;
+
+            const eq = eqData.find(e => e.id === eqId);
+
+            if (val === 'return') {
+                eq.use--; eq.avail++;
+                logActivity(`${eq.name} marked as Returned by Staff.`);
+                renderEqTable();
+                showToast('Success', 'Equipment returned.');
+            } else if (val === 'repair') {
+                eq.dmg--; eq.avail++;
+                logActivity(`${eq.name} marked as Repaired by Staff.`);
+                renderEqTable();
+                showToast('Success', 'Equipment repaired.');
+            } else if (val === 'edit') {
+                const newTotal = prompt(`Edit total units for ${eq.name}:`, eq.total);
+                if (newTotal !== null && !isNaN(newTotal)) {
+                    const diff = parseInt(newTotal) - eq.total;
+                    eq.total = parseInt(newTotal);
+                    eq.avail += diff;
+                    logActivity(`Units updated for ${eq.name}. Total is now ${eq.total}.`);
+                    renderEqTable();
+                    showToast('Updated', 'Equipment inventory updated.');
+                }
+            } else if (val === 'damage') {
+                document.getElementById('damageEqName').value = eq.name;
+                window.currentDamageEqId = eqId;
+                openModal('damageModal');
+            }
+        }
+
+        function submitDamage() {
+            const notes = document.getElementById('damageNotes').value;
+            const eq = eqData.find(e => e.id === window.currentDamageEqId);
+            if (eq && eq.avail > 0) {
+                eq.avail--; eq.dmg++;
+                logActivity(`${eq.name} marked as Damaged by Staff — Notes: ${notes || 'None'}`);
+                renderEqTable();
+                closeModal('damageModal');
+                showToast('Reported', 'Equipment marked as damaged.');
+            }
+        }
+
+        function logActivity(msg) {
+            const feed = document.getElementById('activityFeed');
+            const li = document.createElement('li');
+            li.className = 'activity-item';
+            const now = new Date();
+            const timeStr = now.toLocaleDateString() + ' · ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            li.innerHTML = `<div class="act-msg">${msg}</div><div class="act-time">${timeStr}</div>`;
+            feed.insertBefore(li, feed.firstChild);
+        }
+
+        function showToast(title, msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div style="background:rgba(37,99,235,0.1); color:var(--primary-mid); padding:0.5rem; border-radius:50%;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                <div><strong style="display:block; font-size:0.9rem; margin-bottom:0.15rem;">${title}</strong><span style="font-size:0.8rem; color:var(--text-muted);">${msg}</span></div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
+        }
+    </script>
+</body>
+
+</html>

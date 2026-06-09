@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCO Nexus | Director Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <style>
+        :root {
+            --navy: #1A2B6B;
+            --accent-blue: #2B5BE6;
+            --light-blue: #DBEAFE;
+            --gold: #F5A623;
+            --bg-white: #FFFFFF;
+            --bg-offwhite: #F8FAFF;
+            --muted: #64748B;
+            --border: #E2EAF4;
+            --green: #10B981;
+            --red: #EF4444;
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-offwhite);
+            color: var(--navy);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--navy);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            color: var(--navy);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            line-height: 1.1;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .logo-title span {
+            font-family: var(--font-heading);
+            color: var(--gold);
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .user-block {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .user-info .name {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .user-info .role {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav li:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-nav li.active {
+            color: white;
+            background: rgba(37, 99, 235, 0.15);
+            border-left-color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .sidebar-nav li svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.8;
+        }
+
+        .sidebar-nav li.active svg {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .top-header {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 50;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .bell-icon {
+            position: relative;
+            cursor: pointer;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        .bell-icon:hover {
+            color: var(--navy);
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--red);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .header-profile .avatar-sm {
+            width: 32px;
+            height: 32px;
+            font-size: 0.8rem;
+            background: var(--accent-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .header-profile span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Page Content Area */
+        .page-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Common Components */
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Summary Cards */
+        .summary-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .summary-val {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .val-blue {
+            color: var(--accent-blue);
+        }
+
+        .val-amber {
+            color: var(--gold);
+        }
+
+        .val-green {
+            color: var(--green);
+        }
+
+        .val-red {
+            color: var(--red);
+        }
+
+        /* Data Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid var(--border);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-offwhite);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: rgba(245, 166, 35, 0.15);
+            color: #d97706;
+        }
+
+        .status-approved {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--red);
+        }
+
+        .status-inactive {
+            background: var(--border);
+            color: var(--muted);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--navy);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-offwhite);
+            border-color: var(--muted);
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-icon {
+            padding: 0.35rem;
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-icon:hover {
+            background: var(--border);
+            color: var(--navy);
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            list-style: none;
+            position: relative;
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        .activity-feed::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .activity-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: -1.4rem;
+            top: 0.25rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 2px solid white;
+        }
+
+        .act-msg {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .act-time {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .form-control {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .search-box {
+            flex-grow: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding-left: 2.5rem;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 0;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--accent-blue);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-blue);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .chart-container-sm {
+            height: 220px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(11, 32, 69, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .form-control-full {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: var(--light-blue);
+            color: var(--accent-blue);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .info-box svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            background: white;
+            border-left: 4px solid var(--accent-blue);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                height: 100vh;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                width: 100%;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .grid-4,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">
+                <div class="logo-title">SCO <span>Nexus</span></div>
+                <div class="logo-sub">FSUU · Director Portal</div>
+            </div>
+        </div>
+
+        <div class="user-block">
+            <div class="avatar">SV</div>
+            <div class="user-info">
+                <div class="name">Ms. Suzette Viñas</div>
+                <div class="role">Director</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li id="nav-overview" class="active" onclick="navigate('overview', 'Dashboard Overview')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg> Overview
+                </li>
+                <li id="nav-bookings" onclick="navigate('bookings', 'All Bookings')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg> All Bookings
+                </li>
+                <li id="nav-approvals" onclick="navigate('approvals', 'Approvals')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg> Approvals <span id="app-badge"
+                        style="background:var(--red); color:white; font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:10px; margin-left:auto;">3</span>
+                </li>
+                <li id="nav-analytics" onclick="navigate('analytics', 'Analytics & Reports')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg> Analytics & Reports
+                </li>
+                <li id="nav-inventory" onclick="navigate('inventory', 'Venue & Equipment (View Only)')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <path d="M9 22v-4h6v4"></path>
+                    </svg> Venue & Equipment
+                </li>
+                <li id="nav-staff" onclick="navigate('staff', 'Staff Accounts')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg> Staff Accounts
+                </li>
+                <li id="nav-notifications" onclick="navigate('notifications', 'Notifications')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg> Notifications
+                </li>
+                <li style="margin-top:0.5rem;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg> Settings
+                </li>
+            </ul>
+        </nav>
+
+        <div class="logout-btn" onclick="logout()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg> Logout
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div style="display:flex; align-items:center; gap:1rem;">
+                <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <h2 class="page-title" id="page-title">Dashboard Overview</h2>
+            </div>
+
+            <div class="header-actions">
+                <div class="bell-icon" onclick="navigate('notifications', 'Notifications')">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <div class="badge-count" id="notifBadge">3</div>
+                </div>
+                <div class="header-profile"
+                    onclick="document.getElementById('profile-dropdown').classList.toggle('active')">
+                    <div class="avatar avatar-sm">SV</div>
+                    <span>Ms. Suzette Viñas</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Page Content -->
+        <div class="page-container">
+
+            <!-- 1. OVERVIEW -->
+            <section id="sec-overview" class="page-section active">
+                <div class="grid-4">
+                    <div class="card summary-card">
+                        <div class="summary-val val-blue">12</div>
+                        <div class="summary-label">Total Bookings Today</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-amber">5</div>
+                        <div class="summary-label">Pending Approvals</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-green">38</div>
+                        <div class="summary-label">Approved This Week</div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="summary-val val-red">4</div>
+                        <div class="summary-label">Rejected This Month</div>
+                    </div>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Recent Bookings -->
+                    <div class="card">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h3>Recent Booking Requests</h3>
+                            <button class="btn btn-outline btn-sm" onclick="navigate('bookings', 'All Bookings')">View
+                                All</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Booking No.</th>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Date Filed</th>
+                                        <th>Scheduled Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>VR-20250517-042</td>
+                                        <td>Juan Dela Cruz</td>
+                                        <td>Venue</td>
+                                        <td>May 17</td>
+                                        <td>May 19, 2025</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td><button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('VR-20250517-042', 'Pending')">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>WS-20250517-010</td>
+                                        <td>FSUU Media</td>
+                                        <td>Webcast Studio</td>
+                                        <td>May 17</td>
+                                        <td>May 20, 2025</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td><button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('WS-20250517-010', 'Pending')">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-20250516-101</td>
+                                        <td>Maria Clara</td>
+                                        <td>Equipment</td>
+                                        <td>May 16</td>
+                                        <td>May 18, 2025</td>
+                                        <td><span class="status-badge status-approved">Approved</span></td>
+                                        <td><button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('EQ-20250516-101', 'Approved')">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>VR-20250515-099</td>
+                                        <td>Dr. Jose Rizal</td>
+                                        <td>Venue</td>
+                                        <td>May 15</td>
+                                        <td>May 22, 2025</td>
+                                        <td><span class="status-badge status-rejected">Rejected</span></td>
+                                        <td><button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('VR-20250515-099', 'Rejected')">View</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Activity Feed -->
+                    <div class="card">
+                        <h3 style="margin-bottom:1.5rem;">Activity Feed</h3>
+                        <ul class="activity-feed">
+                            <li class="activity-item">
+                                <div class="act-msg"><strong>Staff Anne</strong> approved booking EQ-20250516-101.</div>
+                                <div class="act-time">2 mins ago</div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="act-msg">New booking VR-20250517-042 submitted by Juan Dela Cruz.</div>
+                                <div class="act-time">45 mins ago</div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="act-msg"><strong>Director</strong> rejected booking VR-20250515-099.</div>
+                                <div class="act-time">2 hours ago</div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="act-msg">Webcast Studio booked by FSUU Media for May 20.</div>
+                                <div class="act-time">Yesterday at 4:30 PM</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ALL BOOKINGS -->
+            <section id="sec-bookings" class="page-section">
+                <div class="card">
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" class="form-control" placeholder="Search by name, ref no, or purpose...">
+                        </div>
+                        <select class="form-control">
+                            <option>All Types</option>
+                            <option>Venue (AVR)</option>
+                            <option>Webcast Studio</option>
+                            <option>Equipment</option>
+                        </select>
+                        <select class="form-control">
+                            <option>All Statuses</option>
+                            <option>Pending</option>
+                            <option>Approved</option>
+                            <option>Rejected</option>
+                        </select>
+                        <select class="form-control">
+                            <option>All Campuses</option>
+                            <option>Main Campus</option>
+                            <option>Morelos Campus</option>
+                        </select>
+                        <input type="date" class="form-control">
+                        <div style="margin-left:auto; display:flex; gap:0.5rem;">
+                            <button class="btn btn-outline" style="font-size:0.8rem;"><svg viewBox="0 0 24 24"
+                                    width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                    style="margin-right:0.25rem;">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg> PDF</button>
+                            <button class="btn btn-outline" style="font-size:0.8rem;"><svg viewBox="0 0 24 24"
+                                    width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                    style="margin-right:0.25rem;">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg> CSV</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking No.</th>
+                                    <th>Name</th>
+                                    <th>Asset Type</th>
+                                    <th>Campus</th>
+                                    <th>Scheduled Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>VR-20250517-042</td>
+                                    <td>Juan Dela Cruz</td>
+                                    <td>AVR 1</td>
+                                    <td>Morelos</td>
+                                    <td>May 19, 2025</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('VR-20250517-042', 'Pending')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>WS-20250517-010</td>
+                                    <td>FSUU Media</td>
+                                    <td>Webcast Studio</td>
+                                    <td>Morelos</td>
+                                    <td>May 20, 2025</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('WS-20250517-010', 'Pending')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>EQ-20250516-101</td>
+                                    <td>Maria Clara</td>
+                                    <td>Equipment (Proj)</td>
+                                    <td>N/A</td>
+                                    <td>May 18, 2025</td>
+                                    <td><span class="status-badge status-approved">Approved</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('EQ-20250516-101', 'Approved')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>VR-20250515-099</td>
+                                    <td>Dr. Jose Rizal</td>
+                                    <td>AVR 2</td>
+                                    <td>Main</td>
+                                    <td>May 22, 2025</td>
+                                    <td><span class="status-badge status-rejected">Rejected</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('VR-20250515-099', 'Rejected')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>EQ-20250514-080</td>
+                                    <td>CITE Org</td>
+                                    <td>Equipment (Cam)</td>
+                                    <td>N/A</td>
+                                    <td>May 15, 2025</td>
+                                    <td><span class="status-badge status-approved">Approved</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('EQ-20250514-080', 'Approved')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>VR-20250510-011</td>
+                                    <td>DepEd Butuan</td>
+                                    <td>AVR 1</td>
+                                    <td>Morelos</td>
+                                    <td>May 12, 2025</td>
+                                    <td><span class="status-badge status-approved">Approved</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('VR-20250510-011', 'Approved')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>WS-20250509-002</td>
+                                    <td>SSG Officers</td>
+                                    <td>Webcast Studio</td>
+                                    <td>Morelos</td>
+                                    <td>May 10, 2025</td>
+                                    <td><span class="status-badge status-approved">Approved</span></td>
+                                    <td><button class="btn-sm btn-outline"
+                                            onclick="openBookingModal('WS-20250509-002', 'Approved')">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. APPROVALS -->
+            <section id="sec-approvals" class="page-section">
+                <div class="card">
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchTab('approvals', 'pending')">Pending Director Review (3)
+                        </div>
+                        <div class="tab" onclick="switchTab('approvals', 'overridden')">Previously Overridden</div>
+                    </div>
+
+                    <div id="tab-app-pending" class="tab-content active">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Booking No.</th>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Escalation Reason</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>VR-20250517-042</td>
+                                        <td>Juan Dela Cruz</td>
+                                        <td>AVR 1</td>
+                                        <td>Requires VIP clearance</td>
+                                        <td>May 19</td>
+                                        <td>
+                                            <button class="btn-sm btn-success"
+                                                onclick="execApprove('VR-20250517-042')">Approve</button>
+                                            <button class="btn-sm btn-danger" style="margin: 0 0.5rem;"
+                                                onclick="promptReject('VR-20250517-042')">Reject</button>
+                                            <button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('VR-20250517-042', 'Pending')">Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>WS-20250517-010</td>
+                                        <td>FSUU Media</td>
+                                        <td>Studio</td>
+                                        <td>Director sign-off required</td>
+                                        <td>May 20</td>
+                                        <td>
+                                            <button class="btn-sm btn-success"
+                                                onclick="execApprove('WS-20250517-010')">Approve</button>
+                                            <button class="btn-sm btn-danger" style="margin: 0 0.5rem;"
+                                                onclick="promptReject('WS-20250517-010')">Reject</button>
+                                            <button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('WS-20250517-010', 'Pending')">Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-20250517-043</td>
+                                        <td>External Org</td>
+                                        <td>Sound Sys</td>
+                                        <td>External equipment request</td>
+                                        <td>May 20</td>
+                                        <td>
+                                            <button class="btn-sm btn-success"
+                                                onclick="execApprove('EQ-20250517-043')">Approve</button>
+                                            <button class="btn-sm btn-danger" style="margin: 0 0.5rem;"
+                                                onclick="promptReject('EQ-20250517-043')">Reject</button>
+                                            <button class="btn-sm btn-outline"
+                                                onclick="openBookingModal('EQ-20250517-043', 'Pending')">Details</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="tab-app-overridden" class="tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Booking No.</th>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Original Status</th>
+                                        <th>Overridden To</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>VR-20250510-099</td>
+                                        <td>CITE Org</td>
+                                        <td>AVR 1</td>
+                                        <td>Approved (Staff)</td>
+                                        <td><span style="color:var(--red); font-weight:600;">Rejected</span></td>
+                                        <td>May 10</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ANALYTICS & REPORTS -->
+            <section id="sec-analytics" class="page-section">
+                <div
+                    style="display:flex; justify-content:space-between; margin-bottom:1.5rem; align-items:center; flex-wrap:wrap; gap:1rem;">
+                    <select class="form-control" style="width:200px;">
+                        <option>This Month (May 2025)</option>
+                        <option>This Week</option>
+                        <option>This Quarter</option>
+                        <option>Custom Date Range...</option>
+                    </select>
+
+                    <div
+                        style="display:flex; gap:1rem; flex-wrap:wrap; background:white; padding:0.5rem 1rem; border-radius:8px; border:1px solid var(--border);">
+                        <div style="font-size:0.8rem;"><span style="color:var(--muted); display:block;">Total
+                                Bookings</span><strong>142</strong></div>
+                        <div style="font-size:0.8rem; border-left:1px solid var(--border); padding-left:1rem;"><span
+                                style="color:var(--muted); display:block;">Approval Rate</span><strong>85%</strong>
+                        </div>
+                        <div style="font-size:0.8rem; border-left:1px solid var(--border); padding-left:1rem;"><span
+                                style="color:var(--muted); display:block;">Peak Hour</span><strong>10:00 AM</strong>
+                        </div>
+                        <div style="font-size:0.8rem; border-left:1px solid var(--border); padding-left:1rem;"><span
+                                style="color:var(--muted); display:block;">Top Venue</span><strong>AVR 1</strong></div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openModal('reportModal')">Generate Report</button>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Booking Trends (Daily Volume)</h3>
+                        <div class="chart-container">
+                            <canvas id="chartTrends"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Monthly Status Breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="chartStatus"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="card" style="grid-column: span 2;">
+                        <h3 style="margin-bottom:1rem; font-size:1.1rem;">Venue Usage Comparison</h3>
+                        <div class="chart-container chart-container-sm">
+                            <canvas id="chartVenue"></canvas>
+                        </div>
+                    </div>
+                    <div class="card" style="grid-column: span 2;">
+                        <h3 style="margin-bottom:1rem; font-size:1.1rem;">Most Borrowed Equipment</h3>
+                        <div class="chart-container chart-container-sm">
+                            <canvas id="chartEq"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem; font-size:1.1rem;">Bookings By User Type</h3>
+                        <div class="chart-container chart-container-sm">
+                            <canvas id="chartUser"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. INVENTORY (VIEW ONLY) -->
+            <section id="sec-inventory" class="page-section">
+                <div class="info-box">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <div><strong>View Only</strong> — Venue and equipment management is handled by SCO Staff.</div>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('inv', 'avr')">AVR Rooms</div>
+                    <div class="tab" onclick="switchTab('inv', 'studio')">Webcast Studio</div>
+                    <div class="tab" onclick="switchTab('inv', 'eq')">Equipment</div>
+                </div>
+
+                <!-- Tab: AVR -->
+                <div id="tab-inv-avr" class="tab-content active">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <h3>AVR 1 — Morelos Campus</h3>
+                                    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1rem;">Capacity: 80
+                                        pax</p>
+                                </div>
+                                <span class="status-badge status-approved"
+                                    style="background:rgba(16,185,129,0.1); color:var(--green);">Available</span>
+                            </div>
+                            <h4
+                                style="font-size:0.9rem; margin-bottom:0.5rem; color:var(--navy); padding-top:1rem; border-top:1px solid var(--border);">
+                                Next 5 Upcoming Bookings</h4>
+                            <ul style="list-style:none; font-size:0.85rem;">
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">May 19, 10:00 AM :
+                                    CITE General Assembly</li>
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">May 19, 2:00 PM :
+                                    Faculty Meeting</li>
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">May 20, 9:00 AM :
+                                    CS Dept Orientation</li>
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">May 21, 1:00 PM :
+                                    SCO Seminar</li>
+                                <li style="padding:0.5rem 0;">May 22, 10:00 AM : Ext. Organization Talk</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <h3>AVR 2 — Main Campus</h3>
+                                    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1rem;">Capacity: 150
+                                        pax</p>
+                                </div>
+                                <span class="status-badge status-pending"
+                                    style="background:rgba(245,166,35,0.1); color:#d97706;">In Use</span>
+                            </div>
+                            <h4
+                                style="font-size:0.9rem; margin-bottom:0.5rem; color:var(--navy); padding-top:1rem; border-top:1px solid var(--border);">
+                                Next 5 Upcoming Bookings</h4>
+                            <ul style="list-style:none; font-size:0.85rem;">
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">
+                                    <strong>Now</strong> : Nursing Capping Ceremony Prep</li>
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">May 18, 8:00 AM :
+                                    CBA Presentation</li>
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">May 18, 1:00 PM :
+                                    Student Council Debate</li>
+                                <li style="padding:0.5rem 0; border-bottom:1px solid var(--border);">May 19, 9:00 AM :
+                                    University Mass Prep</li>
+                                <li style="padding:0.5rem 0;">May 20, 8:00 AM : General Faculty Assembly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Webcast Studio -->
+                <div id="tab-inv-studio" class="tab-content">
+                    <div class="card">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+                            <div>
+                                <h2 style="color:var(--navy); margin-bottom:0.25rem;">Morelos Webcast Studio</h2>
+                                <p style="color:var(--muted); font-size:0.9rem;">Managed by: Strategic Communications
+                                    Office (SCO), FSUU</p>
+                            </div>
+                            <span class="status-badge status-approved">Available</span>
+                        </div>
+
+                        <div class="grid-layout" style="gap:2rem;">
+                            <div>
+                                <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">A dedicated digital
+                                    webcast studio built for livestreaming and podcast production, featuring a green
+                                    screen/backdrop, control desk, and professional broadcast setup. Home of FSUU's 'On
+                                    the Sunny Side' web series.</p>
+
+                                <div
+                                    style="display:grid; grid-template-columns:120px 1fr; gap:0.5rem; font-size:0.85rem; margin-bottom:1.5rem;">
+                                    <div style="color:var(--muted); font-weight:600;">Location:</div>
+                                    <div>Morelos Campus, FSUU Basic Education Campus, Brgy. Libertad, Butuan City</div>
+                                    <div style="color:var(--muted); font-weight:600;">Admin Office:</div>
+                                    <div>2nd Floor, CBE Building, Main Campus</div>
+                                    <div style="color:var(--muted); font-weight:600;">Capacity:</div>
+                                    <div>3–5 persons on camera simultaneously</div>
+                                </div>
+
+                                <div class="info-box" style="margin-bottom:0; font-size:0.85rem;">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                    <div><strong>Studio reservations require:</strong><br>
+                                        (1) A formal Letter of Intent addressed to the SCO Director detailing purpose,
+                                        participant names, and a brief script/content outline;<br>
+                                        (2) Content approval ensuring alignment with FSUU branding standards;<br>
+                                        (3) Booking clearance after Director sign-off, coordinated with media staff.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4
+                                    style="font-size:0.95rem; margin-bottom:1rem; border-bottom:1px solid var(--border); padding-bottom:0.5rem;">
+                                    Next 5 Upcoming Studio Bookings</h4>
+                                <ul style="list-style:none; font-size:0.85rem;">
+                                    <li style="padding:0.75rem 0; border-bottom:1px solid var(--border);">
+                                        <strong>May 20, 2:00 PM</strong><br>
+                                        <span style="color:var(--muted);">FSUU Media - 'Sunny Side' Ep. 4
+                                            Recording</span>
+                                    </li>
+                                    <li style="padding:0.75rem 0; border-bottom:1px solid var(--border);">
+                                        <strong>May 21, 10:00 AM</strong><br>
+                                        <span style="color:var(--muted);">SCO Official - Promotional Video Shoot</span>
+                                    </li>
+                                    <li style="padding:0.75rem 0; border-bottom:1px solid var(--border);">
+                                        <strong>May 22, 1:00 PM</strong><br>
+                                        <span style="color:var(--muted);">CITE - Thesis Project Presentation
+                                            Livestream</span>
+                                    </li>
+                                    <li style="padding:0.75rem 0; border-bottom:1px solid var(--border);">
+                                        <strong>May 24, 9:00 AM</strong><br>
+                                        <span style="color:var(--muted);">FSUU Guidance - Webinar Broadcasting</span>
+                                    </li>
+                                    <li style="padding:0.75rem 0;">
+                                        <strong>May 25, 3:00 PM</strong><br>
+                                        <span style="color:var(--muted);">Student Council - Election Presidential
+                                            Debate</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Equipment -->
+                <div id="tab-inv-eq" class="tab-content">
+                    <h3 style="margin-bottom:1rem; font-size:1.1rem;">Group A — AVR Equipment</h3>
+                    <div class="grid-4" style="margin-bottom:2rem;">
+                        <div class="card" style="text-align:center; padding:1rem;">
+                            <div style="font-size:2rem; margin-bottom:0.5rem;">📽</div>
+                            <h4 style="font-size:0.9rem;">Projector</h4>
+                            <p style="font-size:0.8rem; color:var(--muted); margin-top:0.25rem;">3 available / 5 total
+                            </p>
+                        </div>
+                        <div class="card" style="text-align:center; padding:1rem;">
+                            <div style="font-size:2rem; margin-bottom:0.5rem;">🎤</div>
+                            <h4 style="font-size:0.9rem;">Microphone</h4>
+                            <p style="font-size:0.8rem; color:var(--muted); margin-top:0.25rem;">5 available / 8 total
+                            </p>
+                        </div>
+                        <div class="card" style="text-align:center; padding:1rem;">
+                            <div style="font-size:2rem; margin-bottom:0.5rem;">📷</div>
+                            <h4 style="font-size:0.9rem;">Camera</h4>
+                            <p style="font-size:0.8rem; color:var(--muted); margin-top:0.25rem;">1 available / 3 total
+                            </p>
+                        </div>
+                        <div class="card" style="text-align:center; padding:1rem;">
+                            <div style="font-size:2rem; margin-bottom:0.5rem;">🔊</div>
+                            <h4 style="font-size:0.9rem;">Sound System</h4>
+                            <p style="font-size:0.8rem; color:var(--muted); margin-top:0.25rem;">2 available / 2 total
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom:1rem; font-size:1.1rem;">Group B — Morelos Webcast Studio Equipment</h3>
+                    <div class="grid-4">
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Sony Alpha Camera</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                A7III / A6400. Multiple units for primary & wide-angle capture.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">2 Available</span>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Wireless Lavalier Mic Kit</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                Rode Wireless GO II / DJI Mic. For hosts & guests.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">3 Available</span>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Desktop Dynamic Mic</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                Podcast-style desk microphone.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">4 Available</span>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Audio Mixer Console</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                Rodecaster Pro / Yamaha MG. Multi-channel mixing.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">1 Available</span>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Live Video Switcher</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                ATEM Mini. Multi-cam broadcast control.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">1 Available</span>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Studio LED Panel Lights</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                Clean studio illumination setup.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">4 Available</span>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Ring Light + Softbox</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                Backdrop & fill lighting.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">2 Available</span>
+                        </div>
+                        <div class="card" style="padding:1rem;">
+                            <h4 style="font-size:0.9rem; margin-bottom:0.25rem;">Teleprompter Rig</h4>
+                            <p style="font-size:0.75rem; color:var(--muted); line-height:1.4; margin-bottom:0.5rem;">
+                                Tablet-mounted. Script reading over primary lens.</p>
+                            <span class="status-badge status-approved"
+                                style="font-size:0.65rem; padding:0.15rem 0.5rem;">1 Available</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. STAFF ACCOUNTS -->
+            <section id="sec-staff" class="page-section">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                        <h3>Manage Staff Accounts</h3>
+                        <button class="btn btn-primary" onclick="openModal('addStaffModal')">+ Add New Staff</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Date Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Staff Anne</td>
+                                    <td>anne@sconexus.edu.ph</td>
+                                    <td>Staff</td>
+                                    <td><span class="status-badge status-approved">Active</span></td>
+                                    <td>Jan 15, 2025</td>
+                                    <td>
+                                        <button class="btn-sm btn-outline">Edit</button>
+                                        <button class="btn-sm btn-outline">Deactivate</button>
+                                        <button class="btn-sm btn-outline"
+                                            style="color:var(--red); border-color:var(--red);">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr style="color:var(--muted);">
+                                    <td>Staff Mark</td>
+                                    <td>mark@sconexus.edu.ph</td>
+                                    <td>Staff</td>
+                                    <td><span class="status-badge status-inactive">Inactive</span></td>
+                                    <td>Feb 02, 2025</td>
+                                    <td>
+                                        <button class="btn-sm btn-outline">Edit</button>
+                                        <button class="btn-sm btn-outline">Activate</button>
+                                        <button class="btn-sm btn-outline"
+                                            style="color:var(--red); border-color:var(--red);">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. NOTIFICATIONS -->
+            <section id="sec-notifications" class="page-section">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                        <h3>All Notifications</h3>
+                        <button class="btn btn-outline btn-sm"
+                            onclick="showToast('Cleared', 'All notifications marked as read.')">Mark All as
+                            Read</button>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column;">
+                        <!-- Unread -->
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-offwhite);">
+                            <div style="color:var(--gold);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">Action Required: Pending Approval</p>
+                                <p style="font-size:0.85rem; color:var(--muted);">Booking VR-20250517-042 requires
+                                    Director clearance.</p>
+                                <p style="font-size:0.75rem; color:var(--muted); margin-top:0.25rem;">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-offwhite);">
+                            <div style="color:var(--accent-blue);"><svg width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">New Booking Submitted</p>
+                                <p style="font-size:0.85rem; color:var(--muted);">Webcast Studio request WS-20250517-010
+                                    submitted by FSUU Media.</p>
+                                <p style="font-size:0.75rem; color:var(--muted); margin-top:0.25rem;">3 hours ago</p>
+                            </div>
+                        </div>
+                        <div
+                            style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border); background:var(--bg-offwhite);">
+                            <div style="color:var(--red);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                                    </path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem; font-weight:600;">Equipment Overdue</p>
+                                <p style="font-size:0.85rem; color:var(--muted);">Camera from booking EQ-20250514-080
+                                    not returned.</p>
+                                <p style="font-size:0.75rem; color:var(--muted); margin-top:0.25rem;">4 hours ago</p>
+                            </div>
+                        </div>
+                        <!-- Read -->
+                        <div style="display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border);">
+                            <div style="color:var(--green);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg></div>
+                            <div>
+                                <p style="font-size:0.95rem;">Booking Approved by Staff</p>
+                                <p style="font-size:0.85rem; color:var(--muted);">EQ-20250516-101 was approved by Staff
+                                    Anne.</p>
+                                <p style="font-size:0.75rem; color:var(--muted); margin-top:0.25rem;">Yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modals -->
+
+    <!-- View Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+            <h2 style="margin-bottom:0.5rem;">Booking Details</h2>
+            <div style="font-family:monospace; color:var(--muted); margin-bottom:1.5rem;" id="modalRef">VR-20250517-042
+            </div>
+
+            <div class="grid-2" style="margin-bottom:1.5rem; font-size:0.9rem;">
+                <div><span class="form-label">Filer Name</span>Juan Dela Cruz</div>
+                <div><span class="form-label">User Type</span>Student (CITE)</div>
+                <div><span class="form-label">Date of Usage</span>May 19, 2025</div>
+                <div><span class="form-label">Time</span>10:00 AM - 12:00 PM</div>
+                <div style="grid-column: span 2;"><span class="form-label">Asset Requested</span><span
+                        id="modalAsset">AVR 1 (Morelos Campus)</span></div>
+                <div style="grid-column: span 2;"><span class="form-label">Purpose</span>General Assembly</div>
+            </div>
+
+            <div
+                style="background:var(--bg-offwhite); padding:1rem; border-radius:8px; margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <span class="form-label" style="margin-bottom:0;">Current Status</span>
+                    <span class="status-badge" id="modalStatusBadge"
+                        style="display:inline-block; margin-top:0.25rem;"></span>
+                </div>
+            </div>
+
+            <!-- Director Override Section -->
+            <div id="directorOverrideBlock"
+                style="display:none; border-top:1px solid var(--border); padding-top:1.5rem;">
+                <h4 style="margin-bottom:1rem; color:var(--navy);">Director Override</h4>
+                <div class="form-group">
+                    <label class="form-label">Remarks / Reason (Required)</label>
+                    <textarea class="form-control-full" id="overrideReason" rows="3"
+                        placeholder="Enter reason for changing the decision..."></textarea>
+                </div>
+                <div style="display:flex; gap:1rem;">
+                    <button class="btn btn-success" onclick="executeOverride('Approved')">Override to Approve</button>
+                    <button class="btn btn-danger" onclick="executeOverride('Rejected')">Override to Reject</button>
+                </div>
+            </div>
+
+            <div id="directorApproveBlock"
+                style="display:none; border-top:1px solid var(--border); padding-top:1.5rem;">
+                <h4 style="margin-bottom:1rem; color:var(--navy);">Pending Director Action</h4>
+                <div class="form-group" id="rejectReasonBlock" style="display:none;">
+                    <label class="form-label" style="color:var(--red);">Reason for Rejection (Required)</label>
+                    <textarea class="form-control-full" id="rejectReason" rows="2"></textarea>
+                </div>
+                <div style="display:flex; gap:1rem;">
+                    <button class="btn btn-success" onclick="execApprove('Current')">Approve Request</button>
+                    <button class="btn btn-danger" onclick="toggleRejectReason()">Reject Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Staff Modal -->
+    <div class="modal-overlay" id="addStaffModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('addStaffModal')">&times;</button>
+            <h2 style="margin-bottom:1.5rem;">Add New Staff</h2>
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control-full" placeholder="e.g. John Doe">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control-full" placeholder="e.g. john@sconexus.edu.ph">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Temporary Password</label>
+                <input type="password" class="form-control-full" value="staff123">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-control-full">
+                    <option>Active</option>
+                    <option>Inactive</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" style="width:100%; margin-top:1rem;" onclick="submitAddStaff()">Create
+                Account</button>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('reportModal')">&times;</button>
+            <div style="text-align:center; margin-bottom:1.5rem;">
+                <h2>SCO Nexus Analytics Report</h2>
+                <p style="color:var(--muted); font-size:0.85rem;">Prepared for: Ms. Suzette Viñas, SCO Director</p>
+                <p style="color:var(--muted); font-size:0.85rem;" id="reportDate"></p>
+            </div>
+            <div
+                style="background:var(--bg-offwhite); padding:1.5rem; border-radius:8px; font-size:0.9rem; line-height:1.6;">
+                <p><strong>Period:</strong> May 2025</p>
+                <p><strong>Total Bookings:</strong> 142</p>
+                <p><strong>Approval Rate:</strong> 85%</p>
+                <p><strong>Most Active User Type:</strong> Students (55%)</p>
+                <p><strong>Top Venue:</strong> AVR 1</p>
+                <p><strong>Top Equipment:</strong> Microphone</p>
+            </div>
+            <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                <button class="btn btn-primary" style="flex:1;" onclick="window.print()">Print Report</button>
+                <button class="btn btn-outline" style="flex:1;" onclick="closeModal('reportModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Session Check
+        if (sessionStorage.getItem('sco_role') !== 'director') {
+            window.location.href = 'staff-login.html';
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'staff-login.html';
+        }
+
+        // Navigation
+        function navigate(sectionId, title) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('sec-' + sectionId).classList.add('active');
+
+            document.querySelectorAll('.sidebar-nav li').forEach(el => el.classList.remove('active'));
+            document.getElementById('nav-' + sectionId).classList.add('active');
+
+            document.getElementById('page-title').textContent = title;
+
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+
+            // Init charts if navigating to analytics
+            if (sectionId === 'analytics' && !window.chartsInitialized) {
+                initCharts();
+                window.chartsInitialized = true;
+            }
+        }
+
+        // Tabs
+        function switchTab(group, tabId) {
+            const parentSection = event.target.closest('section');
+            parentSection.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+
+            parentSection.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${group}-${tabId}`).classList.add('active');
+        }
+
+        // Modals
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function openBookingModal(ref, status) {
+            document.getElementById('modalRef').textContent = ref;
+            const badge = document.getElementById('modalStatusBadge');
+            badge.textContent = status;
+
+            if (ref.startsWith('WS')) document.getElementById('modalAsset').textContent = "Morelos Webcast Studio";
+            else if (ref.startsWith('VR')) document.getElementById('modalAsset').textContent = "AVR Room";
+            else document.getElementById('modalAsset').textContent = "Equipment";
+
+            badge.className = 'status-badge';
+            if (status === 'Pending') badge.classList.add('status-pending');
+            else if (status === 'Approved') badge.classList.add('status-approved');
+            else badge.classList.add('status-rejected');
+
+            const overBlock = document.getElementById('directorOverrideBlock');
+            const appBlock = document.getElementById('directorApproveBlock');
+
+            if (status === 'Pending') {
+                appBlock.style.display = 'block';
+                overBlock.style.display = 'none';
+                document.getElementById('rejectReasonBlock').style.display = 'none';
+            } else {
+                appBlock.style.display = 'none';
+                overBlock.style.display = 'block';
+            }
+
+            openModal('bookingModal');
+        }
+
+        function executeOverride(newStatus) {
+            const reason = document.getElementById('overrideReason').value;
+            if (!reason) { alert("Please provide a reason to override."); return; }
+            closeModal('bookingModal');
+            showToast(`Success`, `Booking status overridden to ${newStatus}. Alert sent to user.`);
+            simulateEmailAlert();
+        }
+
+        function execApprove(ref) {
+            closeModal('bookingModal');
+            showToast('Approved', `Request has been approved.`);
+            simulateEmailAlert();
+            updateBadge();
+        }
+
+        let rejectingRef = false;
+        function toggleRejectReason() {
+            const block = document.getElementById('rejectReasonBlock');
+            if (block.style.display === 'none') {
+                block.style.display = 'block';
+            } else {
+                const reason = document.getElementById('rejectReason').value;
+                if (!reason) { alert("Please provide a reason for rejection."); return; }
+                closeModal('bookingModal');
+                showToast('Rejected', `Request has been rejected.`);
+                simulateEmailAlert();
+                updateBadge();
+            }
+        }
+
+        function promptReject(ref) {
+            const reason = prompt(`Enter reason for rejecting ${ref}:`);
+            if (reason) {
+                showToast('Rejected', `Request ${ref} rejected. Reason logged.`);
+                simulateEmailAlert();
+                updateBadge();
+            }
+        }
+
+        function updateBadge() {
+            const badge = document.getElementById('app-badge');
+            const navBadge = document.getElementById('notifBadge');
+            let c = parseInt(badge.textContent);
+            if (c > 0) {
+                badge.textContent = c - 1;
+                navBadge.textContent = c - 1;
+            }
+        }
+
+        function submitAddStaff() {
+            closeModal('addStaffModal');
+            showToast('Account Created', 'New staff account has been successfully created.');
+        }
+
+        // Toast functionality
+        function showToast(title, msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div style="background:var(--light-blue); color:var(--accent-blue); padding:0.5rem; border-radius:50%;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                <div>
+                    <strong style="display:block; font-size:0.9rem; margin-bottom:0.15rem;">${title}</strong>
+                    <span style="font-size:0.8rem; color:var(--muted);">${msg}</span>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function simulateEmailAlert() {
+            setTimeout(() => {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = `
+                    <div style="background:rgba(245,166,35,0.2); color:var(--gold); padding:0.5rem; border-radius:50%;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+                    <div>
+                        <strong style="display:block; font-size:0.9rem; margin-bottom:0.15rem;">Alert Sent</strong>
+                        <span style="font-size:0.8rem; color:var(--muted);">📧 Email & SMS alert sent to Ms. Suzette Viñas</span>
+                    </div>
+                `;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000); // 3 seconds
+            }, 500);
+        }
+
+        // Init date on report modal
+        document.getElementById('reportDate').textContent = new Date().toLocaleDateString();
+
+        // Chart.js Init
+        function initCharts() {
+            const commonOptions = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } };
+
+            // 1. Line - Trends (Venue vs Equipment)
+            new Chart(document.getElementById('chartTrends'), {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [
+                        { label: 'Venue & Studio', data: [15, 22, 18, 30], borderColor: '#1A2B6B', tension: 0.3 },
+                        { label: 'Equipment', data: [22, 10, 24, 30], borderColor: '#F5A623', tension: 0.3 }
+                    ]
+                },
+                options: commonOptions
+            });
+
+            // 2. Bar - Venue Comparison
+            new Chart(document.getElementById('chartVenue'), {
+                type: 'bar',
+                data: {
+                    labels: ['AVR 1', 'AVR 2', 'Morelos Webcast Studio'],
+                    datasets: [{ label: 'Bookings', data: [45, 26, 18], backgroundColor: ['#2B5BE6', '#1A2B6B', '#F5A623'] }]
+                },
+                options: { ...commonOptions, plugins: { legend: { display: false } } }
+            });
+
+            // 3. H-Bar - Equipment (All combined for overview)
+            new Chart(document.getElementById('chartEq'), {
+                type: 'bar',
+                data: {
+                    labels: ['Projector', 'Microphone', 'Sony Camera', 'Desktop Mic', 'Ring Light'],
+                    datasets: [{ label: 'Times Borrowed', data: [60, 45, 30, 25, 20], backgroundColor: '#10B981' }]
+                },
+                options: { ...commonOptions, indexAxis: 'y', plugins: { legend: { display: false } } }
+            });
+
+            // 4. Doughnut - User Type
+            new Chart(document.getElementById('chartUser'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Students', 'Faculty', 'External'],
+                    datasets: [{ data: [55, 30, 15], backgroundColor: ['#2B5BE6', '#F5A623', '#1A2B6B'] }]
+                },
+                options: commonOptions
+            });
+
+            // 5. Stacked Bar - Status
+            new Chart(document.getElementById('chartStatus'), {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+                    datasets: [
+                        { label: 'Approved', data: [40, 50, 45, 60, 55], backgroundColor: '#10B981' },
+                        { label: 'Rejected', data: [5, 2, 4, 1, 3], backgroundColor: '#EF4444' },
+                        { label: 'Pending', data: [0, 0, 0, 2, 12], backgroundColor: '#F5A623' }
+                    ]
+                },
+                options: { ...commonOptions, scales: { x: { stacked: true }, y: { stacked: true } } }
+            });
+        }
+
+        // Check if new booking notification needs to trigger on load
+        // Just a mock display for the email/SMS toast
+        setTimeout(() => {
+            simulateEmailAlert();
+        }, 1500);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCO Nexus | FSUU Venue & Equipment Reservation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #1A2B6B;
+            --accent-blue: #2B5BE6;
+            --light-blue: #DBEAFE;
+            --gold: #F5A623;
+            --bg-white: #FFFFFF;
+            --bg-offwhite: #F8FAFF;
+            --muted: #64748B;
+            --border: #E2EAF4;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 4vw, 2rem);
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(245, 166, 35, 0.3);
+            background-color: #e59816;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-blue {
+            background-color: var(--accent-blue);
+            color: white !important;
+            padding: 0.65rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            display: inline-block;
+        }
+        
+        .btn-blue:hover {
+            background-color: #1e4ed8;
+            box-shadow: 0 8px 15px rgba(43, 91, 230, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Nav Bar */
+        .navbar {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: clamp(0.75rem, 1.5vw, 1.25rem) 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-logo {
+            height: 42px;
+            width: auto;
+        }
+
+        .logo-title {
+            font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+            font-weight: 700;
+            color: var(--navy);
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: -0.3px;
+        }
+
+        /* Hamburger Menu */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .nav-hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--navy);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .nav-hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(1rem, 2vw, 2.25rem);
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+            color: #334155;
+            transition: color 0.2s;
+            font-family: 'DM Sans', sans-serif;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: #1E3A8A; /* Vibrant royal blue */
+            color: white;
+            padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: clamp(2rem, 4vw, 4rem);
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 0.5rem 1.25rem;
+            border-radius: 99px;
+            font-size: 0.825rem;
+            font-weight: 500;
+            color: #FFFFFF;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(4px);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            line-height: 1.15;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+            max-width: 520px;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .hero-preview {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-card {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 540px;
+            background-color: rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 16 / 10;
+        }
+
+        /* Stats Strip */
+        .stats {
+            background-color: var(--bg-white);
+            padding: clamp(2rem, 4vw, 3.5rem) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: clamp(1rem, 2vw, 2rem);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-num {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features {
+            padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+            background-color: var(--bg-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 4vw, 4rem);
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(1rem, 2vw, 2rem);
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            border: 1.5px solid #BFDBFE;
+            border-radius: 16px;
+            padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+            line-height: 1.5;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card.highlighted {
+            background-color: #BFDBFE; /* soft light blue background */
+            border: 1.5px solid var(--accent-blue);
+        }
+
+        .feature-card.highlighted h3 {
+            color: var(--navy);
+        }
+
+        .feature-card.highlighted p {
+            color: var(--navy);
+            opacity: 0.95;
+        }
+
+        /* How it Works */
+        .process {
+            background-color: var(--bg-offwhite);
+            padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+        }
+
+        .process-row {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: clamp(2.5rem, 5vw, 4.5rem);
+            z-index: 1;
+        }
+
+        .process-line {
+            position: absolute;
+            top: 32px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background-color: var(--accent-blue);
+            z-index: 0;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            width: 22%;
+        }
+
+        .step-number {
+            width: clamp(48px, 6vw, 64px);
+            height: clamp(48px, 6vw, 64px);
+            background: white;
+            border: 4px solid var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            font-weight: 700;
+            color: #1E293B;
+            margin: 0 auto 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .process-step h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Who it's For */
+        .users {
+            padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+            background-color: var(--bg-white);
+        }
+
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(1rem, 2vw, 2rem);
+        }
+
+        .user-card {
+            text-align: center;
+            padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.25rem);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .user-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-color: var(--light-blue);
+        }
+
+        .user-icon-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            height: 60px;
+            color: var(--navy);
+        }
+
+        .user-card h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .user-card p {
+            color: var(--muted);
+            font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+            line-height: 1.6;
+        }
+
+        .blue-link {
+            color: var(--accent-blue);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent-blue);
+        }
+
+        .blue-link:hover {
+            border-bottom-style: solid;
+        }
+
+        /* CTA Banner */
+        .cta {
+            padding: 0 clamp(1rem, 3vw, 2rem) clamp(3.5rem, 7vw, 6.5rem);
+            background-color: var(--bg-white);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1E3A8A 0%, #0B132B 100%);
+            border-radius: 20px;
+            padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            color: #FFFFFF;
+        }
+
+        .cta-box h2 {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+            margin-bottom: 1.25rem;
+            line-height: 1.2;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            margin-bottom: 2.25rem;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #070D24;
+            color: white;
+            padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem) 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: clamp(2rem, 4vw, 4rem);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: clamp(2rem, 4vw, 3.5rem);
+        }
+
+        .footer-brand {
+            max-width: 420px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.1rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links-list, .footer-contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links-list li, .footer-contact-list li {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .footer-links-list li a {
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.2s;
+        }
+
+        .footer-links-list li a:hover {
+            color: white;
+        }
+
+        .bullet {
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.85rem;
+            padding-top: 2.5rem;
+        }
+
+        /* Scroll Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+        /* Large desktop - slight tightening */
+        @media (max-width: 1200px) {
+            .hero .container { gap: 3rem; }
+            .features-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+            .footer-grid { gap: 3rem; }
+        }
+
+        /* Medium - tablet landscape */
+        @media (max-width: 1024px) {
+            .nav-links { gap: 1.25rem; }
+            .nav-links a { font-size: 0.85rem; }
+            .hero .container { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .users-grid { grid-template-columns: repeat(3, 1fr); }
+            .stats .container { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* Tablet portrait - major layout shifts */
+        @media (max-width: 768px) {
+            /* Navbar: hide links, show hamburger */
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-white);
+                flex-direction: column;
+                gap: 0;
+                border-top: 1px solid var(--border);
+                border-bottom: 2px solid var(--accent-blue);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+                z-index: 999;
+            }
+            .nav-links.mobile-open {
+                display: flex;
+            }
+            .nav-links a {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                border-bottom: 1px solid var(--border);
+                width: 100%;
+                text-align: left;
+            }
+            .nav-links a:last-child {
+                border-bottom: none;
+                margin: 1rem 2rem;
+                width: calc(100% - 4rem);
+                text-align: center;
+            }
+            .nav-hamburger { display: flex; }
+            .navbar { position: relative; }
+            .nav-logo { height: 34px; }
+
+            /* Hero: stack vertically */
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+            .hero-badge { margin-left: auto; margin-right: auto; }
+            .hero p { margin-left: auto; margin-right: auto; max-width: 100%; }
+            .hero-actions { justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+            .hero-preview { justify-content: center; }
+            .image-card { max-width: 480px; }
+
+            /* Stats: 2 columns */
+            .stats .container { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+            /* Features: 2 columns */
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+
+            /* Process: column layout */
+            .process-row { flex-direction: column; gap: 2.5rem; align-items: center; }
+            .process-line { display: none; }
+            .process-step { width: min(320px, 100%); }
+
+            /* Users: 1 column */
+            .users-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-brand { grid-column: 1 / -1; }
+        }
+
+        /* Mobile large */
+        @media (max-width: 600px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .stats .container { grid-template-columns: repeat(2, 1fr); }
+            .users-grid { grid-template-columns: 1fr; max-width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Mobile small */
+        @media (max-width: 480px) {
+            .stats .container { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .hero-actions { flex-direction: column; align-items: center; }
+            .hero-actions a { width: 100%; text-align: center; }
+            .btn-primary, .btn-outline { padding: 0.75rem 1.25rem; font-size: 0.95rem; }
+            .cta-box { border-radius: 14px; }
+            .process-step { width: 100%; }
+        }
+
+        /* Chatbot CSS */
+        .chatbot-wrapper {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            font-family: var(--font-body);
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .chat-header {
+            background: var(--navy);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-logo {
+            width: 32px;
+            height: 32px;
+            background: white;
+            color: var(--navy);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chat-title-text strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .chat-title-text span {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .chat-close:hover {
+            opacity: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: var(--bg-offwhite);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            background: white;
+            color: var(--navy);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .message.user {
+            background: var(--accent-blue);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-family: var(--font-body);
+            transition: border-color 0.2s;
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .chat-input-area button {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 0 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chat-input-area button:hover {
+            background: #1E4ED8;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.75rem 1rem;
+            background: white;
+            border-radius: 12px;
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+            box-shadow: var(--shadow-sm);
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--muted);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quick-reply {
+            background: white;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 0.4rem 0.8rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-reply:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/URIOS_1901_Logo.png" alt="FSUU Crest" class="nav-logo">
+                <span class="logo-title">Reserve and Booking System</span>
+            </div>
+            <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Home</a>
+                <a href="explore.html#policies">Policies</a>
+                <a href="explore.html#availability">Availability</a>
+                <a href="explore.html#track">Track Booking</a>
+                <a href="staff-login.html">Login</a>
+                <a href="booking-hub.html" class="btn-blue">Start Booking</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <div class="hero-badge">
+                    SCO Venue & Equipment Reservation
+                </div>
+                <h1>Reserve Smarter.<br>Manage Better.<br><span>At FSUU.</span></h1>
+                <p>The official unified reservation platform for all Audio-Visual Rooms, studios, and multimedia equipment across Main and Morelos campuses.</p>
+                <div class="hero-actions">
+                    <a href="booking-hub.html" class="btn-primary">Start Booking</a>
+                    <a href="#features" class="btn-outline">Explore Features</a>
+                </div>
+            </div>
+            
+            <div class="hero-preview fade-up">
+                <div class="image-card">
+                    <img src="fsuu-court.jpg" alt="FSUU Court" class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="stats">
+        <div class="container fade-up">
+            <div class="stat-item">
+                <div class="stat-num">2+</div>
+                <div class="stat-label">AVR Rooms</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Equipment Units</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">10,000+</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">2,500+</div>
+                <div class="stat-label">Monthly Bookings</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Everything in One Platform</h2>
+                <p>Designed for students, faculty, and external users of FSUU</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card highlighted fade-up">
+                    <h3>Multi-Campus Dashboard</h3>
+                    <p>Easily book AVRs, studios, and halls at the Main and Morelos campuses.</p>
+                </div>
+                
+                <div class="feature-card fade-up">
+                    <h3>Live Equipment Catalog</h3>
+                    <p>Check real-time availability of cameras, projectors, and other multimedia gear before reserving.</p>
+                </div>
+                
+                <div class="feature-card fade-up">
+                    <h3>Instant Alerts</h3>
+                    <p>Stay on track with text and email updates, timely reminders, and overdue alerts.</p>
+                </div>
+                
+                <div class="feature-card fade-up">
+                    <h3>Digital Approval</h3>
+                    <p>Go paperless with instant SCO verification</p>
+                </div>
+                
+                <div class="feature-card fade-up">
+                    <h3>Digital Reservation Slip</h3>
+                    <p>Instantly access your venue with an auto-generated QR confirmation slip.</p>
+                </div>
+                
+                <div class="feature-card fade-up">
+                    <h3>Grace Period Policy</h3>
+                    <p>Slots auto-cancel after a 15–20 minute no-show, featuring a fair excuse-handling system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="process">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>How It Works</h2>
+                <p>Simple 4-step process for students & faculty</p>
+            </div>
+            
+            <div class="process-row fade-up">
+                <div class="process-line"></div>
+                
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Browse & Select</h4>
+                    <p>View real-time availability for AVR's or equipment.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Submit Request</h4>
+                    <p>Fill the digital form</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Get Confirmed</h4>
+                    <p>Receive your digital confirmation slip and await staff approval.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Smart Alerts</h4>
+                    <p>Get reminders before time start and end to avoid overrun.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who it's For -->
+    <section class="users">
+        <div class="container">
+            <div class="users-grid">
+                <div class="user-card fade-up">
+                    <div class="user-icon-container">
+                        <svg viewBox="0 0 24 24" width="60" height="60" fill="currentColor">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" fill="#4B5563"/>
+                        </svg>
+                    </div>
+                    <h3>Students</h3>
+                    <p>For class presentations, organizational meetings, and academic productions. Requires a <a href="explore.html#policies" class="blue-link">valid School ID and Reference No.</a></p>
+                </div>
+                <div class="user-card fade-up">
+                    <div class="user-icon-container">
+                        <svg viewBox="0 0 24 24" width="60" height="60" fill="currentColor">
+                            <path d="M12 2L1 7v2h22V7L12 2zm-9 9h3v8H3v-8zm5 0h3v8H8v-8zm5 0h3v8h-3v-8zm5 0h3v8h-3v-8zM2 20h20v2H2v-2z" fill="#2B5BE6"/>
+                        </svg>
+                    </div>
+                    <h3>Faculty Member</h3>
+                    <p>For special classes, departmental seminars, and college events. Requires an <a href="explore.html#policies" class="blue-link">Employee ID and Reference No.</a></p>
+                </div>
+                <div class="user-card fade-up">
+                    <div class="user-icon-container">
+                        <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </div>
+                    <h3>External Users</h3>
+                    <p>For corporate seminars, board exams, and public events. Requires a <a href="explore.html#policies" class="blue-link">formal letter of request and approved fee payment.</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box fade-up">
+                <h2>Ready to Reserve Spaces and Book Equipment?</h2>
+                <p>Join thousands of Urian students and faculty who have streamlined their venue and equipment booking experience.</p>
+                <a href="booking-hub.html" class="btn-primary">Start Booking</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>SCO Nexus</h2>
+                    <p>The official venue and equipment reservation platform for the Father Saturnino Urios University community.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links-list">
+                        <li><span class="bullet">•</span> <a href="explore.html#availability">Live Availability</a></li>
+                        <li><span class="bullet">•</span> <a href="explore.html#policies">Guidelines & Policies</a></li>
+                        <li><span class="bullet">•</span> <a href="explore.html#track">Track Booking Status</a></li>
+                        <li><span class="bullet">•</span> <a href="staff-login.html">Staff Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact-list">
+                        <li><span class="bullet">•</span> Strategic Communication Office</li>
+                        <li><span class="bullet">•</span> +63 950 5555636</li>
+                        <li><span class="bullet">•</span> admin@urios.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Father Saturnino Urios University - Strategic Community Office. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-wrapper">
+        <button id="chat-toggle" class="chat-toggle" aria-label="Open chat">
+            💬
+        </button>
+        <div id="chat-window" class="chat-window">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <div class="chat-logo">S</div>
+                    <div class="chat-title-text">
+                        <strong>SCO Nexus Assistant</strong>
+                        <span>Online</span>
+                    </div>
+                </div>
+                <button id="chat-close" class="chat-close">&times;</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot">
+                    Hi! I'm the SCO Nexus virtual assistant. How can I help you with your booking today?
+                    <div class="quick-replies" id="quick-replies">
+                        <button class="quick-reply">Available AVRs?</button>
+                        <button class="quick-reply">Grace Period?</button>
+                        <button class="quick-reply">How to cancel?</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your message..." />
+                <button id="chat-send" aria-label="Send message">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll Fade-Up Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Chatbot Logic
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatWindow = document.getElementById('chat-window');
+        const chatClose = document.getElementById('chat-close');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const chatSend = document.getElementById('chat-send');
+        const quickRepliesContainer = document.getElementById('quick-replies');
+
+        // Chatbot state
+        const chatHistory = [];
+        
+        // Context rules based on the prompt
+        const systemPrompt = `You are the SCO Nexus Assistant, a helpful AI for the Venue and Equipment Reservation System at Father Saturnino Urios University (FSUU).
+Answer strictly based on this knowledge base:
+- What AVR rooms are available?: AVR 1 (Morelos Campus, 80 pax) and AVR 2 (Main Campus, 150 pax)
+- What equipment can I borrow?: Projector, Microphone, Camera, Sound System
+- Grace period?: 15-20 minutes. If you don't arrive within that time without a valid excuse, your booking is automatically cancelled.
+- Cancellation rule?: You must cancel at least 1 day before your scheduled booking.
+- Who can book?: FSUU Students (School ID + O.R.), Faculty (Employee ID + endorsement letter), and External Users (letter of request + fee).
+- Advance booking?: All bookings must be made at least 3 days in advance.
+- External user requirements?: External users must submit a formal letter of request and pay the corresponding venue/equipment fee.
+- What happens if I damage equipment?: Any breakage or damage including the microphone, LCD Projector, and sound system will be charged to the filer.`;
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        function addMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            msgDiv.textContent = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgDiv;
+        }
+
+        function addTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return typingDiv;
+        }
+
+        async function handleChat(messageText) {
+            if (!messageText.trim()) return;
+
+            if (quickRepliesContainer) {
+                quickRepliesContainer.style.display = 'none';
+            }
+
+            addMessage(messageText, 'user');
+            chatInput.value = '';
+
+            const typingIndicator = addTypingIndicator();
+            chatHistory.push({ role: 'user', content: messageText });
+
+            try {
+                // Mock API connection for Anthropic as established in prior session
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'anthropic-version': '2023-06-01'
+                        // API Key would be securely managed backend in production
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-3-5-sonnet-20241022',
+                        max_tokens: 500,
+                        system: systemPrompt,
+                        messages: chatHistory
+                    })
+                });
+
+                if (chatMessages.contains(typingIndicator)) {
+                    chatMessages.removeChild(typingIndicator);
+                }
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data && data.content && data.content[0]) {
+                        const botText = data.content[0].text;
+                        addMessage(botText, 'bot');
+                        chatHistory.push({ role: 'assistant', content: botText });
+                    }
+                } else {
+                    // Fallback to static responses if API is not authenticated for demo
+                    const lowerMsg = messageText.toLowerCase();
+                    let fallbackText = "I'm having trouble connecting to the live server. Please refer to our guidelines.";
+                    
+                    if (lowerMsg.includes('avr') || lowerMsg.includes('rooms')) {
+                        fallbackText = "AVR 1 (Morelos Campus, 80 pax) and AVR 2 (Main Campus, 150 pax) are available for booking.";
+                    } else if (lowerMsg.includes('grace')) {
+                        fallbackText = "We have a 15-20 minute grace period. If you don't arrive within that time without a valid excuse, your booking is automatically cancelled.";
+                    } else if (lowerMsg.includes('cancel')) {
+                        fallbackText = "You must cancel at least 1 day before your scheduled booking.";
+                    }
+                    
+                    addMessage(fallbackText, 'bot');
+                }
+            } catch (e) {
+                if (chatMessages.contains(typingIndicator)) {
+                    chatMessages.removeChild(typingIndicator);
+                }
+                
+                // Fallback for no connection
+                const lowerMsg = messageText.toLowerCase();
+                let fallbackText = "I'm currently in demo mode. Please contact vpadmin@urios.edu.ph for help.";
+                
+                if (lowerMsg.includes('avr') || lowerMsg.includes('room')) fallbackText = "AVR 1 (80 pax) and AVR 2 (150 pax) are available.";
+                else if (lowerMsg.includes('grace')) fallbackText = "The grace period is 15-20 minutes.";
+                else if (lowerMsg.includes('cancel')) fallbackText = "Please cancel at least 1 day in advance.";
+                
+                addMessage(fallbackText, 'bot');
+            }
+        }
+
+        chatSend.addEventListener('click', () => handleChat(chatInput.value));
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChat(chatInput.value);
+        });
+
+        document.querySelectorAll('.quick-reply').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                handleChat(e.target.textContent);
+            });
+        });
+
+        // ── Mobile Nav Toggle ──
+        const hamburger = document.getElementById('navHamburger');
+        const navLinks  = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('mobile-open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close menu when any nav link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('mobile-open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
+</html>

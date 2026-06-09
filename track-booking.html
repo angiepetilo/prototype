@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCO Nexus | Track Booking Status</title>
+
+  <!-- Google Fonts: DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🎨 DESIGN SYSTEM & COLOR TOKENS */
+    :root {
+      --navy:       #1A2B6B;
+      --blue:       #2B5BE6;
+      --sky:        #5BB8F5;
+      --sky-light:  #EBF5FF;
+      --gold:       #F5A623;
+      --gold-light: #FEF6E7;
+      --dark:       #1A1A2E;
+      --white:      #FFFFFF;
+      --page:       #F5F6FA;
+      --border:     #E2E8F0;
+      --text-h:     #1A1A2E;
+      --text-b:     #2D3748;
+      --text-m:     #718096;
+      --green:      #38A169;  --green-bg: #F0FFF4;
+      --red:        #E53E3E;  --red-bg:   #FFF5F5;
+      --amber:      #D97706;  --amber-bg: #FFFBEB;
+      --shadow-sm:  0 1px 3px rgba(26,26,46,0.08);
+      --shadow-md:  0 4px 12px rgba(26,26,46,0.10);
+      --shadow-lg:  0 8px 24px rgba(26,26,46,0.12);
+      
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* 🧱 RESET & GENERAL RESETS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--page);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-b);
+      background-color: var(--page);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color var(--transition-fast);
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn var(--transition-normal) forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 📞 1. TOP BAR */
+    .top-bar {
+      background-color: var(--sky);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 500;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(26, 43, 107, 0.1);
+    }
+
+    .top-bar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .top-bar-contact {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .top-bar-contact a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .top-bar-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .top-bar-title {
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* 🍔 2. NAVBAR (STICKY) */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      transition: background-color var(--transition-normal);
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* Logo Styling */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .logo-title span {
+      color: var(--blue);
+    }
+
+    .logo-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-m);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    /* Desktop Navigation Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-b);
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-link:hover {
+      color: var(--blue);
+    }
+
+    .nav-link.active {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--blue);
+      border-radius: 2px;
+    }
+
+    .btn-start-booking {
+      background-color: var(--blue);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(43, 91, 230, 0.2);
+    }
+
+    .btn-start-booking:hover {
+      background-color: var(--navy);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(43, 91, 230, 0.3);
+    }
+
+    /* Mobile Toggle */
+    .mobile-menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      width: 30px;
+      height: 30px;
+      justify-content: center;
+      z-index: 1002;
+    }
+
+    .mobile-menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--navy);
+      border-radius: 2px;
+      transition: all var(--transition-normal);
+    }
+
+    /* Mobile Menu Toggle Active States */
+    .mobile-menu-toggle.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Mobile Nav Drawer */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      left: 100%;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--white);
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      padding: 6rem 2rem 2rem;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      transition: left var(--transition-normal) ease;
+    }
+
+    .mobile-nav.active {
+      left: 0;
+    }
+
+    .mobile-nav .nav-link {
+      font-size: 1.2rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav .btn-start-booking {
+      margin-top: 1rem;
+      padding: 0.8rem;
+      font-size: 1.05rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* 🛡 3. PAGE HERO */
+    .hero {
+      background-color: var(--navy);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .hero-pill {
+      background-color: rgba(91, 184, 245, 0.18);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-title {
+      color: var(--white);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtext {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.92rem;
+      max-width: 620px;
+    }
+
+    /* 🔍 4. SEARCH CARD (MAIN SECTION) */
+    .search-section {
+      position: relative;
+      z-index: 10;
+      padding-bottom: 4rem;
+    }
+
+    .search-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      max-width: 560px;
+      margin: -48px auto 0;
+      overflow: hidden;
+      position: relative;
+      transition: transform var(--transition-normal);
+    }
+
+    .search-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-color: var(--navy);
+    }
+
+    .search-card-header {
+      padding: 2rem 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-icon-circle {
+      width: 48px;
+      height: 48px;
+      background-color: var(--sky-light);
+      color: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .search-icon-circle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .search-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-h);
+    }
+
+    .search-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-m);
+      margin-top: 0.2rem;
+    }
+
+    .search-form {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-h);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .form-label span.req {
+      color: var(--red);
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-m);
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 44px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 1rem 0 42px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-h);
+      transition: all var(--transition-fast);
+    }
+
+    .form-input::placeholder {
+      color: #A0AEC0;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(43, 91, 230, 0.12);
+    }
+
+    .form-helper {
+      font-size: 0.78rem;
+      color: var(--text-m);
+      margin-top: 0.2rem;
+    }
+
+    /* Track Button & Spinner */
+    .btn-track {
+      background-color: var(--blue);
+      color: var(--white);
+      font-weight: 600;
+      height: 48px;
+      border-radius: 999px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(43, 91, 230, 0.15);
+      position: relative;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .btn-track:hover {
+      background-color: var(--navy);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 16px rgba(26, 43, 107, 0.2);
+    }
+
+    .btn-track:disabled {
+      background-color: var(--text-m);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--white);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 🏷️ STATUS BADGES Styling */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.4rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1;
+      width: fit-content;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-badge.pending-verification {
+      background-color: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(217, 119, 6, 0.15);
+    }
+
+    .status-badge.pending-approval {
+      background-color: #EBF8FF;
+      color: #2C5282;
+      border: 1px solid rgba(44, 82, 130, 0.15);
+    }
+
+    .status-badge.approved {
+      background-color: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(56, 161, 105, 0.15);
+    }
+
+    .status-badge.declined {
+      background-color: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(229, 62, 62, 0.15);
+    }
+
+    .status-badge.completed {
+      background-color: var(--sky-light);
+      color: var(--blue);
+      border: 1px solid rgba(43, 91, 230, 0.15);
+    }
+
+    .status-badge.overdue {
+      background-color: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(229, 62, 62, 0.2);
+    }
+
+    .status-badge.cancelled {
+      background-color: var(--page);
+      color: var(--text-m);
+      border: 1px solid var(--border);
+    }
+
+    /* 📈 5. RESULTS CONTAINER */
+    .result-section {
+      max-width: 760px;
+      margin: -24px auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Outcome A: Booking Found Card */
+    .booking-found-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Header Strip */
+    .result-header-strip {
+      background-color: var(--navy);
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .result-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .result-ref-number {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .booking-type-pill {
+      background-color: rgba(91, 184, 245, 0.2);
+      color: var(--sky);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(91, 184, 245, 0.15);
+    }
+
+    /* Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 2rem;
+      gap: 1.5rem;
+      background-color: var(--white);
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      color: var(--text-m);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-h);
+    }
+
+    /* Dividers inside the grid */
+    .grid-divider {
+      grid-column: span 2;
+      height: 1px;
+      background-color: var(--border);
+    }
+
+    /* Current Status block */
+    .status-status-block {
+      background-color: var(--page);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .status-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-h);
+    }
+
+    .status-explanation {
+      font-size: 0.92rem;
+      color: var(--text-b);
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      line-height: 1.6;
+    }
+
+    .status-last-updated {
+      font-size: 0.78rem;
+      color: var(--text-m);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Action Buttons Row */
+    .action-buttons-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-outline-blue {
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline-blue:hover {
+      background-color: var(--blue);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-gray {
+      border: 2px solid var(--text-m);
+      color: var(--text-b);
+      font-weight: 700;
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline-gray:hover {
+      background-color: var(--text-m);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* Outcome B: Error Card */
+    .booking-error-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .error-icon-circle {
+      width: 64px;
+      height: 64px;
+      background-color: var(--red-bg);
+      color: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .error-icon-circle svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .error-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-h);
+    }
+
+    .error-body {
+      font-size: 0.95rem;
+      color: var(--text-b);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .tip-box {
+      background-color: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      max-width: 500px;
+      width: 100%;
+      color: var(--amber);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .tip-box strong {
+      color: #975A16;
+    }
+
+    .btn-try-again {
+      background-color: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-try-again:hover {
+      background-color: var(--navy);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ℹ️ 6. HELP SECTION */
+    .help-section {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5rem 0;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .help-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+    }
+
+    .help-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--sky);
+    }
+
+    .help-icon-circle {
+      width: 52px;
+      height: 52px;
+      background-color: var(--sky-light);
+      color: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .help-icon-circle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .help-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-h);
+      margin-bottom: 0.5rem;
+    }
+
+    .help-body {
+      font-size: 0.85rem;
+      color: var(--text-m);
+      line-height: 1.6;
+    }
+
+    .help-body a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .help-body a:hover {
+      text-decoration: underline;
+    }
+
+    /* IntersectionObserver Fade-up animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 🏢 7. FOOTER */
+    .footer {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 4.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.2fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo-icon {
+      width: 36px;
+      height: 36px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--sky);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .footer-logo-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .footer-logo-title span {
+      color: var(--sky);
+    }
+
+    .footer-logo-subtitle {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 500;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .footer-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.5rem;
+      width: fit-content;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-link-item {
+      font-size: 0.88rem;
+    }
+
+    .footer-link-item a {
+      color: rgba(255, 255, 255, 0.70);
+    }
+
+    .footer-link-item a:hover {
+      color: var(--sky);
+      padding-left: 4px;
+    }
+
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.70);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .footer-contact-item svg {
+      width: 18px;
+      height: 18px;
+      color: var(--sky);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copyright {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--sky);
+    }
+
+    /* 🖨️ PRINT MEDIA STYLES */
+    /* Hiding elements and styling exclusively as a permit reservation slip */
+    .print-slip-header {
+      display: none;
+    }
+    .print-slip-footer {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background-color: var(--white);
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      /* Hide all unnecessary web layouts */
+      .top-bar, 
+      .navbar, 
+      .hero, 
+      .search-section, 
+      .help-section, 
+      .footer, 
+      .action-buttons-row,
+      .result-header-strip .status-badge,
+      .status-last-updated {
+        display: none !important;
+      }
+
+      /* Formatting only the Outcome A container */
+      .result-section {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .booking-found-card {
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background-color: var(--white) !important;
+      }
+
+      .result-header-strip {
+        background-color: var(--white) !important;
+        border-bottom: 2px solid #000000 !important;
+        padding: 1rem 0 !important;
+        color: #000000 !important;
+        justify-content: space-between !important;
+      }
+
+      .result-ref-number {
+        color: #000000 !important;
+        font-size: 1.4rem !important;
+      }
+
+      .booking-type-pill {
+        border: 1px solid #000000 !important;
+        color: #000000 !important;
+        background: none !important;
+        font-size: 0.8rem !important;
+      }
+
+      .details-grid {
+        padding: 1.5rem 0 !important;
+        gap: 1rem !important;
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      .detail-label {
+        color: #555555 !important;
+        font-size: 0.75rem !important;
+      }
+
+      .detail-value {
+        color: #000000 !important;
+        font-size: 0.95rem !important;
+      }
+
+      .grid-divider {
+        background-color: #000000 !important;
+      }
+
+      .status-status-block {
+        background-color: var(--white) !important;
+        border-top: 1px solid #000000 !important;
+        padding: 1.5rem 0 !important;
+      }
+
+      .status-section-title {
+        font-size: 1.1rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px;
+      }
+
+      .status-explanation {
+        border: 1px solid #000000 !important;
+        padding: 0.75rem !important;
+        font-size: 0.9rem !important;
+        border-radius: 0 !important;
+      }
+
+      /* Header and Footer for official slip print layout */
+      .print-slip-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 3px double #000000;
+      }
+
+      .print-logo-meta {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        color: #1A2B6B;
+        margin-bottom: 0.25rem;
+      }
+
+      .print-main-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 0.2rem;
+      }
+
+      .print-sub-title {
+        font-size: 0.9rem;
+        color: #555555;
+      }
+
+      .print-slip-footer {
+        display: block !important;
+        text-align: center;
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #000000;
+        font-size: 0.8rem;
+        color: #555555;
+        line-height: 1.4;
+      }
+
+      .print-signatures {
+        display: flex !important;
+        justify-content: space-between;
+        margin-top: 3rem;
+        padding: 0 1rem;
+      }
+
+      .sig-line {
+        width: 200px;
+        text-align: center;
+      }
+
+      .sig-border {
+        border-top: 1px solid #000000;
+        margin-top: 2rem;
+        padding-top: 0.25rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+    }
+
+    /* 📱 RESPONSIVE ADJUSTMENTS */
+    @media (max-width: 1024px) {
+      .help-grid {
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-bar-title {
+        display: none;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: flex;
+      }
+      .help-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        font-size: 0.72rem;
+      }
+      .top-bar-contact {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+      }
+      .hero-title {
+        font-size: 1.75rem;
+      }
+      .hero-subtext {
+        font-size: 0.85rem;
+        padding: 0 0.5rem;
+      }
+      .search-card-header {
+        padding: 1.75rem 1.25rem 1.25rem;
+      }
+      .search-form {
+        padding: 1.5rem 1.25rem;
+      }
+      .details-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1.25rem;
+      }
+      .grid-divider {
+        grid-column: span 1;
+      }
+      .status-status-block {
+        padding: 1.5rem 1.25rem;
+      }
+      .action-buttons-row {
+        padding: 1.25rem;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-buttons-row button, .action-buttons-row a {
+        text-align: center;
+        justify-content: center;
+      }
+      .result-header-strip {
+        padding: 1rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 📞 1. TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-container">
+      <div class="top-bar-contact">
+        <a href="tel:+630859759840">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span>+63 085 9759840</span>
+        </a>
+        <a href="mailto:vpadmin@urios.edu.ph">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>vpadmin@urios.edu.ph</span>
+        </a>
+      </div>
+      <div class="top-bar-title">Father Saturnino Urios University — Strategic Community Office</div>
+    </div>
+  </div>
+
+  <!-- 🍔 2. NAVBAR (STICKY) -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <!-- SCO Nexus Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">N</div>
+        <div class="logo-text">
+          <div class="logo-title">SCO <span>Nexus</span></div>
+          <div class="logo-subtitle">FSUU · Strategic Community Office</div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="nav-links">
+        <a href="explore.html#availability" class="nav-link">Availability</a>
+        <a href="explore.html#track" class="nav-link active">Track Booking</a>
+        <a href="explore.html#policies" class="nav-link">Policies</a>
+        <a href="staff-login.html" class="nav-link">Staff Login</a>
+        <a href="booking-hub.html" class="btn-start-booking">Start Booking</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="explore.html#availability" class="nav-link">Availability</a>
+    <a href="explore.html#track" class="nav-link active">Track Booking</a>
+    <a href="explore.html#policies" class="nav-link">Policies</a>
+    <a href="staff-login.html" class="nav-link">Staff Login</a>
+    <a href="booking-hub.html" class="btn-start-booking">Start Booking</a>
+  </div>
+
+  <!-- 🛡️ 3. PAGE HERO -->
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="hero-pill">📍 Booking Status Tracker</div>
+      <h1 class="hero-title">Track Your Booking</h1>
+      <p class="hero-subtext">Enter your booking reference number, email address, and last name to check your reservation status.</p>
+    </div>
+  </header>
+
+  <!-- 🔍 4. SEARCH CARD SECTION -->
+  <section class="search-section" id="searchSection">
+    <div class="container">
+      <div class="search-card">
+        <div class="search-card-header">
+          <div class="search-icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <h2 class="search-title">Find Your Reservation</h2>
+          <p class="search-subtitle">All three fields are required to locate your booking</p>
+        </div>
+
+        <form class="search-form" id="searchForm">
+          <!-- Field 1: Booking Reference Number -->
+          <div class="form-group">
+            <label class="form-label" for="refNumber">Booking Reference Number <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+              </span>
+              <input type="text" id="refNumber" class="form-input" placeholder="e.g. VR-20250527-0001 or EQ-20250527-0003" required>
+            </div>
+            <span class="form-helper">Found in your confirmation email or reservation slip</span>
+          </div>
+
+          <!-- Field 2: Email Address -->
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </span>
+              <input type="email" id="email" class="form-input" placeholder="Enter the email used during booking" required>
+            </div>
+          </div>
+
+          <!-- Field 3: Last Name -->
+          <div class="form-group">
+            <label class="form-label" for="lastName">Last Name <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </span>
+              <input type="text" id="lastName" class="form-input" placeholder="Enter your last name as submitted" required>
+            </div>
+          </div>
+
+          <!-- Track Booking Button -->
+          <button type="submit" class="btn-track" id="btnTrack">
+            <span>Track Booking Status</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📈 5. RESULTS SECTION -->
+  <main class="result-section hidden" id="resultSection">
+    
+    <!-- Print Official Header -->
+    <div class="print-slip-header">
+      <div class="print-logo-meta">Father Saturnino Urios University</div>
+      <div class="print-main-title">SCO NEXUS RESERVATION SYSTEM</div>
+      <div class="print-sub-title">Strategic Community Office (SCO) · Official Permit Slip</div>
+    </div>
+
+    <!-- OUTCOME A: Booking Found Card -->
+    <article class="booking-found-card hidden fade-in" id="bookingFoundCard">
+      <!-- Header strip -->
+      <div class="result-header-strip">
+        <div class="result-header-left">
+          <span class="result-ref-number" id="resultRef">VR-20250527-0042</span>
+          <span class="booking-type-pill" id="resultTypeBadge">Venue Booking</span>
+        </div>
+        <div id="resultStatusBadge">
+          <!-- Status pill injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Booking details table / grid -->
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Filer's Name</span>
+          <span class="detail-value" id="valName">Juan Dela Cruz</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Booking Type</span>
+          <span class="detail-value" id="valType">Venue Reservation</span>
+        </div>
+
+        <div class="grid-divider"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue / Equipment</span>
+          <span class="detail-value" id="valVenue">AVR 2 — Main Campus</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Purpose</span>
+          <span class="detail-value" id="valPurpose">Student Organization Meeting</span>
+        </div>
+
+        <div class="grid-divider"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Date of Usage</span>
+          <span class="detail-value" id="valDate">May 30, 2025</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Time of Usage</span>
+          <span class="detail-value" id="valTime">9:00 AM – 12:00 PM</span>
+        </div>
+
+        <div class="grid-divider"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Number of Persons</span>
+          <span class="detail-value" id="valPersons">45</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Date Filed</span>
+          <span class="detail-value" id="valFiled">May 24, 2025</span>
+        </div>
+
+        <div class="grid-divider"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">User Type</span>
+          <span class="detail-value" id="valUserType">Student</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Campus</span>
+          <span class="detail-value" id="valCampus">Main Campus</span>
+        </div>
+      </div>
+
+      <!-- Current Status & Detailed Description -->
+      <div class="status-status-block">
+        <h3 class="status-section-title">Current Status</h3>
+        <div id="resultStatusBadgeLarge">
+          <!-- Large badge injected dynamically -->
+        </div>
+        <p class="status-explanation" id="resultStatusExplanation">
+          Your booking has been received and is currently being reviewed by AVR/SCO Staff to verify your submitted details and requirements.
+        </p>
+        <div class="status-last-updated" id="resultLastUpdated">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline></svg>
+          <span>Last updated: May 25, 2025 · 10:32 AM</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="action-buttons-row">
+        <button class="btn-outline-blue" id="btnPrint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>🖨️ Print Reservation Slip</span>
+        </button>
+        <a href="index.html" class="btn-outline-gray">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>🏠 Back to Home</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- OUTCOME B: Booking Not Found Card -->
+    <article class="booking-error-card hidden fade-in" id="bookingNotFoundCard">
+      <div class="error-icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </div>
+      <h2 class="error-title">Booking Not Found</h2>
+      <p class="error-body">We couldn't find a reservation matching those details. Please check your reference number, email, and last name and try again.</p>
+      
+      <div class="tip-box">
+        <strong>💡 Tip:</strong> Your reference number looks like <code>VR-YYYYMMDD-XXXX</code> for venue bookings or <code>EQ-YYYYMMDD-XXXX</code> for equipment borrowing. Check your confirmation email or reservation slip.
+      </div>
+
+      <button class="btn-try-again" id="btnTryAgain">Try Again</button>
+    </article>
+
+    <!-- Signatures section only for Print Permit Slip -->
+    <div class="print-signatures print-slip-footer">
+      <div class="sig-line">
+        <div class="sig-border">Requested By</div>
+        <div style="font-size: 0.75rem; margin-top: 0.25rem;">Reservations Filer</div>
+      </div>
+      <div class="sig-line">
+        <div class="sig-border">Verified By</div>
+        <div style="font-size: 0.75rem; margin-top: 0.25rem;">SCO / AVR Staff</div>
+      </div>
+      <div class="sig-line">
+        <div class="sig-border">Approved By</div>
+        <div style="font-size: 0.75rem; margin-top: 0.25rem;">AVR Head / SCO Director</div>
+      </div>
+    </div>
+
+    <!-- Print Official Footer -->
+    <div class="print-slip-footer">
+      <p>This document serves as an official proof of permit reservation after approval.</p>
+      <p style="margin-top: 0.25rem; font-weight: 700;">For problems/changes contact 342-1830 local 1222 · vpadmin@urios.edu.ph</p>
+    </div>
+
+  </main>
+
+  <!-- ℹ️ 6. HELP SECTION -->
+  <section class="help-section">
+    <div class="container">
+      <div class="help-grid">
+        <!-- Card 1 -->
+        <div class="help-card fade-up">
+          <div class="help-icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <h3 class="help-title">Didn't receive a confirmation email?</h3>
+          <p class="help-body">Please check your email spam folder. If you still cannot find your reference number, contact the administrative office directly at <a href="mailto:vpadmin@urios.edu.ph">vpadmin@urios.edu.ph</a>.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="help-card fade-up">
+          <div class="help-icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
+          <h3 class="help-title">Need to change or cancel?</h3>
+          <p class="help-body">To modify a verified booking or coordinate cancellations, please call the SCO at <strong>342-1830 local 1222</strong> at least 1 school day prior to your scheduled reservation time.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="help-card fade-up">
+          <div class="help-icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline></svg>
+          </div>
+          <h3 class="help-title">Grace Period Reminder</h3>
+          <p class="help-body">Please ensure to arrive and claim the venue or equipment within <strong>15–20 minutes</strong> of your start time. Failure to do so may result in automatic cancellation by the system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🏢 7. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <!-- Col 1: Branding -->
+      <div class="footer-col">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">N</div>
+          <div class="footer-logo-text">
+            <div class="footer-logo-title">SCO <span>Nexus</span></div>
+            <div class="footer-logo-subtitle">Father Saturnino Urios University</div>
+          </div>
+        </div>
+        <p class="footer-tagline">
+          SCO Nexus is the official Venue and Equipment Reservation System of the Strategic Community Office (SCO) at Father Saturnino Urios University. Providing seamless operations for FSUU students and faculty.
+        </p>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links-list">
+          <li class="footer-link-item"><a href="index.html">Home</a></li>
+          <li class="footer-link-item"><a href="explore.html#availability">Availability</a></li>
+          <li class="footer-link-item"><a href="explore.html#track">Track Booking</a></li>
+          <li class="footer-link-item"><a href="explore.html#policies">Policies</a></li>
+          <li class="footer-link-item"><a href="staff-login.html">Staff Login</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Contact Info -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact Details</h4>
+        <ul class="footer-contact-list">
+          <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Main Campus: San Francisco Street, Butuan City, Agusan del Norte, Philippines 8600</span>
+          </li>
+          <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Morelos Campus: Libertad Highway, Butuan City</span>
+          </li>
+          <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>Phone: +63 085 9759840 | local 1222</span>
+          </li>
+          <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Email: vpadmin@urios.edu.ph</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom Copyright Strip -->
+    <div class="container footer-bottom">
+      <div class="footer-copyright">
+        © 2025 SCO Nexus · Father Saturnino Urios University · All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ⚙️ JAVASCRIPT LOGIC -->
+  <script>
+    // 🧱 1. Mock Booking Database Array (All 7 statuses covered)
+    const bookings = [
+      { 
+        ref: 'VR-20250527-0001', 
+        email: 'juan@fsuu.edu.ph',  
+        lastName: 'Dela Cruz', 
+        type: 'Venue', 
+        venue: 'AVR 2 — Main Campus', 
+        purpose: 'Student Org Meeting', 
+        date: 'May 30, 2025', 
+        time: '9:00 AM – 12:00 PM', 
+        persons: 45, 
+        filed: 'May 24, 2025', 
+        userType: 'Student', 
+        campus: 'Main Campus', 
+        status: 'Approved' 
+      },
+      { 
+        ref: 'VR-20250527-0002', 
+        email: 'maria@fsuu.edu.ph', 
+        lastName: 'Santos',    
+        type: 'Venue', 
+        venue: 'AVR 1 — Morelos Campus', 
+        purpose: 'Faculty Seminar', 
+        date: 'May 28, 2025', 
+        time: '1:00 PM – 3:00 PM', 
+        persons: 30, 
+        filed: 'May 23, 2025', 
+        userType: 'Faculty', 
+        campus: 'Morelos Campus', 
+        status: 'Pending Approval' 
+      },
+      { 
+        ref: 'EQ-20250527-0003', 
+        email: 'pedro@gmail.com',   
+        lastName: 'Reyes',     
+        type: 'Equipment', 
+        venue: 'Projector + Microphone', 
+        purpose: 'External Event', 
+        date: 'May 29, 2025', 
+        time: '8:00 AM – 5:00 PM', 
+        persons: 0, 
+        filed: 'May 22, 2025', 
+        userType: 'External', 
+        campus: 'Main Campus', 
+        status: 'Pending Verification' 
+      },
+      { 
+        ref: 'WS-20250527-0004', 
+        email: 'ana@fsuu.edu.ph',   
+        lastName: 'Cruz',      
+        type: 'Studio', 
+        venue: 'Morelos Webcast Studio', 
+        purpose: 'Podcast Recording', 
+        date: 'May 27, 2025', 
+        time: '10:00 AM – 12:00 PM', 
+        persons: 4, 
+        filed: 'May 20, 2025', 
+        userType: 'Student', 
+        campus: 'Morelos Campus', 
+        status: 'Completed' 
+      },
+      { 
+        ref: 'VR-20250527-0005', 
+        email: 'jose@fsuu.edu.ph',  
+        lastName: 'Lim',       
+        type: 'Venue', 
+        venue: 'Morelos Gymnasium', 
+        purpose: 'Sports Event', 
+        date: 'May 26, 2025', 
+        time: '7:00 AM – 5:00 PM', 
+        persons: 200, 
+        filed: 'May 19, 2025', 
+        userType: 'Faculty', 
+        campus: 'Morelos Campus', 
+        status: 'Overdue' 
+      },
+      { 
+        ref: 'EQ-20250527-0006', 
+        email: 'rose@fsuu.edu.ph',  
+        lastName: 'Garcia',    
+        type: 'Equipment', 
+        venue: 'Sound System + Camera', 
+        purpose: 'College Event', 
+        date: 'May 25, 2025', 
+        time: '2:00 PM – 6:00 PM', 
+        persons: 0, 
+        filed: 'May 18, 2025', 
+        userType: 'Student', 
+        campus: 'Main Campus', 
+        status: 'Declined' 
+      },
+      { 
+        ref: 'VR-20250527-0007', 
+        email: 'mark@fsuu.edu.ph',  
+        lastName: 'Tan',       
+        type: 'Venue', 
+        venue: 'CB Main Lobby', 
+        purpose: 'Exhibit Setup', 
+        date: 'May 31, 2025', 
+        time: '8:00 AM – 5:00 PM', 
+        persons: 60, 
+        filed: 'May 25, 2025', 
+        userType: 'Student', 
+        campus: 'Main Campus', 
+        status: 'Cancelled' 
+      },
+      { 
+        ref: 'WS-20250527-0008', 
+        email: 'lea@fsuu.edu.ph',   
+        lastName: 'Bautista',  
+        type: 'Studio', 
+        venue: 'Morelos Webcast Studio', 
+        purpose: 'Faculty Webinar', 
+        date: 'June 2, 2025', 
+        time: '9:00 AM – 11:00 AM', 
+        persons: 3, 
+        filed: 'May 26, 2025', 
+        userType: 'Faculty', 
+        campus: 'Morelos Campus', 
+        status: 'Approved' 
+      }
+    ];
+
+    // Status config mapping with color styles, icons, and description strings
+    const statusConfig = {
+      'Pending Verification': {
+        className: 'pending-verification',
+        icon: '🔄',
+        desc: 'Your booking has been received and is currently being reviewed by AVR/SCO Staff to verify your submitted details and requirements.'
+      },
+      'Pending Approval': {
+        className: 'pending-approval',
+        icon: '⏳',
+        desc: 'Your booking has been verified and is now awaiting final approval from the AVR Head or SCO Director. Please wait for the official decision.'
+      },
+      'Approved': {
+        className: 'approved',
+        icon: '✅',
+        desc: '🎉 Great news! Your reservation has been officially approved. Please present your Digital Reservation Slip at the venue or AV counter on your scheduled date.'
+      },
+      'Declined': {
+        className: 'declined',
+        icon: '❌',
+        desc: 'Your booking was not approved. Please contact the SCO or AVR Office for more details. You may submit a new request if applicable.'
+      },
+      'Completed': {
+        className: 'completed',
+        icon: '🏁',
+        desc: 'Your reservation has been marked as completed. Thank you for using SCO Nexus.'
+      },
+      'Overdue': {
+        className: 'overdue',
+        icon: '⚠️',
+        desc: '⚠️ Your booking is overdue. Equipment has not been returned or the venue was not vacated on time. Please contact the office immediately at 342-1830 local 1222.'
+      },
+      'Cancelled': {
+        className: 'cancelled',
+        icon: '🚫',
+        desc: 'This booking has been cancelled. If you did not request this cancellation, please contact vpadmin@urios.edu.ph.'
+      }
+    };
+
+    // 📱 Mobile Navigation Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileMenuToggle.classList.toggle('active');
+      mobileNav.classList.toggle('active');
+    });
+
+    // Close mobile nav when link clicked
+    const mobileLinks = mobileNav.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuToggle.classList.remove('active');
+        mobileNav.classList.remove('active');
+      });
+    });
+
+    // 🔍 Search & UI Transitions
+    const searchForm = document.getElementById('searchForm');
+    const btnTrack = document.getElementById('btnTrack');
+    const searchSection = document.getElementById('searchSection');
+    const resultSection = document.getElementById('resultSection');
+    const bookingFoundCard = document.getElementById('bookingFoundCard');
+    const bookingNotFoundCard = document.getElementById('bookingNotFoundCard');
+    const btnTryAgain = document.getElementById('btnTryAgain');
+    const btnPrint = document.getElementById('btnPrint');
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Get values and sanitize
+      const refVal = document.getElementById('refNumber').value.trim();
+      const emailVal = document.getElementById('email').value.trim().toLowerCase();
+      const lastNameVal = document.getElementById('lastName').value.trim();
+
+      // Show loading state in button
+      btnTrack.disabled = true;
+      const originalText = btnTrack.innerHTML;
+      btnTrack.innerHTML = `<span class="spinner"></span> <span>Searching...</span>`;
+
+      // Wait 800ms loading sequence
+      setTimeout(() => {
+        // Perform case-insensitive search matching all 3 criteria
+        const match = bookings.find(b => 
+          b.ref.toLowerCase() === refVal.toLowerCase() &&
+          b.email.toLowerCase() === emailVal &&
+          b.lastName.toLowerCase() === lastNameVal.toLowerCase()
+        );
+
+        // Reset button state
+        btnTrack.disabled = false;
+        btnTrack.innerHTML = originalText;
+
+        // Hide search card, show results container
+        searchSection.classList.add('hidden');
+        resultSection.classList.remove('hidden');
+
+        if (match) {
+          // OUTCOME A — Booking Found
+          bookingFoundCard.classList.remove('hidden');
+          bookingNotFoundCard.classList.add('hidden');
+
+          // Populating values
+          document.getElementById('resultRef').innerText = match.ref;
+          
+          // Map type badge
+          const typeBadge = document.getElementById('resultTypeBadge');
+          if (match.type === 'Venue') {
+            typeBadge.innerText = 'Venue Booking';
+          } else if (match.type === 'Equipment') {
+            typeBadge.innerText = 'Equipment Borrowing';
+          } else {
+            typeBadge.innerText = 'Studio Reservation';
+          }
+
+          // Injected metadata grid
+          document.getElementById('valName').innerText = match.lastName + ', ' + match.lastName.split(' ')[0] + ' ' + (match.lastName.includes('Cruz') ? 'Juan' : 'User'); // Custom name or Juan
+          // Let's populate the filer's name properly using the mock details
+          if (match.ref === 'VR-20250527-0001') document.getElementById('valName').innerText = 'Juan Dela Cruz';
+          else if (match.ref === 'VR-20250527-0002') document.getElementById('valName').innerText = 'Maria Santos';
+          else if (match.ref === 'EQ-20250527-0003') document.getElementById('valName').innerText = 'Pedro Reyes';
+          else if (match.ref === 'WS-20250527-0004') document.getElementById('valName').innerText = 'Ana Cruz';
+          else if (match.ref === 'VR-20250527-0005') document.getElementById('valName').innerText = 'Jose Lim';
+          else if (match.ref === 'EQ-20250527-0006') document.getElementById('valName').innerText = 'Rose Garcia';
+          else if (match.ref === 'VR-20250527-0007') document.getElementById('valName').innerText = 'Mark Tan';
+          else if (match.ref === 'WS-20250527-0008') document.getElementById('valName').innerText = 'Lea Bautista';
+
+          document.getElementById('valType').innerText = match.type === 'Venue' ? 'Venue Reservation' : (match.type === 'Equipment' ? 'Equipment Borrowing' : 'Studio Reservation');
+          document.getElementById('valVenue').innerText = match.venue;
+          document.getElementById('valPurpose').innerText = match.purpose;
+          document.getElementById('valDate').innerText = match.date;
+          document.getElementById('valTime').innerText = match.time;
+          document.getElementById('valPersons').innerText = match.persons > 0 ? match.persons : 'N/A (Equipment)';
+          document.getElementById('valFiled').innerText = match.filed;
+          document.getElementById('valUserType').innerText = match.userType;
+          document.getElementById('valCampus').innerText = match.campus;
+
+          // Status Badges & Explanation
+          const statusDetails = statusConfig[match.status];
+          const badgeContainer = document.getElementById('resultStatusBadge');
+          const badgeContainerLarge = document.getElementById('resultStatusBadgeLarge');
+          
+          const badgeHTML = `<span class="status-badge ${statusDetails.className}">${statusDetails.icon} ${match.status}</span>`;
+          badgeContainer.innerHTML = badgeHTML;
+          badgeContainerLarge.innerHTML = badgeHTML;
+          
+          document.getElementById('resultStatusExplanation').innerHTML = statusDetails.desc;
+
+          // Set custom mocked last updated date based on filed date
+          document.getElementById('resultLastUpdated').innerHTML = `
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline></svg>
+            <span>Last updated: ${match.filed} · 10:32 AM</span>
+          `;
+
+          // Scroll to results cleanly
+          resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        } else {
+          // OUTCOME B — Not Found
+          bookingFoundCard.classList.add('hidden');
+          bookingNotFoundCard.classList.remove('hidden');
+
+          resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 800);
+    });
+
+    // Try Again Button Interaction
+    btnTryAgain.addEventListener('click', () => {
+      // Hide results, show search
+      resultSection.classList.add('hidden');
+      searchSection.classList.remove('hidden');
+
+      // Clear all fields
+      searchForm.reset();
+
+      // Scroll smoothly back to search card
+      searchSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Print Reservation Slip Interaction
+    btnPrint.addEventListener('click', () => {
+      window.print();
+    });
+
+    // 👁️ 6. SCROLL ANIMATIONS (IntersectionObserver for Help cards)
+    const fadeUpElements = document.querySelectorAll('.fade-up');
+
+    if ('IntersectionObserver' in window) {
+      const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      fadeUpElements.forEach(el => observer.observe(el));
+    } else {
+      // Fallback for older browsers
+      fadeUpElements.forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>

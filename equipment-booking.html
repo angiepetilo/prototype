@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCO Nexus | Equipment Booking Form</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1A2B6B;
+            --accent-blue: #2B5BE6;
+            --light-blue: #DBEAFE;
+            --gold: #F5A623;
+            --bg-white: #FFFFFF;
+            --bg-offwhite: #F8FAFF;
+            --text-muted: #475569;
+            --text-dark: #1E2D4E;
+            --border-color: #E2E8F0;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-offwhite);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--navy);
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--navy);
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            line-height: 1.1;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .form-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 3rem;
+            min-height: 500px;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin-bottom: 3rem;
+        }
+
+        .progress-container {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-line-bg {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--border-color);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 3px;
+            background: var(--accent-blue);
+            transform: translateY(-50%);
+            z-index: 2;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-white);
+            border: 3px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 3;
+            transition: all 0.3s ease;
+        }
+
+        .step-circle.active {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .step-circle.completed {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: white;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-labels span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            width: 100px;
+            text-align: center;
+        }
+
+        /* Steps Display */
+        .step-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .step-header h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-header p {
+            color: var(--text-muted);
+        }
+
+        /* Selection Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .selection-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .selection-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .selection-card.selected {
+            border-color: var(--accent-blue);
+            background-color: var(--bg-offwhite);
+        }
+
+        .selection-card .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .selection-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .selection-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--accent-blue);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s ease;
+        }
+
+        .selection-card.selected .checkmark,
+        .equipment-card.selected .checkmark {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Equipment Cards */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .equipment-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            background: var(--bg-white);
+        }
+
+        .equipment-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .equipment-card.selected {
+            border-color: var(--accent-blue);
+            background-color: var(--bg-offwhite);
+        }
+
+        .eq-checkbox-wrapper {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .eq-checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        .eq-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .eq-title {
+            font-size: 1.25rem;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .eq-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .eq-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            width: max-content;
+        }
+
+        .qty-input {
+            width: 50px;
+            padding: 0.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .eq-summary {
+            text-align: center;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--light-blue);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        /* Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--navy);
+        }
+
+        .form-control {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #94A3B8;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .radio-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        /* Notice Box */
+        .notice-box {
+            background-color: var(--light-blue);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.25rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .notice-box p {
+            font-size: 0.85rem;
+            color: var(--navy);
+            line-height: 1.5;
+        }
+
+        /* Review Slip */
+        .slip-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-offwhite);
+            overflow: hidden;
+        }
+
+        .slip-header {
+            background: var(--navy);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slip-ref {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .slip-status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .slip-body {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .slip-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .slip-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .slip-val {
+            font-size: 1rem;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .slip-item.full-width {
+            grid-column: span 2;
+        }
+
+        .equipment-list-display {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .equipment-list-display div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .equipment-list-display div::before {
+            content: "•";
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .slip-footer {
+            border-top: 1px dashed var(--border-color);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Success Screen */
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #10B981;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            background-color: #94A3B8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-offwhite);
+            color: var(--navy);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--navy);
+            color: white;
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .form-grid,
+            .equipment-grid,
+            .slip-body {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width,
+            .slip-item.full-width {
+                grid-column: span 1;
+            }
+
+            .progress-labels span {
+                display: none;
+            }
+
+            .progress-container {
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo-icon">S</a>
+            <div class="logo-text">
+                <h1>SCO Nexus</h1>
+                <p>Equipment Borrowing System</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+
+            <!-- Progress Bar -->
+            <div class="progress-wrapper" id="progressWrapper">
+                <div class="progress-container">
+                    <div class="progress-line-bg"></div>
+                    <div class="progress-line-fill" id="progressFill"></div>
+                    <div class="step-circle active" id="dot1">1</div>
+                    <div class="step-circle" id="dot2">2</div>
+                    <div class="step-circle" id="dot3">3</div>
+                    <div class="step-circle" id="dot4">4</div>
+                </div>
+                <div class="progress-labels">
+                    <span>User Type</span>
+                    <span>Select Equipment</span>
+                    <span>Fill Details</span>
+                    <span>Confirm</span>
+                </div>
+            </div>
+
+            <!-- STEP 1: User Type -->
+            <section id="step1" class="step-content active">
+                <div class="step-header">
+                    <h2>Select User Type</h2>
+                    <p>Who is borrowing the equipment?</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="selection-card" data-type="student" onclick="selectUserType(this, 'student')">
+                        <svg class="checkmark" viewBox="0 0 24 24" width="24" height="24" fill="none"
+                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="emoji">🎓</span>
+                        <h3>Student</h3>
+                        <p>FSUU enrolled student with valid School ID and O.R.</p>
+                    </div>
+
+                    <div class="selection-card" data-type="faculty" onclick="selectUserType(this, 'faculty')">
+                        <svg class="checkmark" viewBox="0 0 24 24" width="24" height="24" fill="none"
+                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="emoji">🏫</span>
+                        <h3>Faculty Member</h3>
+                        <p>FSUU faculty or staff with Employee ID and endorsement</p>
+                    </div>
+
+                    <div class="selection-card" data-type="external" onclick="selectUserType(this, 'external')">
+                        <svg class="checkmark" viewBox="0 0 24 24" width="24" height="24" fill="none"
+                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="emoji">🌐</span>
+                        <h3>External User</h3>
+                        <p>Individual or organization from outside FSUU</p>
+                    </div>
+                </div>
+
+                <div class="actions" style="justify-content: flex-end;">
+                    <button class="btn btn-primary" id="btnNext1" onclick="nextStep(2)" disabled>Continue</button>
+                </div>
+            </section>
+
+
+            <!-- STEP 2: Select Equipment -->
+            <section id="step2" class="step-content">
+                <div class="step-header">
+                    <h2>Select Equipment</h2>
+                    <p>Choose the equipment you need to borrow and specify quantities.</p>
+                </div>
+
+                <div class="equipment-grid">
+                    <!-- Item 1 -->
+                    <div class="equipment-card">
+                        <label class="eq-checkbox-wrapper">
+                            <input type="checkbox" name="eq_item" value="Projector" data-id="qty-Projector">
+                        </label>
+                        <div class="eq-icon">📽</div>
+                        <h3 class="eq-title">Projector</h3>
+                        <p class="eq-desc">LCD Projector unit</p>
+                        <div class="eq-quantity">
+                            <label>Qty:</label>
+                            <input type="number" min="1" value="1" class="qty-input" id="qty-Projector">
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="equipment-card">
+                        <label class="eq-checkbox-wrapper">
+                            <input type="checkbox" name="eq_item" value="Microphone" data-id="qty-Microphone">
+                        </label>
+                        <div class="eq-icon">🎤</div>
+                        <h3 class="eq-title">Microphone</h3>
+                        <p class="eq-desc">Wireless/wired mic</p>
+                        <div class="eq-quantity">
+                            <label>Qty:</label>
+                            <input type="number" min="1" value="1" class="qty-input" id="qty-Microphone">
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="equipment-card">
+                        <label class="eq-checkbox-wrapper">
+                            <input type="checkbox" name="eq_item" value="Camera" data-id="qty-Camera">
+                        </label>
+                        <div class="eq-icon">📷</div>
+                        <h3 class="eq-title">Camera</h3>
+                        <p class="eq-desc">Sony A7III / DSLR</p>
+                        <div class="eq-quantity">
+                            <label>Qty:</label>
+                            <input type="number" min="1" value="1" class="qty-input" id="qty-Camera">
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="equipment-card">
+                        <label class="eq-checkbox-wrapper">
+                            <input type="checkbox" name="eq_item" value="Sound System" data-id="qty-SoundSystem">
+                        </label>
+                        <div class="eq-icon">🔊</div>
+                        <h3 class="eq-title">Sound System</h3>
+                        <p class="eq-desc">Full PA system</p>
+                        <div class="eq-quantity">
+                            <label>Qty:</label>
+                            <input type="number" min="1" value="1" class="qty-input" id="qty-SoundSystem">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eq-summary" id="eqSummary">
+                    Selected: 0 items
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="prevStep(1)">Back</button>
+                    <button class="btn btn-primary" id="btnNext2" onclick="nextStep(3)" disabled>Continue</button>
+                </div>
+            </section>
+
+
+            <!-- STEP 3: Borrowing Details -->
+            <section id="step3" class="step-content">
+                <div class="step-header">
+                    <h2>Borrowing Details</h2>
+                    <p>Please provide the required details based on your user type.</p>
+                </div>
+
+                <form id="bookingForm" onsubmit="event.preventDefault(); nextStep(4);">
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="fullName">Full Name (Filer's Name) *</label>
+                            <input type="text" id="fullName" class="form-control" required placeholder="Juan Dela Cruz">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="programOffice">Program / Office *</label>
+                            <input type="text" id="programOffice" class="form-control" required placeholder="e.g. CITE">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contactNum">Contact Number *</label>
+                            <input type="tel" id="contactNum" class="form-control" required placeholder="09XX-XXX-XXXX">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Place of Use *</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="placeOfUse" value="Inside Campus" required> Inside Campus
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="placeOfUse" value="Outside Campus" required> Outside
+                                    Campus
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="purpose">Purpose *</label>
+                            <input type="text" id="purpose" class="form-control" required
+                                placeholder="e.g. Documentation for General Assembly">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="dateUsage">Date of Usage *</label>
+                            <input type="date" id="dateUsage" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="timeRange">Time (Start - End) *</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="time" id="timeStart" class="form-control" required style="width: 50%;">
+                                <input type="time" id="timeEnd" class="form-control" required style="width: 50%;">
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Fields: Student -->
+                        <div class="form-group full-width only-student" style="display: none;">
+                            <label class="form-label" for="schoolId">School ID Number *</label>
+                            <input type="text" id="schoolId" class="form-control" placeholder="e.g. 2021-00123">
+                        </div>
+
+                        <!-- Dynamic Fields: Faculty -->
+                        <div class="form-group only-faculty" style="display: none;">
+                            <label class="form-label" for="employeeId">Employee ID *</label>
+                            <input type="text" id="employeeId" class="form-control" placeholder="e.g. EMP-1042">
+                        </div>
+                        <div class="form-group only-faculty" style="display: none;">
+                            <label class="form-label" for="endorsementLetter">Upload Endorsement Letter *</label>
+                            <input type="file" id="endorsementLetter" accept=".pdf,.jpg,.png" class="form-control"
+                                style="padding: 0.5rem 1rem;">
+                        </div>
+
+                        <!-- Dynamic Fields: External -->
+                        <div class="form-group full-width only-external" style="display: none;">
+                            <label class="form-label" for="orgName">Organization Name *</label>
+                            <input type="text" id="orgName" class="form-control"
+                                placeholder="Company or Organization Name">
+                        </div>
+                        <div class="form-group only-external" style="display: none;">
+                            <label class="form-label" for="letterRequest">Upload Letter of Request *</label>
+                            <input type="file" id="letterRequest" accept=".pdf,.jpg,.png" class="form-control"
+                                style="padding: 0.5rem 1rem;">
+                        </div>
+                        <div class="form-group only-external" style="display: none;">
+                            <label class="form-label" for="validIdExt">Upload Valid ID *</label>
+                            <input type="file" id="validIdExt" accept=".pdf,.jpg,.png" class="form-control"
+                                style="padding: 0.5rem 1rem;">
+                        </div>
+
+                    </div>
+
+                    <div class="notice-box">
+                        <p><strong>Conditions of Equipment Borrowing:</strong><br>
+                            Any breakage or damage to the equipment will be charged to the filer. Equipment must be
+                            returned on time. Late returns are subject to penalties.</p>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Back</button>
+                        <button type="submit" class="btn btn-primary">Review Details</button>
+                    </div>
+                </form>
+            </section>
+
+
+            <!-- STEP 4: Review & Confirm -->
+            <section id="step4" class="step-content">
+                <div class="step-header">
+                    <h2>Review & Confirm</h2>
+                    <p>Verify your details before final submission.</p>
+                </div>
+
+                <div class="slip-card">
+                    <div class="slip-header">
+                        <div>
+                            <div
+                                style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8;">
+                                Equipment Reference</div>
+                            <div class="slip-ref" id="slipRef">EQ-YYYYMMDD-XXXX</div>
+                        </div>
+                        <div class="slip-status">Pending Approval</div>
+                    </div>
+
+                    <div class="slip-body">
+                        <div class="slip-item full-width">
+                            <span class="slip-label">Borrower's Name</span>
+                            <span class="slip-val" id="revName"></span>
+                        </div>
+                        <div class="slip-item">
+                            <span class="slip-label">Program/Office</span>
+                            <span class="slip-val" id="revProgram"></span>
+                        </div>
+                        <div class="slip-item">
+                            <span class="slip-label">Contact Number</span>
+                            <span class="slip-val" id="revContact"></span>
+                        </div>
+                        <div class="slip-item">
+                            <span class="slip-label">Date of Usage</span>
+                            <span class="slip-val" id="revDate"></span>
+                        </div>
+                        <div class="slip-item">
+                            <span class="slip-label">Time</span>
+                            <span class="slip-val" id="revTime"></span>
+                        </div>
+                        <div class="slip-item">
+                            <span class="slip-label">Place of Use</span>
+                            <span class="slip-val" id="revPlace"></span>
+                        </div>
+                        <div class="slip-item">
+                            <span class="slip-label">Purpose</span>
+                            <span class="slip-val" id="revPurpose"></span>
+                        </div>
+                        <div class="slip-item full-width" style="margin-top: 0.5rem;">
+                            <span class="slip-label">Requested Equipment</span>
+                            <div class="equipment-list-display" id="revEquipmentList">
+                                <!-- e.g. 1x Projector -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slip-footer">
+                        For problems/changes, contact 342-1830 local 1222.<br>
+                        <strong style="color: var(--navy); display: block; margin-top: 0.5rem;">Approved by: REV. FR.
+                            FAUSTO JAMES A. CABUNGAL, Director, PMO</strong>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="prevStep(3)">Edit Details</button>
+                    <div style="display:flex; gap:1rem;">
+                        <button class="btn btn-outline" onclick="window.print()">Print Slip</button>
+                        <button class="btn btn-primary" onclick="submitBooking()">Confirm Request</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Success Screen -->
+            <section id="successScreen" class="step-content text-center" style="padding: 3rem 0;">
+                <div class="success-icon">✓</div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Request Submitted!</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">
+                    Your equipment borrowing request has been forwarded. You will receive an update once approved.
+                </p>
+                <div
+                    style="background: var(--bg-offwhite); display: inline-block; padding: 1rem 2rem; border-radius: 8px; margin-bottom: 3rem; border: 1px dashed var(--border-color);">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">Reference Number
+                    </div>
+                    <strong style="font-size: 1.25rem; color: var(--navy); font-family: monospace;"
+                        id="finalRef"></strong>
+                </div>
+                <div>
+                    <a href="index.html" class="btn btn-primary">Go Back to Home</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        // State variables
+        let currentUserType = null;
+        let referenceNumber = '';
+
+        // DOM Elements
+        const steps = [
+            document.getElementById('step1'),
+            document.getElementById('step2'),
+            document.getElementById('step3'),
+            document.getElementById('step4'),
+            document.getElementById('successScreen')
+        ];
+
+        const btnNext1 = document.getElementById('btnNext1');
+        const btnNext2 = document.getElementById('btnNext2');
+        const progressFill = document.getElementById('progressFill');
+
+        // Set min date for datepicker (3 days from today)
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            today.setDate(today.getDate() + 3);
+            const minDate = today.toISOString().split('T')[0];
+            document.getElementById('dateUsage').setAttribute('min', minDate);
+        });
+
+        // Step 1: Select User Type
+        function selectUserType(cardElement, type) {
+            document.querySelectorAll('#step1 .selection-card').forEach(el => el.classList.remove('selected'));
+            cardElement.classList.add('selected');
+            currentUserType = type;
+            btnNext1.disabled = false;
+        }
+
+        // Step 2: Equipment Selection Logic
+        const eqCheckboxes = document.querySelectorAll('input[name="eq_item"]');
+        eqCheckboxes.forEach(cb => {
+            cb.addEventListener('change', function () {
+                const card = this.closest('.equipment-card');
+                if (this.checked) card.classList.add('selected');
+                else card.classList.remove('selected');
+                updateEqSummary();
+            });
+        });
+
+        // Prevent quantity click from triggering checkbox directly via card area if not careful,
+        // though native label wrap is fine. Prevent negative quantities.
+        document.querySelectorAll('.qty-input').forEach(input => {
+            input.addEventListener('change', function () {
+                if (parseInt(this.value) < 1 || isNaN(this.value)) this.value = 1;
+            });
+            input.addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        function updateEqSummary() {
+            const selected = document.querySelectorAll('input[name="eq_item"]:checked');
+            document.getElementById('eqSummary').textContent = `Selected: ${selected.length} item(s)`;
+            btnNext2.disabled = selected.length === 0;
+        }
+
+        function getSelectedEquipment() {
+            const selected = [];
+            document.querySelectorAll('input[name="eq_item"]:checked').forEach(cb => {
+                const name = cb.value;
+                const qtyId = cb.getAttribute('data-id');
+                const qty = document.getElementById(qtyId).value;
+                selected.push(`${qty}x ${name}`);
+            });
+            return selected;
+        }
+
+        function formatTime(timeStr) {
+            if (!timeStr) return '';
+            const [h, m] = timeStr.split(':');
+            let hour = parseInt(h);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            hour = hour % 12 || 12;
+            return `${hour}:${m} ${ampm}`;
+        }
+
+        function generateRefNumber() {
+            const now = new Date();
+            const datePart = now.toISOString().split('T')[0].replace(/-/g, '');
+            const randomPart = Math.floor(1000 + Math.random() * 9000);
+            return `EQ-${datePart}-${randomPart}`;
+        }
+
+        function updateFormFields() {
+            const studentFields = document.querySelectorAll('.only-student');
+            const facultyFields = document.querySelectorAll('.only-faculty');
+            const externalFields = document.querySelectorAll('.only-external');
+
+            // Hide all dynamic fields
+            [...studentFields, ...facultyFields, ...externalFields].forEach(el => el.style.display = 'none');
+
+            // Reset required attrs
+            document.getElementById('schoolId').required = false;
+            document.getElementById('employeeId').required = false;
+            document.getElementById('endorsementLetter').required = false;
+            document.getElementById('orgName').required = false;
+            document.getElementById('letterRequest').required = false;
+            document.getElementById('validIdExt').required = false;
+
+            if (currentUserType === 'student') {
+                studentFields.forEach(el => el.style.display = 'flex');
+                document.getElementById('schoolId').required = true;
+            }
+            else if (currentUserType === 'faculty') {
+                facultyFields.forEach(el => el.style.display = 'flex');
+                document.getElementById('employeeId').required = true;
+                document.getElementById('endorsementLetter').required = true;
+            }
+            else if (currentUserType === 'external') {
+                externalFields.forEach(el => el.style.display = 'flex');
+                document.getElementById('orgName').required = true;
+                document.getElementById('letterRequest').required = true;
+                document.getElementById('validIdExt').required = true;
+            }
+        }
+
+        function prepareReview() {
+            referenceNumber = generateRefNumber();
+            document.getElementById('slipRef').textContent = referenceNumber;
+
+            document.getElementById('revName').textContent = document.getElementById('fullName').value;
+            document.getElementById('revProgram').textContent = document.getElementById('programOffice').value;
+            document.getElementById('revContact').textContent = document.getElementById('contactNum').value;
+
+            document.getElementById('revDate').textContent = document.getElementById('dateUsage').value;
+
+            const tStart = document.getElementById('timeStart').value;
+            const tEnd = document.getElementById('timeEnd').value;
+            document.getElementById('revTime').textContent = `${formatTime(tStart)} - ${formatTime(tEnd)}`;
+
+            const placeRadio = document.querySelector('input[name="placeOfUse"]:checked');
+            document.getElementById('revPlace').textContent = placeRadio ? placeRadio.value : '';
+
+            document.getElementById('revPurpose').textContent = document.getElementById('purpose').value;
+
+            const eqContainer = document.getElementById('revEquipmentList');
+            eqContainer.innerHTML = '';
+            const selected = getSelectedEquipment();
+            selected.forEach(item => {
+                const div = document.createElement('div');
+                div.textContent = item;
+                eqContainer.appendChild(div);
+            });
+        }
+
+        function updateProgress(stepNum) {
+            // Fill width: step1=0%, step2=33%, step3=66%, step4=100%
+            const fillWidths = [0, 33, 66, 100, 100];
+            progressFill.style.width = fillWidths[stepNum - 1] + '%';
+
+            for (let i = 1; i <= 4; i++) {
+                const dot = document.getElementById('dot' + i);
+                if (!dot) continue;
+
+                dot.classList.remove('active', 'completed');
+                if (i < stepNum) {
+                    dot.classList.add('completed');
+                } else if (i === stepNum) {
+                    dot.classList.add('active');
+                }
+            }
+        }
+
+        function nextStep(stepNum) {
+            if (stepNum === 3) {
+                updateFormFields();
+            }
+            if (stepNum === 4) {
+                prepareReview();
+            }
+
+            // Hide all steps
+            steps.forEach(step => step.classList.remove('active'));
+
+            // Show target step
+            steps[stepNum - 1].classList.add('active');
+
+            // Update UI progress
+            if (stepNum <= 4) {
+                updateProgress(stepNum);
+                document.getElementById('progressWrapper').style.display = 'block';
+            } else {
+                document.getElementById('progressWrapper').style.display = 'none';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevStep(stepNum) {
+            steps.forEach(step => step.classList.remove('active'));
+            steps[stepNum - 1].classList.add('active');
+            updateProgress(stepNum);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitBooking() {
+            document.getElementById('finalRef').textContent = referenceNumber;
+            nextStep(5);
+        }
+    </script>
+</body>
+
+</html>
