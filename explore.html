@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCO Nexus | Explorer Hub</title>
-    <meta name="description" content="Explore live availability of venues and equipment, check reservation guidelines and policies, and track your booking status in real-time.">
-    
+    <meta name="description"
+        content="Explore live availability of venues and equipment, check reservation guidelines and policies, and track your booking status in real-time.">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
     <style>
         /* 🎨 DESIGN SYSTEM & COLOR TOKENS */
         :root {
@@ -29,7 +33,7 @@
             --red-light: #FEE2E2;
             --amber: #F59E0B;
             --amber-light: #FEF3C7;
-            
+
             --font-heading: 'Playfair Display', serif;
             --font-body: 'DM Sans', sans-serif;
             --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
@@ -57,7 +61,12 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4, h5, h6 {
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
             font-family: var(--font-heading);
             color: var(--navy);
             font-weight: 700;
@@ -116,7 +125,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
             padding: 1rem 0;
         }
 
@@ -130,6 +139,16 @@
             display: flex;
             align-items: center;
             gap: 1rem;
+        }
+
+        .nav-logo {
+            height: 44px;
+            width: 44px;
+            object-fit: contain;
+            background-color: #ffffff;
+            border-radius: 50%;
+            padding: 3px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
         .nav-brand-icon {
@@ -147,13 +166,14 @@
         }
 
         .nav-brand-text h1 {
-            font-size: 1.4rem;
+            font-size: 1.1rem;
             margin: 0;
-            line-height: 1.1;
+            line-height: 1.2;
+            color: var(--navy);
         }
 
         .nav-brand-text span {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--muted);
             font-family: var(--font-body);
             text-transform: uppercase;
@@ -167,10 +187,27 @@
         }
 
         .nav-links a {
+            position: relative;
             font-weight: 500;
             font-size: 0.95rem;
             color: var(--navy);
             transition: color 0.2s;
+        }
+
+        .nav-links a:not(.btn-blue)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:not(.btn-blue)::after,
+        .nav-links a.active:not(.btn-blue)::after {
+            width: 100%;
         }
 
         .nav-links a:hover,
@@ -188,7 +225,7 @@
             border: none;
             cursor: pointer;
         }
-        
+
         .btn-blue:hover {
             background-color: #1E4ED8;
             transform: translateY(-1px);
@@ -225,8 +262,13 @@
             transition: all 0.3s ease;
         }
 
-        .hamburger::before { top: -8px; }
-        .hamburger::after { bottom: -8px; }
+        .hamburger::before {
+            top: -8px;
+        }
+
+        .hamburger::after {
+            bottom: -8px;
+        }
 
         .mobile-toggle.active .hamburger {
             background-color: transparent;
@@ -273,24 +315,44 @@
 
         /* Page Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--navy) 0%, #0F1942 100%);
-            color: white;
-            padding: 4.5rem 0;
             position: relative;
+            color: white;
+            padding: 0;
             overflow: hidden;
             text-align: center;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
         }
 
-        .hero::before {
-            content: '';
+        .hero-bg-image {
             position: absolute;
-            top: 0; right: 0; bottom: 0; left: 0;
-            background: radial-gradient(circle at top right, rgba(43, 91, 230, 0.15), transparent 60%);
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(8, 14, 48, 0.82) 0%,
+                    rgba(15, 31, 92, 0.75) 40%,
+                    rgba(13, 43, 26, 0.70) 100%);
+            z-index: 1;
         }
 
         .hero .container {
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            padding: 5rem 2rem;
+        }
+
+        .hero::before {
+            content: none;
         }
 
         .hero-badge {
@@ -316,9 +378,17 @@
         }
 
         @keyframes pulseDot {
-            0% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7); }
-            70% { box-shadow: 0 0 0 6px rgba(245, 166, 35, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); }
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 6px rgba(245, 166, 35, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 166, 35, 0);
+            }
         }
 
         .hero h1 {
@@ -402,8 +472,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* 🏛️ AVAILABILITY TAB CONTENT */
@@ -514,9 +591,17 @@
         }
 
         @keyframes livePulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8); }
-            70% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
         }
 
         .v-card-body {
@@ -746,9 +831,20 @@
             text-transform: uppercase;
         }
 
-        .eq-status.avail { background-color: var(--green-light); color: var(--green); }
-        .eq-status.low { background-color: var(--amber-light); color: var(--amber); }
-        .eq-status.out { background-color: var(--red-light); color: var(--red); }
+        .eq-status.avail {
+            background-color: var(--green-light);
+            color: var(--green);
+        }
+
+        .eq-status.low {
+            background-color: var(--amber-light);
+            color: var(--amber);
+        }
+
+        .eq-status.out {
+            background-color: var(--red-light);
+            color: var(--red);
+        }
 
         /* Calendar View Section */
         .cal-section {
@@ -811,9 +907,20 @@
             border-radius: 3px;
         }
 
-        .color-free { background-color: var(--green-light); border: 1px solid var(--green); }
-        .color-pending { background-color: var(--amber-light); border: 1px solid var(--amber); }
-        .color-booked { background-color: var(--light-blue); border: 1px solid var(--accent-blue); }
+        .color-free {
+            background-color: var(--green-light);
+            border: 1px solid var(--green);
+        }
+
+        .color-pending {
+            background-color: var(--amber-light);
+            border: 1px solid var(--amber);
+        }
+
+        .color-booked {
+            background-color: var(--light-blue);
+            border: 1px solid var(--accent-blue);
+        }
 
         .cal-grid-wrapper {
             overflow-x: auto;
@@ -952,10 +1059,49 @@
         }
 
         /* 🛡️ POLICIES TAB CONTENT */
-        .policies-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 4rem;
+        #tab-policies {
+            padding: 0;
+            background-color: #EFF6FF;
+        }
+
+        .policies-section {
+            padding: 5rem 0;
+            color: var(--navy);
+        }
+
+        .policies-section .sec-title-area h2 {
+            color: #2b5be6;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .req-stepper-box .sec-title-area h2 {
+            color: #2b5be6;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .policies-section .sec-title-area p {
+            color: var(--muted);
+        }
+
+        .req-stepper-box .sec-title-area p {
+            color: var(--muted);
+        }
+
+        .policies-section .sec-title-area h2::after,
+        .req-stepper-box .sec-title-area h2::after {
+            display: none;
+        }
+
+        .sec-white {
+            background-color: #ffffff;
+        }
+
+        .sec-light-blue {
+            background-color: #EFF6FF;
+            border-top: 1px solid #DBEAFE;
+            border-bottom: 1px solid #DBEAFE;
         }
 
         /* Eligibility Grid */
@@ -981,14 +1127,17 @@
             border-color: var(--light-blue);
         }
 
-        .elig-icon {
-            font-size: 3rem;
+        .elig-svg {
+            width: 64px;
+            height: 64px;
             margin-bottom: 1.5rem;
             display: inline-block;
         }
 
         .elig-card h3 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
             margin-bottom: 1rem;
         }
 
@@ -997,6 +1146,7 @@
             font-size: 0.92rem;
             line-height: 1.6;
             margin-bottom: 1.5rem;
+            min-height: 4.5rem;
         }
 
         .elig-badge-list {
@@ -1007,13 +1157,14 @@
         }
 
         .elig-badge {
-            background-color: var(--bg-offwhite);
-            border: 1px solid var(--border);
+            background-color: #eef2ff;
+            border: none;
             font-size: 0.75rem;
             font-weight: 600;
-            padding: 0.3rem 0.75rem;
+            padding: 0.4rem 0.9rem;
             border-radius: 50px;
-            color: var(--navy);
+            color: #2b5be6;
+            box-shadow: 0 1px 2px rgba(43, 91, 230, 0.05);
         }
 
         /* Reservation Rules Alert System */
@@ -1027,62 +1178,85 @@
             background-color: var(--bg-white);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 2rem 2.5rem;
+            padding: 2.5rem;
             box-shadow: var(--shadow-sm);
         }
 
         .rules-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: 1.75rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            letter-spacing: 0.5px;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 0.75rem;
         }
 
-        .rules-card h3 svg {
-            width: 24px;
-            height: 24px;
-            color: var(--accent-blue);
+        .rules-card.rules-cancellation h3 {
+            border-left-color: #f59e0b;
+            /* Orange/Red accent border */
         }
 
         .rules-list {
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1.5rem;
         }
 
         .rule-item {
             display: flex;
             gap: 1rem;
             align-items: flex-start;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
         .rule-bullet {
-            width: 24px;
-            height: 24px;
-            background-color: var(--light-blue);
-            color: var(--accent-blue);
+            width: 36px;
+            height: 36px;
+            background-color: #1A2B6B;
+            color: #ffffff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
+            font-size: 0.95rem;
             font-weight: 700;
             flex-shrink: 0;
-            margin-top: 0.15rem;
+            margin-top: 0.1rem;
         }
 
-        .rule-text strong {
+        .rule-text {
+            flex: 1;
+        }
+
+        .rule-title {
             display: block;
-            font-size: 0.95rem;
-            color: var(--navy);
-            margin-bottom: 0.15rem;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .rule-title.blue {
+            color: #2b5be6;
+        }
+
+        .rule-title.red {
+            color: #ef4444;
         }
 
         .rule-text p {
             font-size: 0.88rem;
             color: var(--muted);
             line-height: 1.5;
+            margin: 0;
         }
 
         /* Requirements Stepper */
@@ -1117,7 +1291,7 @@
             top: 25px;
             left: 5%;
             height: 4px;
-            background: linear-gradient(90deg, var(--accent-blue) 0%, var(--gold) 100%);
+            background: #2b5be6;
             z-index: 2;
             border-radius: 4px;
             transition: width 0.5s ease;
@@ -1136,9 +1310,9 @@
         .step-circle {
             width: 54px;
             height: 54px;
-            background-color: white;
-            border: 4px solid var(--border);
-            color: var(--muted);
+            background-color: #ffffff;
+            border: 4px solid #2b5be6;
+            color: #070d24;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -1150,21 +1324,19 @@
         }
 
         .step-node.active .step-circle {
-            border-color: var(--accent-blue);
-            color: var(--accent-blue);
-            box-shadow: 0 0 0 6px rgba(43, 91, 230, 0.1);
+            box-shadow: 0 0 0 6px rgba(43, 91, 230, 0.15);
         }
 
         .step-node.completed .step-circle {
-            background-color: var(--accent-blue);
-            border-color: var(--accent-blue);
-            color: white;
+            background-color: #ffffff;
+            border-color: #2b5be6;
+            color: #070d24;
         }
 
         .step-circle-label {
             font-size: 0.82rem;
             font-weight: 700;
-            color: var(--muted);
+            color: #070d24;
             margin-top: 0.75rem;
             text-align: center;
             text-transform: uppercase;
@@ -1173,20 +1345,22 @@
         }
 
         .step-node.active .step-circle-label {
-            color: var(--accent-blue);
+            color: #2b5be6;
         }
 
         .step-node.completed .step-circle-label {
-            color: var(--navy);
+            color: #070d24;
         }
 
         .step-desc-panel {
-            background-color: var(--bg-offwhite);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
+            background-color: #ebf3fc;
+            border: 1px solid #bfe0ff;
+            border-radius: 20px;
+            padding: 2.5rem;
             animation: fadeIn 0.4s ease;
             display: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            margin-top: 2.5rem;
         }
 
         .step-desc-panel.active {
@@ -1194,41 +1368,39 @@
         }
 
         .step-desc-panel h4 {
-            font-size: 1.2rem;
-            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
             color: var(--navy);
+            margin-bottom: 0.75rem;
         }
 
         .step-desc-panel p {
             font-size: 0.95rem;
-            color: var(--muted);
+            color: var(--navy);
             line-height: 1.6;
             margin-bottom: 1.5rem;
         }
 
         .req-docs-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
         }
 
         .req-doc-item {
+            flex: 1;
+            min-width: 250px;
             background-color: white;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             font-weight: 600;
-        }
-
-        .req-doc-item svg {
-            width: 20px;
-            height: 20px;
-            color: var(--gold);
-            flex-shrink: 0;
+            color: var(--navy);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
         }
 
         /* FAQ Accordion */
@@ -1332,7 +1504,9 @@
         .search-card-outer::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
+            top: 0;
+            left: 0;
+            right: 0;
             height: 4px;
             background: linear-gradient(90deg, var(--accent-blue), var(--gold));
         }
@@ -1467,7 +1641,9 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Tracker Results Segment */
@@ -1585,9 +1761,23 @@
             letter-spacing: 0.5px;
         }
 
-        .pill-pending { background-color: var(--amber-light); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.15); }
-        .pill-approved { background-color: var(--green-light); color: #047857; border: 1px solid rgba(16, 185, 129, 0.15); }
-        .pill-declined { background-color: var(--red-light); color: #b91c1c; border: 1px solid rgba(239, 68, 68, 0.15); }
+        .pill-pending {
+            background-color: var(--amber-light);
+            color: #b45309;
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+
+        .pill-approved {
+            background-color: var(--green-light);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .pill-declined {
+            background-color: var(--red-light);
+            color: #b91c1c;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
 
         .slip-status-desc {
             font-size: 0.92rem;
@@ -1809,41 +1999,65 @@
 
         /* Footer */
         .footer {
-            background-color: #070D24;
-            color: white;
+            background-color: #1A2B6B;
+            color: rgba(255,255,255,0.85);
             padding: 4rem 0 2rem;
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 2fr 1.2fr 1.2fr;
+            gap: 3rem;
             margin-bottom: 3rem;
         }
 
-        .footer-brand h2 {
+        .footer-brand h2,
+        .footer-brand h3 {
             color: white;
+            font-size: 1.5rem;
             margin-bottom: 1rem;
+            font-weight: 700;
         }
 
         .footer-brand p {
-            color: rgba(255, 255, 255, 0.6);
-            max-width: 300px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-width: 320px;
         }
 
         .footer-links h4 {
             color: white;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
         .footer-links ul li {
-            margin-bottom: 0.75rem;
-            list-style: none;
+            margin-bottom: 0.6rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-links ul li::before {
+            content: '\2022';
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
         }
 
         .footer-links ul li a {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
             transition: color 0.2s;
         }
 
@@ -1852,11 +2066,11 @@
         }
 
         .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 1.5rem;
             text-align: center;
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 0.9rem;
+            color: rgba(255,255,255,0.45);
+            font-size: 0.85rem;
         }
 
         /* Chatbot CSS */
@@ -2067,44 +2281,137 @@
             animation: typing 1.4s infinite;
         }
 
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
 
         @keyframes typing {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
         }
 
         /* Responsive */
         @media (max-width: 992px) {
-            .venue-catalog-grid { grid-template-columns: repeat(2, 1fr); }
-            .eq-grid { grid-template-columns: repeat(2, 1fr); }
-            .elig-grid { grid-template-columns: 1fr; }
-            .rules-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-            .nav-links { display: none; }
-            .mobile-toggle { display: block; }
+            .venue-catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .eq-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .elig-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
         }
 
         @media (max-width: 768px) {
-            .venue-catalog-grid { grid-template-columns: 1fr; }
-            .eq-catalog-section { padding: 2rem 1.5rem; }
-            .cal-section { padding: 2rem 1.5rem; }
-            .faq-box { padding: 2rem 1.5rem; }
-            .req-stepper-box { padding: 2rem 1.5rem; }
-            .stepper-container { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
-            .stepper-line-bg, .stepper-line-fill { display: none; }
-            .step-node { width: 100%; flex-direction: row; gap: 1rem; }
-            .step-circle-label { margin-top: 0; text-align: left; }
-            .req-docs-list { grid-template-columns: 1fr; }
-            .tabs-nav { gap: 1rem; }
-            .tab-btn { font-size: 0.95rem; }
-            .hero h1 { font-size: 2.2rem; }
-            .search-fields-form { padding: 1.5rem; }
-            .slip-grid { grid-template-columns: 1fr; padding: 1.5rem; }
-            .slip-divider { grid-column: span 1; }
-            .slip-status-block { padding: 1.5rem; }
-            .slip-actions { padding: 1rem 1.5rem; }
+            .venue-catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .eq-catalog-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .cal-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .faq-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .req-stepper-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .stepper-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+
+            .stepper-line-bg,
+            .stepper-line-fill {
+                display: none;
+            }
+
+            .step-node {
+                width: 100%;
+                flex-direction: row;
+                gap: 1rem;
+            }
+
+            .step-circle-label {
+                margin-top: 0;
+                text-align: left;
+            }
+
+            .req-docs-list {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-nav {
+                gap: 1rem;
+            }
+
+            .tab-btn {
+                font-size: 0.95rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .search-fields-form {
+                padding: 1.5rem;
+            }
+
+            .slip-grid {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .slip-divider {
+                grid-column: span 1;
+            }
+
+            .slip-status-block {
+                padding: 1.5rem;
+            }
+
+            .slip-actions {
+                padding: 1rem 1.5rem;
+            }
         }
 
         /* 🖨️ PRINT PERMIT SLIP STYLES */
@@ -2112,9 +2419,12 @@
             body * {
                 visibility: hidden;
             }
-            .print-only-container, .print-only-container * {
+
+            .print-only-container,
+            .print-only-container * {
                 visibility: visible;
             }
+
             .print-only-container {
                 display: block !important;
                 position: absolute;
@@ -2122,13 +2432,14 @@
                 top: 0;
                 width: 100%;
             }
-            
+
             .print-header {
                 text-align: center;
                 margin-bottom: 2rem;
                 padding-bottom: 1rem;
                 border-bottom: 3px double #000000;
             }
+
             .print-logo-meta {
                 font-size: 0.85rem;
                 text-transform: uppercase;
@@ -2137,60 +2448,72 @@
                 color: #1A2B6B;
                 margin-bottom: 0.25rem;
             }
+
             .print-main-title {
                 font-size: 1.5rem;
                 font-weight: 700;
                 letter-spacing: -0.5px;
                 margin-bottom: 0.2rem;
             }
+
             .print-sub-title {
                 font-size: 0.9rem;
                 color: #555555;
             }
+
             .print-grid {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 1.5rem;
                 margin-bottom: 2rem;
             }
+
             .print-cell {
                 display: flex;
                 flex-direction: column;
             }
+
             .print-cell-label {
                 font-size: 0.75rem;
                 color: #555555;
                 font-weight: 700;
                 text-transform: uppercase;
             }
+
             .print-cell-value {
                 font-size: 0.95rem;
                 font-weight: 600;
                 color: #000000;
             }
+
             .print-divider {
                 grid-column: span 2;
                 border-top: 1px solid #000000;
             }
+
             .print-status {
                 border: 2px solid #000000;
                 padding: 1rem;
                 font-size: 0.9rem;
                 margin-bottom: 3rem;
             }
+
             .print-status h3 {
                 margin-bottom: 0.5rem;
                 text-transform: uppercase;
             }
+
             .print-signatures {
                 display: flex;
                 justify-content: space-between;
                 margin-top: 4rem;
             }
+
             .print-sig-line {
                 width: 200px;
                 text-align: center;
             }
+
             .print-sig-border {
                 border-top: 1px solid #000000;
                 margin-top: 2rem;
@@ -2199,6 +2522,7 @@
                 font-weight: 700;
                 text-transform: uppercase;
             }
+
             .print-footer {
                 text-align: center;
                 margin-top: 4rem;
@@ -2210,6 +2534,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Top Bar -->
@@ -2227,21 +2552,21 @@
     <nav class="navbar">
         <div class="container">
             <a href="index.html" class="nav-brand">
-                <div class="nav-brand-icon">S</div>
+                <img src="fsuu-logo.png" alt="FSUU Crest" class="nav-logo">
                 <div class="nav-brand-text">
-                    <h1>SCO Nexus</h1>
+                    <h1>Reserve and Booking System</h1>
                     <span>FSUU · Strategic Community Office</span>
                 </div>
             </a>
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="#availability" class="tab-trigger active" onclick="switchTab('availability')">Availability</a>
                 <a href="#policies" class="tab-trigger" onclick="switchTab('policies')">Policies</a>
+                <a href="#availability" class="tab-trigger" onclick="switchTab('availability')">Availability</a>
                 <a href="#track" class="tab-trigger" onclick="switchTab('track')">Track Booking</a>
-                <a href="staff-login.html">Staff Login</a>
+                <a href="staff-login.html">Login</a>
                 <a href="booking-hub.html" class="btn-blue">Start Booking</a>
             </div>
-            
+
             <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
                 <span class="hamburger"></span>
             </button>
@@ -2251,22 +2576,26 @@
     <!-- Mobile Drawer Navigation -->
     <div class="mobile-nav" id="mobileNav">
         <a href="index.html">Home</a>
-        <a href="#availability" class="tab-trigger" onclick="switchTab('availability'); closeMobileNav()">Availability</a>
         <a href="#policies" class="tab-trigger" onclick="switchTab('policies'); closeMobileNav()">Policies</a>
+        <a href="#availability" class="tab-trigger"
+            onclick="switchTab('availability'); closeMobileNav()">Availability</a>
         <a href="#track" class="tab-trigger" onclick="switchTab('track'); closeMobileNav()">Track Booking</a>
-        <a href="staff-login.html">Staff Login</a>
+        <a href="staff-login.html">Login</a>
         <a href="booking-hub.html" class="btn-blue">Start Booking</a>
     </div>
 
     <!-- Hero Section -->
     <header class="hero">
+        <img src="campus-booking-portal.png" alt="FSUU Campus Booking Portal" class="hero-bg-image">
+        <div class="hero-overlay"></div>
         <div class="container">
             <div class="hero-badge">
                 <div class="pulse-dot"></div>
                 SCO Nexus Resource & Guidelines Portal
             </div>
             <h1 id="hero-title-text">Campus <span>Availability</span> & Guidelines</h1>
-            <p id="hero-subtitle-text">Your comprehensive resource directory for SCO AVRs, studio bookings, multimedia equipments, eligibility protocols, and real-time reservation tracking.</p>
+            <p id="hero-subtitle-text">Your comprehensive resource directory for SCO AVRs, studio bookings, multimedia
+                equipment, eligibility protocols, and real-time reservation tracking.</p>
         </div>
     </header>
 
@@ -2274,8 +2603,10 @@
     <div class="tabs-nav-container">
         <div class="container">
             <nav class="tabs-nav">
-                <button class="tab-btn active" id="tab-btn-availability" onclick="switchTab('availability')">📋 Campus Availability</button>
-                <button class="tab-btn" id="tab-btn-policies" onclick="switchTab('policies')">🛡️ Guidelines & Policies</button>
+                <button class="tab-btn active" id="tab-btn-availability" onclick="switchTab('availability')">📋 Campus
+                    Availability</button>
+                <button class="tab-btn" id="tab-btn-policies" onclick="switchTab('policies')">🛡️ Guidelines &
+                    Policies</button>
                 <button class="tab-btn" id="tab-btn-track" onclick="switchTab('track')">🔍 Track Reservation</button>
             </nav>
         </div>
@@ -2284,14 +2615,15 @@
     <!-- Parent Tab 1: Availability -->
     <main class="tab-content active" id="tab-availability">
         <div class="container availability-wrapper">
-            
+
             <!-- Sub-section: Venue Catalog -->
             <section id="venues" class="availability-section">
                 <div class="sec-title-area">
                     <h2>Venue Catalog</h2>
-                    <p>High-fidelity, responsive overview of the university's premier audio-visual reservation halls and studios.</p>
+                    <p>High-fidelity, responsive overview of the university's premier audio-visual reservation halls and
+                        studios.</p>
                 </div>
-                
+
                 <div class="venue-catalog-grid">
                     <!-- Venue 1 -->
                     <article class="v-card">
@@ -2303,14 +2635,27 @@
                             <span class="v-campus">Morelos Campus</span>
                             <h3>Morelos AVR 1</h3>
                             <ul class="v-features">
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced Sound System</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> High-definition Projector</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Fully Air-conditioned</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Theatre-grade Seating</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Advanced Sound System</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> High-definition Projector</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Fully Air-conditioned</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Theatre-grade Seating</li>
                             </ul>
                             <div class="v-footer">
                                 <span class="v-pax">👥 Capacity: 80 pax</span>
-                                <button class="btn-view-schedule" onclick="focusSchedule('Morelos AVR 1')">View Schedule</button>
+                                <button class="btn-view-schedule" onclick="focusSchedule('Morelos AVR 1')">View
+                                    Schedule</button>
                             </div>
                         </div>
                     </article>
@@ -2325,14 +2670,27 @@
                             <span class="v-campus">Main Campus</span>
                             <h3>Main AVR 2</h3>
                             <ul class="v-features">
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Dual Projection Systems</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Professional Wireless Mics</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Seminar-style desks</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Extended Stage Layout</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Dual Projection Systems</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Professional Wireless Mics</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Seminar-style desks</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Extended Stage Layout</li>
                             </ul>
                             <div class="v-footer">
                                 <span class="v-pax">👥 Capacity: 150 pax</span>
-                                <button class="btn-view-schedule" onclick="focusSchedule('Main AVR 2')">View Schedule</button>
+                                <button class="btn-view-schedule" onclick="focusSchedule('Main AVR 2')">View
+                                    Schedule</button>
                             </div>
                         </div>
                     </article>
@@ -2341,20 +2699,34 @@
                     <article class="v-card">
                         <div class="v-card-img-placeholder webcast">
                             📹
-                            <span class="v-badge" style="color:var(--amber)"><span class="live-pulse" style="background-color:var(--amber)"></span>Reserved</span>
+                            <span class="v-badge" style="color:var(--amber)"><span class="live-pulse"
+                                    style="background-color:var(--amber)"></span>Reserved</span>
                         </div>
                         <div class="v-card-body">
                             <span class="v-campus">Morelos Campus</span>
                             <h3>Webcast Studio</h3>
                             <ul class="v-features">
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Broadcast-grade DSLR Camera</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Green Screen & Studio Lights</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Live Mixer & Sound Isolation</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> High-speed streaming line</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Broadcast-grade DSLR Camera</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Green Screen & Studio Lights</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Live Mixer & Sound Isolation</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> High-speed streaming line</li>
                             </ul>
                             <div class="v-footer">
                                 <span class="v-pax">👥 Capacity: 15 pax</span>
-                                <button class="btn-view-schedule" onclick="focusSchedule('Webcast Studio')">View Schedule</button>
+                                <button class="btn-view-schedule" onclick="focusSchedule('Webcast Studio')">View
+                                    Schedule</button>
                             </div>
                         </div>
                     </article>
@@ -2365,7 +2737,8 @@
             <section id="equipment" class="eq-catalog-section">
                 <div class="sec-title-area">
                     <h2>Equipment Borrowing Catalog</h2>
-                    <p>Browse real-time multimedia stocks, availability tags, and specifications for campus academic events.</p>
+                    <p>Browse real-time multimedia stocks, availability tags, and specifications for campus academic
+                        events.</p>
                 </div>
 
                 <div class="eq-filter-bar">
@@ -2373,12 +2746,18 @@
                         <button class="eq-filter-btn active" onclick="filterEquipment('all', this)">All Items</button>
                         <button class="eq-filter-btn" onclick="filterEquipment('audio', this)">Audio Gear</button>
                         <button class="eq-filter-btn" onclick="filterEquipment('video', this)">DSLR Cameras</button>
-                        <button class="eq-filter-btn" onclick="filterEquipment('projection', this)">LCD Projectors</button>
+                        <button class="eq-filter-btn" onclick="filterEquipment('projection', this)">LCD
+                            Projectors</button>
                     </div>
-                    
+
                     <div class="eq-search-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                        <input type="text" id="eqSearchInput" placeholder="Search equipment..." onkeyup="searchEquipment()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="eqSearchInput" placeholder="Search equipment..."
+                            onkeyup="searchEquipment()">
                     </div>
                 </div>
 
@@ -2493,7 +2872,8 @@
             <section id="calendar" class="cal-section">
                 <div class="sec-title-area">
                     <h2>Weekly Calendar View</h2>
-                    <p>Read-only master visual scheduler. Select a venue below to explore specific interactive slots.</p>
+                    <p>Read-only master visual scheduler. Select a venue below to explore specific interactive slots.
+                    </p>
                 </div>
 
                 <div class="cal-header-bar">
@@ -2508,7 +2888,8 @@
 
                     <div class="cal-legend">
                         <div class="legend-item"><span class="legend-color color-free"></span> Available</div>
-                        <div class="legend-item"><span class="legend-color color-pending"></span> Pending Verification</div>
+                        <div class="legend-item"><span class="legend-color color-pending"></span> Pending Verification
+                        </div>
                         <div class="legend-item"><span class="legend-color color-booked"></span> Reserved / Booked</div>
                     </div>
                 </div>
@@ -2525,45 +2906,70 @@
 
     <!-- Parent Tab 2: Policies -->
     <main class="tab-content" id="tab-policies">
-        <div class="container policies-wrapper">
-            
-            <!-- Eligibility Section -->
-            <section id="eligibility" class="policies-section">
+
+        <!-- Eligibility Section -->
+        <section id="eligibility" class="policies-section sec-white">
+            <div class="container">
                 <div class="sec-title-area">
                     <h2>Eligibility Protocols</h2>
-                    <p>FSUU Strategic Community Office mandates specific protocols detailing who is authorized to file booking reservations.</p>
+                    <p>Check who is authorized to file reservations under FSUU Strategic Community Office protocols.</p>
                 </div>
 
                 <div class="elig-grid">
                     <!-- Students -->
                     <div class="elig-card">
-                        <span class="elig-icon">🎓</span>
-                        <h3>FSUU Students</h3>
-                        <p>Enrolled students booking for recognized student organizations, class projects, or academic production assemblies.</p>
+                        <!-- Custom Graduation Cap SVG -->
+                        <svg class="elig-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 12L56 24L32 36L8 24L32 12Z" fill="#374151" />
+                            <path d="M50 28.5V40C50 44.4 42 48 32 48C22 48 14 44.4 14 40V28.5L32 37.5L50 28.5Z"
+                                fill="#4B5563" />
+                            <path d="M54 25V39" stroke="#F5A623" stroke-width="3" stroke-linecap="round" />
+                            <circle cx="54" cy="40" r="3" fill="#F5A623" />
+                        </svg>
+                        <h3>Students</h3>
+                        <p>Enrolled students booking for recognized student organizations, class projects, or academic
+                            production assemblies.</p>
                         <div class="elig-badge-list">
                             <span class="elig-badge">Valid School ID</span>
-                            <span class="elig-badge">Official Receipt (O.R.)</span>
+                            <span class="elig-badge">Letter of Request</span>
                             <span class="elig-badge">Adviser Endorsement</span>
                         </div>
                     </div>
 
                     <!-- Faculty -->
                     <div class="elig-card">
-                        <span class="elig-icon">🏫</span>
-                        <h3>FSUU Faculty & Staff</h3>
-                        <p>Academic educators, department heads, and administrative staff arranging college seminars, boards, and official events.</p>
+                        <!-- Custom School Building SVG -->
+                        <svg class="elig-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 48H56V52H8V48Z" fill="#3B82F6" />
+                            <path d="M12 28H52V48H12V28Z" fill="#E6F0FA" stroke="#3B82F6" stroke-width="2" />
+                            <path d="M28 10L32 6L36 10V16H28V10Z" fill="#374151" />
+                            <path d="M10 28L32 16L54 28H10Z" fill="#F5A623" />
+                            <rect x="18" y="34" width="6" height="14" rx="1" fill="#374151" />
+                            <rect x="29" y="34" width="6" height="14" rx="1" fill="#374151" />
+                            <rect x="40" y="34" width="6" height="14" rx="1" fill="#374151" />
+                        </svg>
+                        <h3>Faculty Member</h3>
+                        <p>Academic educators, department heads, and administrative staff arranging college seminars,
+                            boards, and official events.</p>
                         <div class="elig-badge-list">
                             <span class="elig-badge">Employee ID</span>
-                            <span class="elig-badge">Dean Endorsement</span>
+                            <span class="elig-badge">Letter of Request</span>
                             <span class="elig-badge">Department Letter</span>
                         </div>
                     </div>
 
                     <!-- External -->
                     <div class="elig-card">
-                        <span class="elig-icon">🌐</span>
-                        <h3>External Organizations</h3>
-                        <p>Corporate sponsors, review centers, and civic groups scheduling board exams, public seminars, or corporate presentations.</p>
+                        <!-- Custom Globe SVG -->
+                        <svg class="elig-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" style="color: #374151;">
+                            <circle cx="32" cy="32" r="20"></circle>
+                            <path d="M12 32H52"></path>
+                            <path d="M32 12C37 18 37 46 32 52C27 46 27 18 32 12Z"></path>
+                        </svg>
+                        <h3>External Users</h3>
+                        <p>Corporate sponsors, review centers, and civic groups scheduling board exams, public seminars,
+                            or corporate presentations.</p>
                         <div class="elig-badge-list">
                             <span class="elig-badge">Letter of Request</span>
                             <span class="elig-badge">VP Admin Approval</span>
@@ -2571,233 +2977,290 @@
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Rules Section -->
-            <section id="reservation-rules" class="policies-section">
+        <!-- Rules Section -->
+        <section id="reservation-rules" class="policies-section sec-light-blue">
+            <div class="container">
                 <div class="sec-title-area">
                     <h2>Reservation Rules & Guidelines</h2>
-                    <p>Crucial timelines, grace periods, and liability guidelines governing campus facility management.</p>
+                    <p>Crucial timelines, grace periods, and liability guidelines governing campus facility management.
+                    </p>
                 </div>
 
                 <div class="rules-grid">
                     <!-- Facility Rules -->
                     <div class="rules-card">
-                        <h3>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                            Booking Rules
-                        </h3>
+                        <h3>BOOKING RULES</h3>
                         <div class="rules-list">
                             <div class="rule-item">
                                 <span class="rule-bullet">1</span>
                                 <div class="rule-text">
-                                    <strong>3 Days Advance Filing</strong>
-                                    <p>All venue and equipment requests must be filed digitally at least three (3) working days prior to usage. Emergency bookings require immediate physical endorsements.</p>
+                                    <span class="rule-title blue">🗓️ (3 Days) Advance Filing</span>
+                                    <p>File requests digitally at least three working days prior; emergency bookings
+                                        require immediate physical endorsement.</p>
                                 </div>
                             </div>
                             <div class="rule-item">
                                 <span class="rule-bullet">2</span>
                                 <div class="rule-text">
-                                    <strong>15–20 Mins Grace Period</strong>
-                                    <p>Your reservation holds a strictly enforced 15–20 minute grace period. If the filer does not show up to check in, the system triggers automatic cancellation, freeing the slot.</p>
+                                    <span class="rule-title blue">⏱️ (15–20 Mins) Grace Period</span>
+                                    <p>Arrive on time; failure to check in within the 15–20 minute grace period triggers
+                                        automatic cancellation.</p>
                                 </div>
                             </div>
                             <div class="rule-item">
                                 <span class="rule-bullet">3</span>
                                 <div class="rule-text">
-                                    <strong>Excuse Handling Protocols</strong>
-                                    <p>Filers can appeal automatic cancellations by submitting a structured valid excuse form (e.g. proof of sudden schedule change, class delay) to the SCO Office within 24 hours.</p>
+                                    <span class="rule-title blue">📋 Excuse Handling Protocols</span>
+                                    <p>Appeal automatic cancellations within 24 hours by submitting proof of a valid
+                                        excuse to the SCO.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Usage Liability -->
-                    <div class="rules-card">
-                        <h3>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                            Cancellation & Liabilities
-                        </h3>
+                    <div class="rules-card rules-cancellation">
+                        <h3>CANCELLATION & LIABILITIES</h3>
                         <div class="rules-list">
                             <div class="rule-item">
                                 <span class="rule-bullet">1</span>
                                 <div class="rule-text">
-                                    <strong>1-Day Cancellation Limit</strong>
-                                    <p>If you need to cancel a booking, you must submit a cancellation request through the Track Reservation portal at least one (1) day before the scheduled slot to avoid penalties.</p>
+                                    <span class="rule-title red">🚫 1-Day Cancellation Limit</span>
+                                    <p>Submit cancellation requests through the Track Reservation portal at least 24
+                                        hours prior to avoid penalties.</p>
                                 </div>
                             </div>
                             <div class="rule-item">
                                 <span class="rule-bullet">2</span>
                                 <div class="rule-text">
-                                    <strong>Equipment Damage Charges</strong>
-                                    <p>Any loss, breakage, or physical damage to borrowed equipment (including microphones, remote controls, cables, or DSLR gears) will be charged directly to the filer's account.</p>
+                                    <span class="rule-title red">⚠️ Equipment Damage Charges</span>
+                                    <p>Any loss or damage to borrowed equipment will be charged directly to the filer's
+                                        account.</p>
                                 </div>
                             </div>
                             <div class="rule-item">
                                 <span class="rule-bullet">3</span>
                                 <div class="rule-text">
-                                    <strong>Campus Security Clearances</strong>
-                                    <p>Events hosting external crowds, or taking place after 6:00 PM, must secure formal Campus Security Clearance and VP Administration signatures prior to final Director approval.</p>
+                                    <span class="rule-title blue">🛡️ Campus Security Clearances</span>
+                                    <p>Events after 6:00 PM or hosting external crowds require Campus Security Clearance
+                                        and the VP Administration's signature before final Director approval.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Stepper: Requirements -->
-            <section id="requirements" class="req-stepper-box">
-                <div class="sec-title-area">
-                    <h2>Reservation Requirements Flow</h2>
-                    <p>Interactive procedural stepper detailing documents, clearances, and signatures required for booking.</p>
-                </div>
+        <!-- Stepper: Requirements -->
+        <section id="requirements" class="policies-section sec-white">
+            <div class="container">
+                <div class="req-stepper-box">
+                    <div class="sec-title-area">
+                        <h2>Reservation Requirements Flow</h2>
+                        <p>Interactive procedural stepper detailing documents, clearances, and signatures required for
+                            booking.</p>
+                    </div>
 
-                <div class="stepper-container">
-                    <div class="stepper-line-bg"></div>
-                    <div class="stepper-line-fill" id="stepperLine"></div>
-                    
-                    <div class="step-node completed" onclick="jumpToStep(1)">
-                        <div class="step-circle">1</div>
-                        <div class="step-circle-label">Filing</div>
-                    </div>
-                    <div class="step-node active" onclick="jumpToStep(2)">
-                        <div class="step-circle">2</div>
-                        <div class="step-circle-label">Endorsement</div>
-                    </div>
-                    <div class="step-node" onclick="jumpToStep(3)">
-                        <div class="step-circle">3</div>
-                        <div class="step-circle-label">Verification</div>
-                    </div>
-                    <div class="step-node" onclick="jumpToStep(4)">
-                        <div class="step-circle">4</div>
-                        <div class="step-circle-label">Permit Slip</div>
-                    </div>
-                </div>
+                    <div class="stepper-container">
+                        <div class="stepper-line-bg"></div>
+                        <div class="stepper-line-fill" id="stepperLine"></div>
 
-                <!-- Step Panels -->
-                <div id="step-panel-1" class="step-desc-panel">
-                    <h4>Step 1: Digital Request Submission</h4>
-                    <p>Access the SCO Nexus portal and submit the booking request online. You must upload a scanned copy of your valid ID (School ID for students, Employee ID for faculty) and file at least three (3) working days prior to your target event date.</p>
-                    <div class="req-docs-list">
-                        <div class="req-doc-item">⚖️ Valid FSUU ID Card (PDF/JPEG)</div>
-                        <div class="req-doc-item">📅 Clear Date, Time, & Venue Selection</div>
-                    </div>
-                </div>
-
-                <div id="step-panel-2" class="step-desc-panel active">
-                    <h4>Step 2: Signatures & Department Endorsement</h4>
-                    <p>For students, bookings must be endorsed by the recognized student organization's Club Adviser. Faculty require endorsement from their respective College Dean or Department Head. If the event hosts external visitors or extends past 6:00 PM, VP Administration clearance is also required.</p>
-                    <div class="req-docs-list">
-                        <div class="req-doc-item">✍️ Club Adviser signature (Student organizations)</div>
-                        <div class="req-doc-item">🛡️ VP Administration Clearance (If after 6:00 PM)</div>
-                    </div>
-                </div>
-
-                <div id="step-panel-3" class="step-desc-panel">
-                    <h4>Step 3: SCO Staff Verification</h4>
-                    <p>The SCO/AVR Staff reviews the submitted digital request. They cross-reference the date and time against the Master Calendar to check for schedule conflicts, confirm equipment stocks, verify the authenticity of uploaded documents, and check paid receipts (for external groups or special fees).</p>
-                    <div class="req-docs-list">
-                        <div class="req-doc-item">🔍 Conflict-free slot validation</div>
-                        <div class="req-doc-item">🧾 Official Reservation Fee Receipt (External only)</div>
-                    </div>
-                </div>
-
-                <div id="step-panel-4" class="step-desc-panel">
-                    <h4>Step 4: Director Approval & Digital Permit Slip</h4>
-                    <p>Once staff verifies all entries, the SCO Director digitally signs the approval. An official Digital Permit Slip containing a unique barcode, reference number, and a verification QR code is generated. Filers can print this slip directly from the Track Booking portal to present at the venue counter.</p>
-                    <div class="req-docs-list">
-                        <div class="req-doc-item">⚜️ SCO Director Digital Signature</div>
-                        <div class="req-doc-item">🎫 Printable Reservation Slip with QR Code</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- FAQ Section -->
-            <section id="faq" class="faq-box">
-                <div class="sec-title-area">
-                    <h2>Frequently Asked Questions</h2>
-                    <p>Quick answers to common inquiries regarding FSUU community facility bookings.</p>
-                </div>
-
-                <div class="faq-list">
-                    <!-- Q1 -->
-                    <div class="faq-item">
-                        <div class="faq-header" onclick="toggleFaq(this)">
-                            <h4>How far in advance must I file a reservation?</h4>
-                            <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        <div class="step-node completed" onclick="jumpToStep(1)">
+                            <div class="step-circle">1</div>
+                            <div class="step-circle-label">Filing</div>
                         </div>
-                        <div class="faq-body">
-                            <div class="faq-content">
-                                All reservations must be filed digitally at least three (3) working days prior to your target event date. This allows sufficient time for adviser endorsement, staff schedule validation, and director clearance. Urgent requests require direct endorsement by department heads.
+                        <div class="step-node active" onclick="jumpToStep(2)">
+                            <div class="step-circle">2</div>
+                            <div class="step-circle-label">Endorsement</div>
+                        </div>
+                        <div class="step-node" onclick="jumpToStep(3)">
+                            <div class="step-circle">3</div>
+                            <div class="step-circle-label">Verification</div>
+                        </div>
+                        <div class="step-node" onclick="jumpToStep(4)">
+                            <div class="step-circle">4</div>
+                            <div class="step-circle-label">Permit Slip</div>
+                        </div>
+                    </div>
+
+                    <!-- Step Panels -->
+                    <div id="step-panel-1" class="step-desc-panel">
+                        <h4>Step 1: Digital Request Submission</h4>
+                        <p>Access the SCO Nexus portal and submit the booking request online. You must upload a scanned
+                            copy of your valid ID (School ID for students, Employee ID for faculty) and file at least
+                            three (3) working days prior to your target event date.</p>
+                        <div class="req-docs-list">
+                            <div class="req-doc-item">⚖️ Valid FSUU ID Card (PDF/JPEG)</div>
+                            <div class="req-doc-item">📅 Clear Date, Time, & Venue Selection</div>
+                        </div>
+                    </div>
+
+                    <div id="step-panel-2" class="step-desc-panel active">
+                        <h4>Step 2: Signatures & Department Endorsement</h4>
+                        <p>Student bookings require Club Adviser endorsement, while faculty need Dean or Department Head
+                            approval. Events after 6:00 PM or with external visitors also require VP Administration
+                            clearance.</p>
+                        <div class="req-docs-list">
+                            <div class="req-doc-item">✍️ Club Adviser signature (Student organization)</div>
+                            <div class="req-doc-item">🛡️ VP Administration Clearance (If after 6:00 PM)</div>
+                        </div>
+                    </div>
+
+                    <div id="step-panel-3" class="step-desc-panel">
+                        <h4>Step 3: SCO Staff Verification</h4>
+                        <p>The SCO/AVR Staff reviews the submitted digital request. They cross-reference the date and
+                            time against the Master Calendar to check for schedule conflicts, confirm equipment stocks,
+                            verify the authenticity of uploaded documents, and check paid receipts (for external groups
+                            or special fees).</p>
+                        <div class="req-docs-list">
+                            <div class="req-doc-item">🔍 Conflict-free slot validation</div>
+                            <div class="req-doc-item">🧾 Official Reservation Fee Receipt (External only)</div>
+                        </div>
+                    </div>
+
+                    <div id="step-panel-4" class="step-desc-panel">
+                        <h4>Step 4: Director Approval & Digital Permit Slip</h4>
+                        <p>Once staff verifies all entries, the SCO Director digitally signs the approval. An official
+                            Digital Permit Slip containing a unique barcode, reference number, and a verification QR
+                            code is generated. Filers can print this slip directly from the Track Booking portal to
+                            present at the venue counter.</p>
+                        <div class="req-docs-list">
+                            <div class="req-doc-item">⚜️ SCO Director Digital Signature</div>
+                            <div class="req-doc-item">🎫 Printable Reservation Slip with QR Code</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="policies-section sec-white">
+            <div class="container">
+                <div class="faq-box">
+                    <div class="sec-title-area">
+                        <h2>Frequently Asked Questions</h2>
+                        <p>Quick answers to common inquiries regarding FSUU community facility bookings.</p>
+                    </div>
+
+                    <div class="faq-list">
+                        <!-- Q1 -->
+                        <div class="faq-item">
+                            <div class="faq-header" onclick="toggleFaq(this)">
+                                <h4>How far in advance must I file a reservation?</h4>
+                                <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div class="faq-body">
+                                <div class="faq-content">
+                                    All reservations must be filed digitally at least three (3) working days prior to
+                                    your target event date. This allows sufficient time for adviser endorsement, staff
+                                    schedule validation, and director clearance. Urgent requests require direct
+                                    endorsement by department heads.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="faq-item">
+                            <div class="faq-header" onclick="toggleFaq(this)">
+                                <h4>What happens if I miss the 15–20 minute grace period?</h4>
+                                <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div class="faq-body">
+                                <div class="faq-content">
+                                    If the booking filer does not arrive to check in within 15–20 minutes of the
+                                    scheduled time start, the reservation is flagged as a "No-Show" and automatically
+                                    cancelled. If you have a valid excuse (e.g. sudden class delay or faculty
+                                    extension), you must submit a physical excuse appeal within 24 hours to have the
+                                    penalty waived.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="faq-item">
+                            <div class="faq-header" onclick="toggleFaq(this)">
+                                <h4>Am I allowed to book equipment separately from an AVR room?</h4>
+                                <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div class="faq-body">
+                                <div class="faq-content">
+                                    Yes! The SCO Nexus booking hub allows separate "Venue Booking" and "Equipment
+                                    Borrowing" streams. You can borrow DSLR cameras, LCD projectors, microphones, or
+                                    mixers for use in standard classrooms or off-campus university events, subject to
+                                    the same 3-day filing timeline and damage liability rules.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="faq-item">
+                            <div class="faq-header" onclick="toggleFaq(this)">
+                                <h4>Who is billed if equipment is damaged or broken during usage?</h4>
+                                <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div class="faq-body">
+                                <div class="faq-content">
+                                    The individual listed as the booking filer (the owner of the School ID or Employee
+                                    ID) is legally and financially responsible for all assets during the borrowed block.
+                                    Any physical damage, loss, or breakage of microphone cores, projector lenses, sound
+                                    mixers, or DSLR bodies will be billed directly to the filer's university ledger.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q5 -->
+                        <div class="faq-item">
+                            <div class="faq-header" onclick="toggleFaq(this)">
+                                <h4>Can external, non-Urian organizations book FSUU venues?</h4>
+                                <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div class="faq-body">
+                                <div class="faq-content">
+                                    Yes. External groups must submit a formal written Letter of Request addressed to the
+                                    VP Administration at least five (5) working days in advance. Once approved, the
+                                    organization must settle the venue fee at the university cashier and submit the paid
+                                    official receipt to the SCO office to lock in the reservation.
+                                </div>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Q2 -->
-                    <div class="faq-item">
-                        <div class="faq-header" onclick="toggleFaq(this)">
-                            <h4>What happens if I miss the 15–20 minute grace period?</h4>
-                            <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                        <div class="faq-body">
-                            <div class="faq-content">
-                                If the booking filer does not arrive to check in within 15–20 minutes of the scheduled time start, the reservation is flagged as a "No-Show" and automatically cancelled. If you have a valid excuse (e.g. sudden class delay or faculty extension), you must submit a physical excuse appeal within 24 hours to have the penalty waived.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Q3 -->
-                    <div class="faq-item">
-                        <div class="faq-header" onclick="toggleFaq(this)">
-                            <h4>Am I allowed to book equipment separately from an AVR room?</h4>
-                            <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                        <div class="faq-body">
-                            <div class="faq-content">
-                                Yes! The SCO Nexus booking hub allows separate "Venue Booking" and "Equipment Borrowing" streams. You can borrow DSLR cameras, LCD projectors, microphones, or mixers for use in standard classrooms or off-campus university events, subject to the same 3-day filing timeline and damage liability rules.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Q4 -->
-                    <div class="faq-item">
-                        <div class="faq-header" onclick="toggleFaq(this)">
-                            <h4>Who is billed if equipment is damaged or broken during usage?</h4>
-                            <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                        <div class="faq-body">
-                            <div class="faq-content">
-                                The individual listed as the booking filer (the owner of the School ID or Employee ID) is legally and financially responsible for all assets during the borrowed block. Any physical damage, loss, or breakage of microphone cores, projector lenses, sound mixers, or DSLR bodies will be billed directly to the filer's university ledger.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Q5 -->
-                    <div class="faq-item">
-                        <div class="faq-header" onclick="toggleFaq(this)">
-                            <h4>Can external, non-Urian organizations book FSUU venues?</h4>
-                            <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                        <div class="faq-body">
-                            <div class="faq-content">
-                                Yes. External groups must submit a formal written Letter of Request addressed to the VP Administration at least five (5) working days in advance. Once approved, the organization must settle the venue fee at the university cashier and submit the paid official receipt to the SCO office to lock in the reservation.
-                            </div>
-                        </div>
-                    </div>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
     </main>
 
     <!-- Parent Tab 3: Track Booking -->
     <main class="tab-content" id="tab-track">
         <div class="container track-wrapper">
-            
+
             <!-- Booking Tracker Form -->
             <section class="search-card-outer" id="searchCardSection">
                 <div class="search-card-top">
                     <div class="search-icon-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
                     </div>
                     <h3>Find Your Campus Reservation</h3>
                     <p>Enter your unique Reference Number, Filer's Email, and Last Name to track real-time status.</p>
@@ -2808,18 +3271,34 @@
                     <div class="t-form-group">
                         <label for="trackRef">Booking Reference Number <span>*</span></label>
                         <div class="t-input-wrap">
-                            <svg class="t-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
-                            <input type="text" id="trackRef" class="t-input" placeholder="e.g., VR-20260602-0001 or EQ-20260602-0002" required>
+                            <svg class="t-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z">
+                                </path>
+                                <path d="M13 5v2"></path>
+                                <path d="M13 17v2"></path>
+                                <path d="M13 11v2"></path>
+                            </svg>
+                            <input type="text" id="trackRef" class="t-input"
+                                placeholder="e.g., VR-20260602-0001 or EQ-20260602-0002" required>
                         </div>
-                        <span class="t-helper">Refer to your digital receipt or registration email. Try VR-20260602-0001 (AVR) or EQ-20260602-0002 (Equipment) for demo!</span>
+                        <span class="t-helper">Refer to your digital receipt or registration email. Try VR-20260602-0001
+                            (AVR) or EQ-20260602-0002 (Equipment) for demo!</span>
                     </div>
 
                     <!-- Field 2: Email -->
                     <div class="t-form-group">
                         <label for="trackEmail">Email Address <span>*</span></label>
                         <div class="t-input-wrap">
-                            <svg class="t-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                            <input type="email" id="trackEmail" class="t-input" placeholder="Enter your registered email" required>
+                            <svg class="t-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <input type="email" id="trackEmail" class="t-input"
+                                placeholder="Enter your registered email" required>
                         </div>
                     </div>
 
@@ -2827,8 +3306,13 @@
                     <div class="t-form-group">
                         <label for="trackLastName">Last Name <span>*</span></label>
                         <div class="t-input-wrap">
-                            <svg class="t-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                            <input type="text" id="trackLastName" class="t-input" placeholder="Enter your last name" required>
+                            <svg class="t-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <input type="text" id="trackLastName" class="t-input" placeholder="Enter your last name"
+                                required>
                         </div>
                     </div>
 
@@ -2841,23 +3325,24 @@
 
             <!-- Results Section (Initially Hidden) -->
             <section class="track-results-box hidden" id="trackResultsBox">
-                
+
                 <div class="track-grid">
                     <!-- Column 1: Animated Progress Timeline -->
                     <article class="timeline-card">
                         <h3>Approval Timeline</h3>
-                        
+
                         <div class="vertical-timeline">
                             <!-- timeline fill line -->
                             <div class="vertical-timeline-infill" id="timelineInfill"></div>
-                            
+
                             <!-- Node 1 -->
                             <div class="t-step" id="t-step-1">
                                 <div class="t-step-circle"></div>
                                 <div class="t-step-content">
                                     <div class="t-step-info">
                                         <h4>1. Request Filed</h4>
-                                        <p>Digital booking request successfully logged in SCO Nexus system databases.</p>
+                                        <p>Digital booking request successfully logged in SCO Nexus system databases.
+                                        </p>
                                     </div>
                                     <span class="t-step-time" id="time-step-1">-</span>
                                 </div>
@@ -2869,7 +3354,8 @@
                                 <div class="t-step-content">
                                     <div class="t-step-info">
                                         <h4>2. ID & Security Verification</h4>
-                                        <p>SCO Staff checks uploaded School/Employee IDs and validates basic security clearance constraints.</p>
+                                        <p>SCO Staff checks uploaded School/Employee IDs and validates basic security
+                                            clearance constraints.</p>
                                     </div>
                                     <span class="t-step-time" id="time-step-2">-</span>
                                 </div>
@@ -2881,7 +3367,8 @@
                                 <div class="t-step-content">
                                     <div class="t-step-info">
                                         <h4>3. Faculty / Adviser Endorsement</h4>
-                                        <p>Assigned Club Adviser or respective Department Dean approves the event alignment.</p>
+                                        <p>Assigned Club Adviser or respective Department Dean approves the event
+                                            alignment.</p>
                                     </div>
                                     <span class="t-step-time" id="time-step-3">-</span>
                                 </div>
@@ -2893,7 +3380,8 @@
                                 <div class="t-step-content">
                                     <div class="t-step-info">
                                         <h4>4. SCO Staff Verification</h4>
-                                        <p>Master Calendar review, double check for venue availability, and equipment stock check completed.</p>
+                                        <p>Master Calendar review, double check for venue availability, and equipment
+                                            stock check completed.</p>
                                     </div>
                                     <span class="t-step-time" id="time-step-4">-</span>
                                 </div>
@@ -2905,7 +3393,8 @@
                                 <div class="t-step-content">
                                     <div class="t-step-info">
                                         <h4>5. SCO Director Signature</h4>
-                                        <p>Final signature from the SCO Director authorizing venue keys and official permit slip generation.</p>
+                                        <p>Final signature from the SCO Director authorizing venue keys and official
+                                            permit slip generation.</p>
                                     </div>
                                     <span class="t-step-time" id="time-step-5">-</span>
                                 </div>
@@ -2954,19 +3443,39 @@
 
                             <div class="slip-divider"></div>
 
-                            <div class="slip-cell" style="grid-column: span 2; display: flex; flex-direction: row; justify-content: space-between; align-items: center; background-color: var(--bg-offwhite); padding: 1rem; border-radius: 8px;">
+                            <div class="slip-cell"
+                                style="grid-column: span 2; display: flex; flex-direction: row; justify-content: space-between; align-items: center; background-color: var(--bg-offwhite); padding: 1rem; border-radius: 8px;">
                                 <div>
-                                    <span class="slip-label" style="display: block; margin-bottom: 0.2rem;">Verification Barcode</span>
+                                    <span class="slip-label" style="display: block; margin-bottom: 0.2rem;">Verification
+                                        Barcode</span>
                                     <!-- Premium Custom Styled Barcode Grid -->
-                                    <div style="display: flex; height: 35px; background: white; border: 1px solid var(--border); padding: 5px; align-items: stretch; gap: 2px; width: 140px;">
-                                        <div style="width: 2px; background: black;"></div><div style="width: 4px; background: black;"></div><div style="width: 1px; background: black;"></div><div style="width: 3px; background: black;"></div><div style="width: 1px; background: black;"></div><div style="width: 4px; background: black;"></div><div style="width: 2px; background: black;"></div><div style="width: 3px; background: black;"></div><div style="width: 1px; background: black;"></div><div style="width: 4px; background: black;"></div><div style="width: 2px; background: black;"></div><div style="width: 1px; background: black;"></div><div style="width: 4px; background: black;"></div><div style="width: 3px; background: black;"></div>
+                                    <div
+                                        style="display: flex; height: 35px; background: white; border: 1px solid var(--border); padding: 5px; align-items: stretch; gap: 2px; width: 140px;">
+                                        <div style="width: 2px; background: black;"></div>
+                                        <div style="width: 4px; background: black;"></div>
+                                        <div style="width: 1px; background: black;"></div>
+                                        <div style="width: 3px; background: black;"></div>
+                                        <div style="width: 1px; background: black;"></div>
+                                        <div style="width: 4px; background: black;"></div>
+                                        <div style="width: 2px; background: black;"></div>
+                                        <div style="width: 3px; background: black;"></div>
+                                        <div style="width: 1px; background: black;"></div>
+                                        <div style="width: 4px; background: black;"></div>
+                                        <div style="width: 2px; background: black;"></div>
+                                        <div style="width: 1px; background: black;"></div>
+                                        <div style="width: 4px; background: black;"></div>
+                                        <div style="width: 3px; background: black;"></div>
                                     </div>
                                 </div>
                                 <div style="text-align: right;">
-                                    <span class="slip-label" style="display: block; margin-bottom: 0.2rem;">QR Validation Link</span>
+                                    <span class="slip-label" style="display: block; margin-bottom: 0.2rem;">QR
+                                        Validation Link</span>
                                     <!-- QR Code Mock box -->
-                                    <div style="width: 45px; height: 45px; border: 1px solid var(--border); background: white; padding: 3px; display: inline-block;">
-                                        <div style="width: 100%; height: 100%; background: repeating-conic-gradient(black 0% 25%, white 0% 50%) 50% / 8px 8px;"></div>
+                                    <div
+                                        style="width: 45px; height: 45px; border: 1px solid var(--border); background: white; padding: 3px; display: inline-block;">
+                                        <div
+                                            style="width: 100%; height: 100%; background: repeating-conic-gradient(black 0% 25%, white 0% 50%) 50% / 8px 8px;">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2977,7 +3486,8 @@
                             <span class="slip-status-header">Current Tracker Verdict</span>
                             <span class="slip-status-pill pill-pending" id="slipStatusBadge">Pending Verification</span>
                             <p class="slip-status-desc" id="slipStatusDesc">
-                                Your digital form is in queue and is currently undergoing FSUU Adviser & Security check verification.
+                                Your digital form is in queue and is currently undergoing FSUU Adviser & Security check
+                                verification.
                             </p>
                         </div>
 
@@ -2995,12 +3505,14 @@
 
                 <!-- Not Found Alert -->
                 <div class="track-error-card hidden" id="trackErrorCard">
-                    <div style="width: 56px; height: 56px; background-color: var(--red-light); color: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin-bottom: 1rem;">
+                    <div
+                        style="width: 56px; height: 56px; background-color: var(--red-light); color: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin-bottom: 1rem;">
                         ❌
                     </div>
                     <h3>Reservation Records Not Found</h3>
-                    <p>We could not find any active booking or borrowing slip matching the provided Reference ID, email, and last name.</p>
-                    
+                    <p>We could not find any active booking or borrowing slip matching the provided Reference ID, email,
+                        and last name.</p>
+
                     <div class="tip-alert-box">
                         <strong>💡 Helpful Tips:</strong>
                         <ul style="margin-left: 1.25rem; margin-top: 0.4rem; list-style-type: disc;">
@@ -3010,7 +3522,8 @@
                         </ul>
                     </div>
 
-                    <button class="btn-outline-blue" onclick="resetTrackerForm()" style="margin-top: 1rem;">Try Another Search</button>
+                    <button class="btn-outline-blue" onclick="resetTrackerForm()" style="margin-top: 1rem;">Try Another
+                        Search</button>
                 </div>
             </section>
 
@@ -3066,8 +3579,17 @@
             <div class="print-cell" style="display: flex; flex-direction: row; gap: 1rem; align-items: center;">
                 <div>
                     <span class="print-cell-label">Security Barcode</span>
-                    <div style="display: flex; height: 30px; background: white; border: 1px solid #000; padding: 2px; gap: 2px; width: 120px; margin-top: 2px;">
-                        <div style="width: 2px; background: black;"></div><div style="width: 3px; background: black;"></div><div style="width: 1px; background: black;"></div><div style="width: 4px; background: black;"></div><div style="width: 1px; background: black;"></div><div style="width: 3px; background: black;"></div><div style="width: 2px; background: black;"></div><div style="width: 1px; background: black;"></div><div style="width: 4px; background: black;"></div>
+                    <div
+                        style="display: flex; height: 30px; background: white; border: 1px solid #000; padding: 2px; gap: 2px; width: 120px; margin-top: 2px;">
+                        <div style="width: 2px; background: black;"></div>
+                        <div style="width: 3px; background: black;"></div>
+                        <div style="width: 1px; background: black;"></div>
+                        <div style="width: 4px; background: black;"></div>
+                        <div style="width: 1px; background: black;"></div>
+                        <div style="width: 3px; background: black;"></div>
+                        <div style="width: 2px; background: black;"></div>
+                        <div style="width: 1px; background: black;"></div>
+                        <div style="width: 4px; background: black;"></div>
                     </div>
                 </div>
             </div>
@@ -3095,7 +3617,8 @@
 
         <div class="print-footer">
             <p>This document serves as an official proof of permit reservation after approval.</p>
-            <p style="margin-top: 0.25rem; font-weight: 700;">Strategic Community Office (SCO) · Father Saturnino Urios University · Butuan City</p>
+            <p style="margin-top: 0.25rem; font-weight: 700;">Strategic Community Office (SCO) · Father Saturnino Urios
+                University · Butuan City</p>
         </div>
     </div>
 
@@ -3104,25 +3627,24 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h2>SCO Nexus</h2>
-                    <p>The official unified reservation platform of Father Saturnino Urios University, optimizing campus resources for the Urian community.</p>
+                    <h2>SCO Reservation and Booking</h2>
+                    <p>The official venue and equipment reservation platform for the Father Saturnino Urios University community.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Navigation</h4>
                     <ul>
-                        <li><a href="index.html">Live Home</a></li>
-                        <li><a href="booking-hub.html">Start Reservation</a></li>
-                        <li><a href="staff-login.html">Staff Dashboard</a></li>
-                        <li><a href="#faq" onclick="switchTab('policies')">FAQ Accordions</a></li>
+                        <li><a href="explore.html" onclick="switchTab('availability')">Live Availability</a></li>
+                        <li><a href="explore.html" onclick="switchTab('policies')">Guidelines &amp; Policies</a></li>
+                        <li><a href="explore.html" onclick="switchTab('track')">Track Booking Status</a></li>
+                        <li><a href="staff-login.html">Staff Login</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
                     <h4>Contact Us</h4>
                     <ul>
                         <li><a href="#">Strategic Community Office</a></li>
-                        <li><a href="#">Morelos & Main Campus, Butuan City</a></li>
-                        <li><a href="tel:+630859759840">+63 085 9759840</a></li>
-                        <li><a href="mailto:vpadmin@urios.edu.ph">vpadmin@urios.edu.ph</a></li>
+                        <li><a href="tel:+63950555636">+63 950 5555636</a></li>
+                        <li><a href="mailto:admin@urios.edu.ph">admin@urios.edu.ph</a></li>
                     </ul>
                 </div>
             </div>
@@ -3200,7 +3722,7 @@
             // Set active class on targets
             document.getElementById(tabsMap[tabKey].btnId).classList.add('active');
             document.getElementById(tabsMap[tabKey].panelId).classList.add('active');
-            
+
             // Set active navigation highlights
             document.querySelectorAll(`.tab-trigger[href="#${tabKey}"]`).forEach(trig => trig.classList.add('active'));
 
@@ -3210,7 +3732,7 @@
 
             // Update URL hash without reload
             history.pushState(null, null, `#${tabKey}`);
-            
+
             // Auto scroll slightly past hero to highlight tab transition
             if (window.scrollY > 300) {
                 window.scrollTo({ top: 300, behavior: 'smooth' });
@@ -3244,7 +3766,7 @@
 
 
         /* ================= AVAILABILITY CATALOGS & CALENDAR ================= */
-        
+
         // Mock Weekly schedule calendar data
         const schedulesMock = {
             'Morelos AVR 1': {
@@ -3428,20 +3950,20 @@
                     const slotData = sched[day][block.index];
                     const cell = document.createElement('div');
                     cell.className = 'cal-cell';
-                    
+
                     const slot = document.createElement('div');
                     slot.className = `cal-slot slot-${slotData.status}`;
-                    
+
                     const title = document.createElement('span');
                     title.textContent = slotData.label;
                     slot.appendChild(title);
-                    
+
                     if (slotData.status !== 'free') {
                         const desc = document.createElement('span');
                         desc.className = 'slot-desc';
                         desc.textContent = slotData.filer;
                         slot.appendChild(desc);
-                        
+
                         // Add mouse hover tooltips
                         slot.addEventListener('mouseenter', (e) => {
                             tooltipEl.innerHTML = `<strong>${slotData.purpose}</strong>Filer: ${slotData.filer}<br>Time: ${slotData.time}`;
@@ -3480,7 +4002,7 @@
         function focusSchedule(venueName) {
             document.getElementById('calVenueSelect').value = venueName;
             loadCalendarSchedule();
-            
+
             // Smooth scroll down to calendar
             document.getElementById('calendar').scrollIntoView({ behavior: 'smooth' });
         }
@@ -3503,11 +4025,11 @@
         function searchEquipment() {
             const query = document.getElementById('eqSearchInput').value.toLowerCase();
             const cards = document.querySelectorAll('.eq-card');
-            
+
             cards.forEach(card => {
                 const title = card.querySelector('h4').textContent.toLowerCase();
                 const desc = card.querySelector('span').textContent.toLowerCase();
-                
+
                 if (title.includes(query) || desc.includes(query)) {
                     card.classList.remove('hidden');
                 } else {
@@ -3526,7 +4048,7 @@
             nodes.forEach((node, idx) => {
                 const nodeStep = idx + 1;
                 node.classList.remove('active', 'completed');
-                
+
                 if (nodeStep < stepNum) {
                     node.classList.add('completed');
                 } else if (nodeStep === stepNum) {
@@ -3649,13 +4171,13 @@
             const badge = document.getElementById('slipStatusBadge');
             badge.textContent = data.statusLabel;
             badge.className = `slip-status-pill pill-${data.status}`;
-            
+
             document.getElementById('slipStatusDesc').textContent = data.statusDesc;
 
             // Populate Timeline Nodes
             const timelineSteps = document.querySelectorAll('.t-step');
             const timelineWidths = ['0%', '0%', '25%', '50%', '75%', '100%'];
-            
+
             timelineSteps.forEach((step, idx) => {
                 const nodeStep = idx + 1;
                 step.classList.remove('active', 'completed', 'declined');
@@ -3665,7 +4187,7 @@
                 } else if (nodeStep === data.timelineStep) {
                     step.classList.add('active');
                 }
-                
+
                 // Add timestamp labels
                 const timestampSpan = document.getElementById(`time-step-${nodeStep}`);
                 if (timestampSpan) {
@@ -3811,7 +4333,7 @@ Answer strictly based on this knowledge base:
         function triggerFallbackResponse(text) {
             const lowerMsg = text.toLowerCase();
             let fallbackText = "I'm currently in demo mode. Please reach out to vpadmin@urios.edu.ph for help.";
-            
+
             if (lowerMsg.includes('avr') || lowerMsg.includes('room') || lowerMsg.includes('venue')) {
                 fallbackText = "We have Morelos AVR 1 (80 pax), Main AVR 2 (150 pax), and the Webcast Studio (15 pax) available for university bookings.";
             } else if (lowerMsg.includes('grace') || lowerMsg.includes('period') || lowerMsg.includes('excuse')) {
@@ -3821,7 +4343,7 @@ Answer strictly based on this knowledge base:
             } else if (lowerMsg.includes('borrow') || lowerMsg.includes('equipment')) {
                 fallbackText = "You can borrow Epson projectors, Shure wireless mics, DSLR cameras, sound systems, and mixers 3 days in advance. Damages are charged directly to the borrowing filer.";
             }
-            
+
             addMessage(fallbackText, 'bot');
         }
 
@@ -3830,4 +4352,5 @@ Answer strictly based on this knowledge base:
         });
     </script>
 </body>
+
 </html>
