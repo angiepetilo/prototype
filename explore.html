@@ -524,7 +524,7 @@
         .venue-catalog-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            gap: 1.75rem;
         }
 
         .v-card {
@@ -544,23 +544,23 @@
             border-color: var(--light-blue);
         }
 
-        .v-card-img-placeholder {
-            height: 180px;
-            background: linear-gradient(135deg, #1A2B6B 0%, #2B5BE6 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
+        .v-card-img-wrap {
+            height: 200px;
+            overflow: hidden;
             position: relative;
+            background: linear-gradient(135deg, #1A2B6B 0%, #2B5BE6 100%);
         }
 
-        .v-card-img-placeholder.avr2 {
-            background: linear-gradient(135deg, #0F1942 0%, #F5A623 100%);
+        .v-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
         }
 
-        .v-card-img-placeholder.webcast {
-            background: linear-gradient(135deg, #2B5BE6 0%, #10B981 100%);
+        .v-card:hover .v-card-img-wrap img {
+            transform: scale(1.07);
         }
 
         .v-badge {
@@ -612,12 +612,21 @@
         }
 
         .v-campus {
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: var(--accent-blue);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .v-campus-loc {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            display: block;
         }
 
         .v-card h3 {
@@ -689,17 +698,41 @@
             background-color: var(--bg-white);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 3rem 2.5rem;
+            padding: 2.5rem 2.5rem;
             box-shadow: var(--shadow-sm);
+        }
+
+        .eq-cat-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .eq-cat-title {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .eq-cat-subtitle {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .eq-filter-bar-wrap {
+            background: #f8faff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .eq-filter-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2rem;
             flex-wrap: wrap;
-            gap: 1.5rem;
+            gap: 1rem;
         }
 
         .eq-filters {
@@ -767,60 +800,116 @@
         .eq-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
+            gap: 1.25rem;
         }
 
         .eq-card {
-            background-color: var(--bg-offwhite);
+            background-color: #fff;
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 1.5rem;
+            overflow: hidden;
             transition: var(--transition);
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            box-shadow: var(--shadow-sm);
         }
 
         .eq-card:hover {
             border-color: var(--accent-blue);
             transform: translateY(-4px);
-            box-shadow: var(--shadow-sm);
+            box-shadow: var(--shadow-md);
         }
 
-        .eq-icon-wrap {
-            width: 48px;
-            height: 48px;
-            background-color: var(--light-blue);
-            color: var(--accent-blue);
-            border-radius: 10px;
+        .eq-img-wrap {
+            height: 140px;
+            background: #f0f4f8;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .eq-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .eq-card:hover .eq-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .eq-img-emoji {
+            font-size: 3rem;
+        }
+
+        .eq-card-body {
+            padding: 0.9rem 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: 0.5rem;
+        }
+
+        .eq-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
         }
 
         .eq-meta h4 {
             font-family: var(--font-body);
-            font-size: 1.05rem;
+            font-size: 0.9rem;
             font-weight: 700;
-            margin-bottom: 0.2rem;
             color: var(--navy);
+            line-height: 1.3;
         }
 
         .eq-meta span {
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             color: var(--muted);
             display: block;
+            margin-top: 0.15rem;
         }
 
         .eq-stock-badge {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
-            padding-top: 0.75rem;
+            font-size: 0.78rem;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            padding-top: 0.5rem;
             margin-top: auto;
+            color: var(--muted);
+        }
+
+        .eq-borrow-btn {
+            display: block;
+            width: 100%;
+            padding: 0.45rem;
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .eq-borrow-btn:hover {
+            background-color: var(--navy);
+        }
+
+        .eq-borrow-btn.unavailable {
+            background-color: #e5e7eb;
+            color: var(--muted);
+            cursor: not-allowed;
         }
 
         .eq-status {
@@ -851,7 +940,7 @@
             background-color: var(--bg-white);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 3rem 2.5rem;
+            padding: 2.5rem 2.5rem;
             box-shadow: var(--shadow-sm);
         }
 
@@ -859,20 +948,38 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             flex-wrap: wrap;
             gap: 1rem;
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 1rem;
+        }
+
+        .cal-header-title {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .cal-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
         }
 
         .cal-selector {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         .cal-selector label {
-            font-weight: 700;
-            font-size: 0.95rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         .cal-select {
@@ -929,21 +1036,21 @@
         .cal-grid {
             min-width: 800px;
             display: grid;
-            grid-template-columns: 120px repeat(7, 1fr);
+            grid-template-columns: 80px repeat(7, 1fr);
+            grid-template-rows: 50px repeat(12, 60px);
             border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
-            background-color: var(--bg-offwhite);
+            background-color: white;
+            position: relative;
         }
 
         .cal-cell {
-            padding: 1rem;
             border-right: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
             text-align: center;
             background-color: white;
             font-size: 0.9rem;
-            min-height: 80px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -956,12 +1063,11 @@
         }
 
         .cal-cell.head {
-            background-color: var(--navy);
-            color: white;
+            background-color: var(--bg-offwhite);
+            color: var(--navy);
             font-weight: 700;
-            border-bottom: 2px solid var(--border);
+            border-bottom: 1px solid var(--border);
             font-family: var(--font-body);
-            min-height: 60px;
         }
 
         .cal-cell.head span {
@@ -973,27 +1079,27 @@
         }
 
         .cal-cell.time {
-            font-weight: 700;
+            font-weight: 600;
             background-color: var(--bg-offwhite);
-            color: var(--navy);
-            border-right: 2px solid var(--border);
-            font-size: 0.8rem;
+            color: var(--muted);
+            border-right: 1px solid var(--border);
+            font-size: 0.75rem;
         }
 
         .cal-slot {
             width: 100%;
             height: 100%;
-            border-radius: 6px;
-            padding: 0.4rem;
+            padding: 0.4rem 0.6rem;
             font-size: 0.72rem;
             font-weight: 700;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            justify-content: flex-start;
+            align-items: flex-start;
             cursor: pointer;
             transition: var(--transition);
             position: relative;
+            z-index: 10;
         }
 
         .cal-slot:hover {
@@ -1003,21 +1109,19 @@
         }
 
         .slot-free {
-            background-color: var(--green-light);
-            color: var(--green);
-            border: 1px solid rgba(16, 185, 129, 0.2);
+            display: none; /* Free slots just show the grid background */
         }
 
         .slot-pending {
             background-color: var(--amber-light);
             color: #d97706;
-            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-left: 3px solid var(--amber);
         }
 
         .slot-booked {
-            background-color: var(--light-blue);
-            color: #1d4ed8;
-            border: 1px solid rgba(43, 91, 230, 0.2);
+            background-color: var(--red-light);
+            color: var(--red);
+            border-left: 3px solid var(--red);
         }
 
         .slot-desc {
@@ -2625,10 +2729,10 @@
                 </div>
 
                 <div class="venue-catalog-grid">
-                    <!-- Venue 1 -->
+                    <!-- Venue 1: Morelos AVR 1 -->
                     <article class="v-card">
-                        <div class="v-card-img-placeholder">
-                            🏛️
+                        <div class="v-card-img-wrap">
+                            <img src="avr1-venue.jpg" alt="Morelos AVR 1">
                             <span class="v-badge"><span class="live-pulse"></span>Live Available</span>
                         </div>
                         <div class="v-card-body">
@@ -2660,10 +2764,10 @@
                         </div>
                     </article>
 
-                    <!-- Venue 2 -->
+                    <!-- Venue 2: Main AVR 2 -->
                     <article class="v-card">
-                        <div class="v-card-img-placeholder avr2">
-                            🎭
+                        <div class="v-card-img-wrap">
+                            <img src="avr2-venue.jpg" alt="Main AVR 2">
                             <span class="v-badge"><span class="live-pulse"></span>Live Available</span>
                         </div>
                         <div class="v-card-body">
@@ -2695,12 +2799,11 @@
                         </div>
                     </article>
 
-                    <!-- Venue 3 -->
+                    <!-- Venue 3: Webcast Studio -->
                     <article class="v-card">
-                        <div class="v-card-img-placeholder webcast">
-                            📹
-                            <span class="v-badge" style="color:var(--amber)"><span class="live-pulse"
-                                    style="background-color:var(--amber)"></span>Reserved</span>
+                        <div class="v-card-img-wrap">
+                            <img src="webcast-studio.jpg" alt="Webcast Studio">
+                            <span class="v-badge" style="color:var(--amber)"><span class="live-pulse" style="background-color:var(--amber)"></span>Reserved</span>
                         </div>
                         <div class="v-card-body">
                             <span class="v-campus">Morelos Campus</span>
@@ -2718,10 +2821,10 @@
                                         stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="20 6 9 17 4 12"></polyline>
                                     </svg> Live Mixer & Sound Isolation</li>
-                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg> High-speed streaming line</li>
+                                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                         <polyline points="20 6 9 17 4 12"></polyline>
+                                     </svg> High-speed streaming line</li>
                             </ul>
                             <div class="v-footer">
                                 <span class="v-pax">👥 Capacity: 15 pax</span>
@@ -2730,139 +2833,264 @@
                             </div>
                         </div>
                     </article>
+
+                    <!-- Venue 4: Hagenburg Hall -->
+                    <article class="v-card">
+                        <div class="v-card-img-wrap">
+                            <img src="hagenburg-hall.jpg" alt="Hagenburg Hall">
+                            <span class="v-badge"><span class="live-pulse"></span>Live Available</span>
+                        </div>
+                        <div class="v-card-body">
+                            <span class="v-campus">FSUU · Morelos</span>
+                            <h3>Hagenburg Hall</h3>
+                            <ul class="v-features">
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Built-in PA System</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Multi-row Auditorium Seating</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Projection Screen</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Fully Air-conditioned</li>
+                            </ul>
+                            <div class="v-footer">
+                                <span class="v-pax">👥 Capacity: TBD pax</span>
+                                <button class="btn-view-schedule" onclick="focusSchedule('Morelos AVR 1')">View Schedule</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Venue 5: Mini Theater -->
+                    <article class="v-card">
+                        <div class="v-card-img-wrap">
+                            <img src="mini-theater.jpg" alt="Mini Theater">
+                            <span class="v-badge"><span class="live-pulse"></span>Live Available</span>
+                        </div>
+                        <div class="v-card-body">
+                            <span class="v-campus">FSUU · Morelos</span>
+                            <h3>Mini Theater</h3>
+                            <ul class="v-features">
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Stage Lighting</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Theater Seating</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Air-conditioned</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg> Built-in PA System</li>
+                            </ul>
+                            <div class="v-footer">
+                                <span class="v-pax">👥 Capacity: 200 pax</span>
+                                <button class="btn-view-schedule" onclick="focusSchedule('Morelos AVR 1')">View Schedule</button>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
             </section>
 
             <!-- Sub-section: Equipment Catalog -->
             <section id="equipment" class="eq-catalog-section">
-                <div class="sec-title-area">
-                    <h2>Equipment Borrowing Catalog</h2>
-                    <p>Browse real-time multimedia stocks, availability tags, and specifications for campus academic
-                        events.</p>
+                <div class="eq-cat-header">
+                    <div>
+                        <h2 class="eq-cat-title">Equipment Borrowing Catalog</h2>
+                        <p class="eq-cat-subtitle">Browse real-time multimedia stocks, availability tags, and specifications for campus academic events.</p>
+                    </div>
                 </div>
 
-                <div class="eq-filter-bar">
-                    <div class="eq-filters">
-                        <button class="eq-filter-btn active" onclick="filterEquipment('all', this)">All Items</button>
-                        <button class="eq-filter-btn" onclick="filterEquipment('audio', this)">Audio Gear</button>
-                        <button class="eq-filter-btn" onclick="filterEquipment('video', this)">DSLR Cameras</button>
-                        <button class="eq-filter-btn" onclick="filterEquipment('projection', this)">LCD
-                            Projectors</button>
-                    </div>
+                <div class="eq-filter-bar-wrap">
+                    <div class="eq-filter-bar">
+                        <div class="eq-filters">
+                            <button class="eq-filter-btn active" onclick="filterEquipment('all', this)">All Items</button>
+                            <button class="eq-filter-btn" onclick="filterEquipment('video', this)">Visual</button>
+                            <button class="eq-filter-btn" onclick="filterEquipment('audio', this)">Audio</button>
+                        </div>
 
-                    <div class="eq-search-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
+                        <div class="eq-search-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
                         <input type="text" id="eqSearchInput" placeholder="Search equipment..."
                             onkeyup="searchEquipment()">
                     </div>
                 </div>
-
+                </div>
                 <div class="eq-grid" id="equipmentGrid">
-                    <!-- Item 1 -->
+                    <!-- Item 1: Epson LCD Projector -->
                     <article class="eq-card" data-cat="projection">
-                        <div class="eq-icon-wrap">📽️</div>
-                        <div class="eq-meta">
-                            <h4>Epson LCD Projector</h4>
-                            <span>Full HD · HDMI/VGA support</span>
+                        <div class="eq-img-wrap">
+                            <img src="lcd-projector.jpg" alt="Epson LCD Projector">
                         </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>12 units</strong></span>
-                            <span class="eq-status avail">In Stock</span>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>Epson LCD Projector</h4>
+                                    <span>Full HD · HDMI/VGA support</span>
+                                </div>
+                                <span class="eq-status avail">IN STOCK</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>12 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn" onclick="window.location.href='equipment-booking.html'">Borrow Item</button>
                         </div>
                     </article>
 
-                    <!-- Item 2 -->
+                    <!-- Item 2: Sonic Projector -->
+                    <article class="eq-card" data-cat="projection">
+                        <div class="eq-img-wrap">
+                            <img src="lcd-projector.jpg" alt="Sonic Projector" style="filter:hue-rotate(20deg) brightness(0.85)">
+                        </div>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>Sonic Projector</h4>
+                                    <span>Short-throw · WXGA 3000lm</span>
+                                </div>
+                                <span class="eq-status low">LOW STOCK</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>3 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn" onclick="window.location.href='equipment-booking.html'">Borrow Item</button>
+                        </div>
+                    </article>
+
+                    <!-- Item 3: Projector Screen -->
+                    <article class="eq-card" data-cat="projection">
+                        <div class="eq-img-wrap" style="background:#e9eef4;">
+                            <span class="eq-img-emoji">🖥️</span>
+                        </div>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>Projector Screen</h4>
+                                    <span>70×70 inch · Tripod stand</span>
+                                </div>
+                                <span class="eq-status out" style="background:#FEE2E2;color:#EF4444">BORROWED</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>0 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn unavailable" disabled>Unavailable</button>
+                        </div>
+                    </article>
+
+                    <!-- Item 4: Second Epson LCD -->
+                    <article class="eq-card" data-cat="projection">
+                        <div class="eq-img-wrap">
+                            <img src="lcd-projector.jpg" alt="Epson LCD Projector B">
+                        </div>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>Epson LCD Projector</h4>
+                                    <span>Full HD · VGA + HDMI</span>
+                                </div>
+                                <span class="eq-status avail">IN STOCK</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>8 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn" onclick="window.location.href='equipment-booking.html'">Borrow Item</button>
+                        </div>
+                    </article>
+
+                    <!-- Item 5: Shure Wireless Mic -->
                     <article class="eq-card" data-cat="audio">
-                        <div class="eq-icon-wrap">🎙️</div>
-                        <div class="eq-meta">
-                            <h4>Shure Wireless Mic</h4>
-                            <span>UHF range · Battery operated</span>
+                        <div class="eq-img-wrap" style="background:#f4f0ff;">
+                            <span class="eq-img-emoji">🎙️</span>
                         </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>18 units</strong></span>
-                            <span class="eq-status avail">In Stock</span>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>Shure Wireless Mic</h4>
+                                    <span>UHF range · Battery operated</span>
+                                </div>
+                                <span class="eq-status avail">IN STOCK</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>18 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn" onclick="window.location.href='equipment-booking.html'">Borrow Item</button>
                         </div>
                     </article>
 
-                    <!-- Item 3 -->
+                    <!-- Item 6: Sony A7III DSLR -->
                     <article class="eq-card" data-cat="video">
-                        <div class="eq-icon-wrap">📷</div>
-                        <div class="eq-meta">
-                            <h4>Sony A7III DSLR</h4>
-                            <span>4K Video · 24-70mm lens</span>
+                        <div class="eq-img-wrap" style="background:#e8f5e9;">
+                            <span class="eq-img-emoji">📷</span>
                         </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>3 units</strong></span>
-                            <span class="eq-status low">Low Stock</span>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>Sony A7III DSLR</h4>
+                                    <span>4K Video · 24-70mm lens</span>
+                                </div>
+                                <span class="eq-status low">LOW STOCK</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>3 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn" onclick="window.location.href='equipment-booking.html'">Borrow Item</button>
                         </div>
                     </article>
 
-                    <!-- Item 4 -->
+                    <!-- Item 7: Yamaha Mixer -->
                     <article class="eq-card" data-cat="audio">
-                        <div class="eq-icon-wrap">🔊</div>
-                        <div class="eq-meta">
-                            <h4>JBL Portable Sound</h4>
-                            <span>Active speaker + Mic inputs</span>
+                        <div class="eq-img-wrap" style="background:#fff3e0;">
+                            <span class="eq-img-emoji">🎚️</span>
                         </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>0 units</strong></span>
-                            <span class="eq-status out">Borrowed</span>
-                        </div>
-                    </article>
-
-                    <!-- Item 5 -->
-                    <article class="eq-card" data-cat="projection">
-                        <div class="eq-icon-wrap">🖥️</div>
-                        <div class="eq-meta">
-                            <h4>Tripod Projection Screen</h4>
-                            <span>70 x 70 inches matte white</span>
-                        </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>8 units</strong></span>
-                            <span class="eq-status avail">In Stock</span>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>Yamaha 8-Ch Mixer</h4>
+                                    <span>Live audio analog console</span>
+                                </div>
+                                <span class="eq-status low">LOW STOCK</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>2 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn" onclick="window.location.href='equipment-booking.html'">Borrow Item</button>
                         </div>
                     </article>
 
-                    <!-- Item 6 -->
-                    <article class="eq-card" data-cat="video">
-                        <div class="eq-icon-wrap">🎥</div>
-                        <div class="eq-meta">
-                            <h4>Sennheiser Shotgun Mic</h4>
-                            <span>XLR camera-mounted mic</span>
-                        </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>5 units</strong></span>
-                            <span class="eq-status avail">In Stock</span>
-                        </div>
-                    </article>
-
-                    <!-- Item 7 -->
+                    <!-- Item 8: JBL Portable Sound -->
                     <article class="eq-card" data-cat="audio">
-                        <div class="eq-icon-wrap">🎚️</div>
-                        <div class="eq-meta">
-                            <h4>Yamaha 8-Ch Mixer</h4>
-                            <span>Live audio analog console</span>
+                        <div class="eq-img-wrap" style="background:#e3f2fd;">
+                            <span class="eq-img-emoji">🔊</span>
                         </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>2 units</strong></span>
-                            <span class="eq-status low">Low Stock</span>
-                        </div>
-                    </article>
-
-                    <!-- Item 8 -->
-                    <article class="eq-card" data-cat="projection">
-                        <div class="eq-icon-wrap">🔌</div>
-                        <div class="eq-meta">
-                            <h4>HDMI Extension Core</h4>
-                            <span>15-meter thick HDMI cord</span>
-                        </div>
-                        <div class="eq-stock-badge">
-                            <span>Available Stock: <strong>20 units</strong></span>
-                            <span class="eq-status avail">In Stock</span>
+                        <div class="eq-card-body">
+                            <div class="eq-card-top">
+                                <div class="eq-meta">
+                                    <h4>JBL Portable Sound</h4>
+                                    <span>Active speaker + Mic inputs</span>
+                                </div>
+                                <span class="eq-status out" style="background:#FEE2E2;color:#EF4444">BORROWED</span>
+                            </div>
+                            <div class="eq-stock-badge">
+                                <span>Quantity: <strong>0 units</strong> available</span>
+                            </div>
+                            <button class="eq-borrow-btn unavailable" disabled>Unavailable</button>
                         </div>
                     </article>
                 </div>
@@ -2870,27 +3098,22 @@
 
             <!-- Sub-section: Calendar View -->
             <section id="calendar" class="cal-section">
-                <div class="sec-title-area">
-                    <h2>Weekly Calendar View</h2>
-                    <p>Read-only master visual scheduler. Select a venue below to explore specific interactive slots.
-                    </p>
-                </div>
-
                 <div class="cal-header-bar">
-                    <div class="cal-selector">
-                        <label for="calVenueSelect">Select Venue View:</label>
-                        <select id="calVenueSelect" class="cal-select" onchange="loadCalendarSchedule()">
-                            <option value="Morelos AVR 1">Morelos AVR 1</option>
-                            <option value="Main AVR 2">Main AVR 2</option>
-                            <option value="Webcast Studio">Webcast Studio</option>
-                        </select>
-                    </div>
-
-                    <div class="cal-legend">
-                        <div class="legend-item"><span class="legend-color color-free"></span> Available</div>
-                        <div class="legend-item"><span class="legend-color color-pending"></span> Pending Verification
+                    <span class="cal-header-title">Weekly Calendar View</span>
+                    <div class="cal-right-controls">
+                        <div class="cal-selector">
+                            <label for="calVenueSelect">SELECT VENUE</label>
+                            <select id="calVenueSelect" class="cal-select" onchange="loadCalendarSchedule()">
+                                <option value="Morelos AVR 1">AVR 1</option>
+                                <option value="Main AVR 2">AVR 2</option>
+                                <option value="Webcast Studio">Webcast Studio</option>
+                            </select>
                         </div>
-                        <div class="legend-item"><span class="legend-color color-booked"></span> Reserved / Booked</div>
+                        <div class="cal-legend">
+                            <div class="legend-item"><span class="legend-color color-free"></span> Available</div>
+                            <div class="legend-item"><span class="legend-color color-pending"></span> Pending</div>
+                            <div class="legend-item"><span class="legend-color color-booked"></span> Reserved</div>
+                        </div>
                     </div>
                 </div>
 
@@ -3771,135 +3994,43 @@
         const schedulesMock = {
             'Morelos AVR 1': {
                 'Mon': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'CBA General Orientation', filer: 'CBA Dean Office' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'pending', label: 'Pending', purpose: 'Marketing Presentation', filer: 'A. Corpuz (Student)' },
-                    { time: '04:00 PM - 06:00 PM', status: 'booked', label: 'Booked', purpose: 'Faculty Assembly Meeting', filer: 'HR Office' }
+                    { startHour: 8, duration: 2, status: 'booked', label: 'Reserved: Faculty Meeting', timeStr: '08:00 - 10:00', purpose: 'Faculty Meeting', filer: 'HR Office' },
+                    { startHour: 13, duration: 4, status: 'booked', label: 'Reserved: Tech Seminar', timeStr: '01:00 - 05:00', purpose: 'Tech Seminar', filer: 'IT Dept' }
                 ],
                 'Tue': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'Public Speaking Seminar', filer: 'CAS Dept' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'booked', label: 'Booked', purpose: 'Rotary Club Assembly', filer: 'External Request' }
+                    { startHour: 10, duration: 3, status: 'pending', label: 'Pending: Workshop', timeStr: '10:00 - 01:00', purpose: 'Public Speaking Workshop', filer: 'CAS Dept' }
                 ],
-                'Wed': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'IT Capstone Pre-oral', filer: 'IT Club' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'IT Capstone Pre-oral', filer: 'IT Club' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Thu': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'pending', label: 'Pending', purpose: 'Nursing Pinning Practice', filer: 'Nursing Dean' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'FSUU Chorale Practice', filer: 'Music Director' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
+                'Wed': [],
+                'Thu': [],
                 'Fri': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'Academics Board Meet', filer: 'VP Academics' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'CBA Debate Finals', filer: 'CBA Club' },
-                    { time: '04:00 PM - 06:00 PM', status: 'booked', label: 'Booked', purpose: 'CBA Fellow Dinner', filer: 'External Sponsor' }
+                    { startHour: 7, duration: 2, status: 'pending', label: 'Pending', timeStr: '07:00 - 09:00', purpose: 'Early Setup', filer: 'Logistics' }
                 ],
-                'Sat': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'Licensure Exam Review', filer: 'External Reviewer' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'Licensure Exam Review', filer: 'External Reviewer' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Sun': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ]
+                'Sat': [],
+                'Sun': []
             },
             'Main AVR 2': {
                 'Mon': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'University Mass Prep', filer: 'Campus Ministry' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'Dean Council Assembly', filer: 'VPAA' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
+                    { startHour: 9, duration: 2, status: 'booked', label: 'Reserved: Mass Prep', timeStr: '09:00 - 11:00', purpose: 'Mass Prep', filer: 'Ministry' }
                 ],
-                'Tue': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'Creative Writing Lab', filer: 'CAS Dept' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'pending', label: 'Pending', purpose: 'Student Council Meet', filer: 'K. Santos (Student)' },
-                    { time: '04:00 PM - 06:00 PM', status: 'booked', label: 'Booked', purpose: 'Alumni Dinner Briefing', filer: 'Alumni Office' }
-                ],
+                'Tue': [],
                 'Wed': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'Thesis Defense Cas', filer: 'CAS Research' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'Thesis Defense Cas', filer: 'CAS Research' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
+                    { startHour: 14, duration: 2, status: 'booked', label: 'Reserved: Thesis', timeStr: '02:00 - 04:00', purpose: 'Thesis Defense', filer: 'CAS Research' }
                 ],
-                'Thu': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'LMS Faculty Seminar', filer: 'IT Support' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'LMS Faculty Seminar', filer: 'IT Support' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Fri': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'Junior Executives Meet', filer: 'JMA Club' },
-                    { time: '04:00 PM - 06:00 PM', status: 'booked', label: 'Booked', purpose: 'Junior Executives Dinner', filer: 'JMA Club' }
-                ],
-                'Sat': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'Urian Research Colloquium', filer: 'Research Dept' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'Urian Research Colloquium', filer: 'Research Dept' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'Research Award Dinner', filer: 'Research Dept' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Sun': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ]
+                'Thu': [],
+                'Fri': [],
+                'Sat': [],
+                'Sun': []
             },
             'Webcast Studio': {
-                'Mon': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'Online Class Podcast', filer: 'Dr. Maglasang' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Tue': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'Promotional Photography', filer: 'Marketing Dept' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
+                'Mon': [],
+                'Tue': [],
                 'Wed': [
-                    { time: '08:00 AM - 10:00 AM', status: 'booked', label: 'Booked', purpose: 'Studio Recording Slot 1', filer: 'Urian Media' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'Studio Recording Slot 2', filer: 'Urian Media' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
+                    { startHour: 8, duration: 4, status: 'booked', label: 'Reserved: Studio Slot', timeStr: '08:00 - 12:00', purpose: 'Podcast Recording', filer: 'Media Team' }
                 ],
-                'Thu': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'Speech Studio Practice', filer: 'CAS Comm' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Fri': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'booked', label: 'Booked', purpose: 'Vlog Production', filer: 'SCO Media Team' },
-                    { time: '01:30 PM - 03:30 PM', status: 'booked', label: 'Booked', purpose: 'Vlog Production', filer: 'SCO Media Team' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Sat': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ],
-                'Sun': [
-                    { time: '08:00 AM - 10:00 AM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '10:30 AM - 12:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '01:30 PM - 03:30 PM', status: 'free', label: 'Available', purpose: '', filer: '' },
-                    { time: '04:00 PM - 06:00 PM', status: 'free', label: 'Available', purpose: '', filer: '' }
-                ]
+                'Thu': [],
+                'Fri': [],
+                'Sat': [],
+                'Sun': []
             }
         };
 
@@ -3915,73 +4046,62 @@
             grid.innerHTML = '';
 
             // 1. Grid Headers
-            const headers = ['Time Block', 'Mon (6/1)', 'Tue (6/2)', 'Wed (6/3)', 'Thu (6/4)', 'Fri (6/5)', 'Sat (6/6)', 'Sun (6/7)'];
+            const headers = ['TIME', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
             headers.forEach(h => {
                 const cell = document.createElement('div');
                 cell.className = 'cal-cell head';
-                cell.textContent = h.split(' ')[0];
-                if (h.includes('(')) {
-                    const span = document.createElement('span');
-                    span.textContent = h.split(' ')[1];
-                    cell.appendChild(span);
-                }
+                cell.textContent = h;
                 grid.appendChild(cell);
             });
 
-            // 2. Grid Rows based on blocks
-            const blocks = [
-                { index: 0, time: '08:00 AM - 10:00 AM' },
-                { index: 1, time: '10:30 AM - 12:30 PM' },
-                { index: 2, time: '01:30 PM - 03:30 PM' },
-                { index: 3, time: '04:00 PM - 06:00 PM' }
-            ];
-
             const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-            blocks.forEach(block => {
+            // 2. Render all background cells
+            for (let hour = 7; hour <= 18; hour++) {
                 // Time label cell
                 const timeCell = document.createElement('div');
                 timeCell.className = 'cal-cell time';
-                timeCell.textContent = block.time;
+                let ampm = hour >= 12 ? 'PM' : 'AM';
+                let hLabel = hour > 12 ? hour - 12 : hour;
+                if (hLabel < 10) hLabel = '0' + hLabel;
+                timeCell.textContent = `${hLabel} ${ampm}`;
                 grid.appendChild(timeCell);
 
-                // Slot cells for each day
-                days.forEach(day => {
-                    const slotData = sched[day][block.index];
-                    const cell = document.createElement('div');
-                    cell.className = 'cal-cell';
+                // Add 7 empty cells for the grid background
+                for (let d = 0; d < 7; d++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'cal-cell';
+                    grid.appendChild(emptyCell);
+                }
+            }
 
-                    const slot = document.createElement('div');
-                    slot.className = `cal-slot slot-${slotData.status}`;
+            // 3. Render Events
+            if (sched) {
+                days.forEach((day, dayIndex) => {
+                    const events = sched[day] || [];
+                    events.forEach(event => {
+                        const slot = document.createElement('div');
+                        slot.className = `cal-slot slot-${event.status}`;
+                        // Row calculation: header is row 1. 7 AM is row 2.
+                        // startRow = event.startHour - 7 + 2 = event.startHour - 5
+                        const startRow = event.startHour - 5;
+                        const col = dayIndex + 2;
 
-                    const title = document.createElement('span');
-                    title.textContent = slotData.label;
-                    slot.appendChild(title);
+                        slot.style.gridColumn = col;
+                        slot.style.gridRow = `${startRow} / span ${event.duration}`;
 
-                    if (slotData.status !== 'free') {
-                        const desc = document.createElement('span');
-                        desc.className = 'slot-desc';
-                        desc.textContent = slotData.filer;
-                        slot.appendChild(desc);
+                        const title = document.createElement('span');
+                        title.textContent = event.label;
+                        slot.appendChild(title);
 
-                        // Add mouse hover tooltips
+                        const timeSpan = document.createElement('span');
+                        timeSpan.className = 'slot-desc';
+                        timeSpan.textContent = event.timeStr;
+                        slot.appendChild(timeSpan);
+
+                        // Add tooltips
                         slot.addEventListener('mouseenter', (e) => {
-                            tooltipEl.innerHTML = `<strong>${slotData.purpose}</strong>Filer: ${slotData.filer}<br>Time: ${slotData.time}`;
-                            tooltipEl.classList.add('active');
-                        });
-
-                        slot.addEventListener('mousemove', (e) => {
-                            tooltipEl.style.left = (e.pageX + 15) + 'px';
-                            tooltipEl.style.top = (e.pageY + 15) + 'px';
-                        });
-
-                        slot.addEventListener('mouseleave', () => {
-                            tooltipEl.classList.remove('active');
-                        });
-                    } else {
-                        // Tooltip for free slots
-                        slot.addEventListener('mouseenter', () => {
-                            tooltipEl.innerHTML = `<strong>Available Slot</strong>This time block is open for campus bookings.`;
+                            tooltipEl.innerHTML = `<strong>${event.purpose || event.label}</strong>Filer: ${event.filer}<br>Time: ${event.timeStr}`;
                             tooltipEl.classList.add('active');
                         });
                         slot.addEventListener('mousemove', (e) => {
@@ -3991,12 +4111,11 @@
                         slot.addEventListener('mouseleave', () => {
                             tooltipEl.classList.remove('active');
                         });
-                    }
 
-                    cell.appendChild(slot);
-                    grid.appendChild(cell);
+                        grid.appendChild(slot);
+                    });
                 });
-            });
+            }
         }
 
         function focusSchedule(venueName) {

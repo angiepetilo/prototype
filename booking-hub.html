@@ -4,39 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCO Nexus | Booking Hub</title>
+    <title>SCO Nexus | Start Booking</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 
     <style>
-        /* Design System Variables */
         :root {
             --navy: #1A2B6B;
             --accent-blue: #2B5BE6;
             --light-blue: #DBEAFE;
             --gold: #F5A623;
+            --light-gold: #FFEDD5;
             --bg-white: #FFFFFF;
-            --bg-offwhite: #F8FAFF;
-            --muted: #64748B;
-            --border: #E2EAF4;
+            --bg-offwhite: #F9FAFB;
+            --muted: #6B7280;
+            --border: #E5E7EB;
             --font-heading: 'Playfair Display', serif;
             --font-body: 'DM Sans', sans-serif;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
         }
 
-        /* Reset & Base */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
         }
 
         body {
@@ -48,12 +43,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
+        h1, h2, h3, h4 {
             font-family: var(--font-heading);
             color: var(--navy);
             font-weight: 700;
@@ -74,332 +64,187 @@
             padding: 0 2rem;
         }
 
-        /* Animations */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @keyframes pulseDot {
-            0% {
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-            }
-
-            70% {
-                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-            }
-        }
-
-        /* 1. Top Bar */
-        .top-bar {
-            background-color: var(--navy);
-            color: white;
-            font-size: 0.78rem;
-            padding: 0.5rem 1rem;
-            letter-spacing: 0.3px;
-        }
-
-        .top-bar-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .top-bar-left,
-        .top-bar-right {
-            opacity: 0.9;
-        }
-
-        .top-bar-left span {
-            margin-right: 1.5rem;
-        }
-
-        /* 2. Navbar */
+        /* Nav Bar */
         .navbar {
-            background-color: var(--bg-white);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            background-color: rgba(255, 255, 255, 0.98);
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 1.25rem 0;
-            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 0;
         }
 
-        .nav-container {
+        .navbar .container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: relative;
         }
 
-        .logo {
+        .nav-brand {
             display: flex;
             align-items: center;
             gap: 1rem;
-            z-index: 1002;
         }
 
-        .logo-icon {
-            width: 44px;
+        .nav-logo {
             height: 44px;
-            background-color: var(--navy);
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
+            width: 44px;
+            object-fit: contain;
+            background-color: #ffffff;
+            border-radius: 50%;
+            padding: 3px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-title {
-            font-size: 1.35rem;
-            font-weight: 800;
+        .nav-brand-text h1 {
+            font-size: 1.1rem;
+            margin: 0;
+            line-height: 1.2;
             color: var(--navy);
-            line-height: 1.1;
-        }
-
-        .logo-title span {
-            font-family: var(--font-heading);
-            color: var(--accent-blue);
-            font-weight: 700;
-        }
-
-        .logo-subtitle {
-            font-size: 0.7rem;
-            color: var(--muted);
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
+            font-family: var(--font-body);
+            font-weight: 800;
         }
 
         .nav-links {
             display: flex;
-            align-items: center;
             gap: 2rem;
+            align-items: center;
         }
 
         .nav-links a {
+            font-weight: 600;
             font-size: 0.95rem;
-            font-weight: 500;
             color: var(--navy);
-            transition: color 0.3s ease;
+            transition: color 0.2s;
+            position: relative;
+            font-family: var(--font-body);
         }
 
-        .nav-links a:hover {
-            color: var(--accent-blue);
+        .nav-links a:not(.btn-blue)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-blue);
+            transition: width 0.3s ease;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
+        .nav-links a:hover:not(.btn-blue)::after {
+            width: 100%;
         }
 
         .btn-blue {
             background-color: var(--accent-blue);
             color: white !important;
-            padding: 0.7rem 1.5rem;
+            padding: 0.6rem 1.25rem;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.95rem;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
             border: none;
             cursor: pointer;
-            display: inline-block;
-            text-align: center;
         }
 
         .btn-blue:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+            background-color: #1E4ED8;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
         }
 
-        .btn-outline-blue {
-            background-color: transparent;
-            color: var(--accent-blue) !important;
-            padding: 0.7rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border: 2px solid var(--accent-blue);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: inline-block;
-        }
-
-        .btn-outline-blue:hover {
-            background-color: var(--accent-blue);
-            color: white !important;
-        }
-
-        /* Mobile Toggle */
-        .mobile-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            z-index: 1002;
-            padding: 0.5rem;
-        }
-
-        .hamburger {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background-color: var(--navy);
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger::before,
-        .hamburger::after {
-            content: '';
-            position: absolute;
-            width: 24px;
-            height: 2px;
-            background-color: var(--navy);
-            left: 0;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger::before {
-            top: -8px;
-        }
-
-        .hamburger::after {
-            bottom: -8px;
-        }
-
-        .mobile-toggle.active .hamburger {
-            background-color: transparent;
-        }
-
-        .mobile-toggle.active .hamburger::before {
-            top: 0;
-            transform: rotate(45deg);
-        }
-
-        .mobile-toggle.active .hamburger::after {
-            bottom: 0;
-            transform: rotate(-45deg);
-        }
-
-        /* 3. Page Hero */
+        /* Hero Section */
         .hero {
-            background-color: var(--bg-offwhite);
             position: relative;
-            padding: 4rem 0;
-            text-align: center;
-            border-bottom: 1px solid var(--border);
-            background-image: radial-gradient(circle, #E2EAF4 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-
-        .hero-pill {
-            display: inline-block;
-            background-color: var(--light-blue);
-            color: var(--accent-blue);
-            padding: 0.4rem 1.25rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .hero-subtext {
-            color: var(--muted);
-            font-size: clamp(1rem, 2vw, 1.15rem);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* 4. Booking Choice Section */
-        .booking-choice {
-            padding: 5rem 0 3rem;
-            background-color: var(--bg-white);
-        }
-
-        .cards-container {
-            max-width: 900px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-        }
-
-        .choice-card {
-            background-color: var(--bg-white);
-            border: 1.5px solid var(--border);
-            border-radius: 20px;
-            padding: 2.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
+            padding: 5rem 0 8rem;
+            background-color: #1A2B6B;
+            min-height: 85vh;
             display: flex;
             flex-direction: column;
         }
 
-        .choice-card::before {
-            content: '';
+        .hero-bg {
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
-            height: 3.5px;
-            background: linear-gradient(90deg, var(--accent-blue), var(--gold));
-            transform: translateY(-100%);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            opacity: 0.5; /* Makes the blue background show through */
+            mix-blend-mode: overlay;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .hero-content h2 span {
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.5;
+            font-family: var(--font-body);
+        }
+
+        /* Cards Grid */
+        .cards-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
             transition: transform 0.3s ease;
         }
 
-        .choice-card:hover {
-            border-color: var(--accent-blue);
-            box-shadow: 0 15px 35px rgba(11, 32, 69, 0.08);
+        .booking-card:hover {
+            transform: translateY(-5px);
         }
 
-        .choice-card:hover::before {
-            transform: translateY(0);
-        }
-
-        .card-icon-box {
-            width: 52px;
-            height: 52px;
+        .card-icon {
+            width: 56px;
+            height: 56px;
             border-radius: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
             color: white;
             margin-bottom: 1.5rem;
+        }
+
+        .card-icon svg {
+            width: 28px;
+            height: 28px;
         }
 
         .icon-navy {
@@ -407,612 +252,323 @@
         }
 
         .icon-gold {
-            background-color: var(--gold);
+            background-color: #F97316; /* Orange to match screenshot */
         }
 
-        .card-tag {
-            display: inline-block;
+        .card-badge {
             font-size: 0.75rem;
             font-weight: 700;
-            padding: 0.3rem 0.8rem;
+            padding: 0.4rem 1rem;
             border-radius: 50px;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-body);
         }
 
-        .tag-blue {
-            background: var(--light-blue);
+        .badge-blue {
+            background-color: var(--light-blue);
             color: var(--accent-blue);
         }
 
-        .tag-gold {
-            background: rgba(245, 166, 35, 0.15);
-            color: #d97706;
+        .badge-orange {
+            background-color: #FFEDD5;
+            color: #EA580C;
         }
 
-        .choice-card h3 {
-            font-size: 1.6rem;
+        .booking-card h3 {
+            font-size: 1.8rem;
             margin-bottom: 0.75rem;
+            font-weight: 700;
         }
 
-        .choice-card>p {
-            color: var(--muted);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Live Previews */
-        .live-preview {
-            background-color: var(--bg-offwhite);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.25rem;
-            margin-bottom: 2rem;
-            flex-grow: 1;
-        }
-
-        .live-preview-header {
+        .booking-card > p {
             font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            font-family: var(--font-body);
+        }
+
+        /* Status Box */
+        .status-box {
+            background-color: #F9FAFB;
+            border-radius: 12px;
+            padding: 1.5rem;
+            width: 100%;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .status-header {
+            font-size: 0.75rem;
             font-weight: 700;
             color: var(--navy);
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            font-family: var(--font-body);
         }
 
-        .live-dot {
+        .status-dot {
             width: 8px;
             height: 8px;
-            background-color: #22c55e;
+            background-color: #22C55E;
             border-radius: 50%;
-            animation: pulseDot 2s infinite;
         }
 
-        .live-row {
+        .status-icon {
+            color: #EA580C;
+            width: 16px;
+            height: 16px;
+        }
+
+        .status-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .status-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.6rem 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #E5E7EB;
+            padding-bottom: 1rem;
         }
 
-        .live-row:last-of-type {
+        .status-item:last-child {
             border-bottom: none;
+            padding-bottom: 0;
         }
 
-        .live-label {
+        .item-name {
             font-size: 0.85rem;
             font-weight: 600;
-            color: var(--navy);
+            color: #111827;
+            font-family: var(--font-body);
         }
 
-        .live-sub {
-            font-size: 0.75rem;
+        .item-sub {
+            font-size: 0.7rem;
             color: var(--muted);
-            font-weight: 400;
             display: block;
             margin-top: 0.15rem;
         }
 
-        .status-badge {
-            font-size: 0.7rem;
+        .status-label {
+            font-size: 0.65rem;
             font-weight: 700;
-            padding: 0.3rem 0.6rem;
+            padding: 0.25rem 0.75rem;
             border-radius: 50px;
-            transition: opacity 0.3s ease;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-family: var(--font-body);
         }
 
-        .badge-avail {
-            background: rgba(34, 197, 94, 0.15);
-            color: #16a34a;
+        .label-avail {
+            background-color: #BBF7D0;
+            color: #16A34A;
         }
 
-        .badge-booked {
-            background: rgba(239, 68, 68, 0.15);
-            color: #dc2626;
+        .label-booked {
+            background-color: #FECACA;
+            color: #DC2626;
         }
 
-        .qty-badge {
-            background: var(--light-blue);
-            color: #1d4ed8;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.3rem 0.6rem;
-            border-radius: 50px;
-            transition: opacity 0.3s ease;
+        .label-blue {
+            background-color: #DBEAFE;
+            color: #2563EB;
         }
 
-        .refresh-note {
-            font-size: 0.72rem;
-            color: var(--muted);
-            margin-top: 1rem;
+        .status-footer {
             text-align: right;
+            font-size: 0.65rem;
+            color: #9CA3AF;
+            margin-top: 1rem;
             font-style: italic;
         }
 
-        /* Card Buttons */
+        /* Buttons */
         .btn-card {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             width: 100%;
-            text-align: center;
-            padding: 1rem;
-            border-radius: 10px;
+            padding: 0.9rem;
+            border-radius: 8px;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            font-family: var(--font-body);
             transition: all 0.3s ease;
-            text-decoration: none;
             border: none;
             cursor: pointer;
+            text-decoration: none;
         }
 
-        .btn-navy {
-            background-color: var(--navy);
+        .btn-primary-blue {
+            background-color: #3B82F6;
             color: white;
-            box-shadow: 0 4px 10px rgba(11, 32, 69, 0.15);
         }
 
-        .btn-navy:hover {
-            background-color: #081735;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 15px rgba(11, 32, 69, 0.25);
+        .btn-primary-blue:hover {
+            background-color: #2563EB;
         }
 
-        .btn-gold-action {
-            background-color: var(--gold);
-            color: var(--navy);
-            box-shadow: 0 4px 10px rgba(245, 166, 35, 0.2);
+        .btn-primary-orange {
+            background-color: #F5A623;
+            color: white;
         }
 
-        .btn-gold-action:hover {
-            background-color: #e0961b;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 15px rgba(245, 166, 35, 0.3);
+        .btn-primary-orange:hover {
+            background-color: #EA580C;
         }
 
-        /* 5. Info Strip */
-        .info-strip {
-            max-width: 1000px;
-            margin: 1rem auto 4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: stretch;
+        /* Features Strip */
+        .features-strip {
+            background-color: white;
             border-top: 1px solid var(--border);
-            padding-top: 3rem;
+            border-bottom: 1px solid var(--border);
+            padding: 4rem 0;
+            position: relative;
+            z-index: 2;
         }
 
-        .info-block {
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
             display: flex;
             align-items: flex-start;
             gap: 1rem;
-            flex: 1;
             padding: 0 1.5rem;
             border-right: 1px solid var(--border);
         }
 
-        .info-block:last-child {
+        .feature-item:last-child {
             border-right: none;
         }
 
-        .info-icon {
-            color: var(--accent-blue);
+        .feature-icon {
+            color: var(--navy);
             flex-shrink: 0;
         }
 
-        .info-text h4 {
+        .feature-text h4 {
             font-family: var(--font-body);
             font-size: 0.95rem;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.4rem;
+            color: #111827;
+            font-weight: 600;
         }
 
-        .info-text p {
+        .feature-text p {
             font-size: 0.85rem;
             color: var(--muted);
             line-height: 1.5;
+            font-family: var(--font-body);
         }
 
-        /* 6. Need Help Banner */
-        .help-banner-wrapper {
-            padding: 0 2rem 5rem;
-        }
-
-        .help-banner {
-            max-width: 700px;
-            margin: 0 auto;
-            background-color: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            border-radius: 16px;
-            padding: 2rem;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .help-banner .icon {
-            font-size: 2rem;
-        }
-
-        .help-banner p {
-            font-size: 1.05rem;
-            font-weight: 500;
-            color: var(--navy);
-            margin-bottom: 0.5rem;
-        }
-
-        /* 7. Footer */
-        footer {
-            background-color: var(--navy);
-            color: white;
+        /* Footer */
+        .footer {
+            background-color: #1A2B6B;
+            color: rgba(255, 255, 255, 0.85);
             padding: 4rem 0 2rem;
+            font-family: var(--font-body);
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1.5fr;
+            grid-template-columns: 2fr 1.2fr 1.2fr;
             gap: 3rem;
             margin-bottom: 3rem;
         }
 
-        .footer-brand .logo-icon {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .footer-brand .logo-title {
+        .footer-brand h2 {
             color: white;
-        }
-
-        .footer-brand .logo-subtitle {
-            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-family: var(--font-body);
         }
 
         .footer-brand p {
-            margin-top: 1.5rem;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            line-height: 1.7;
             max-width: 320px;
-            font-size: 0.9rem;
         }
 
-        .footer-title {
-            font-family: var(--font-body);
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
+        .footer-links h4 {
             color: white;
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
             font-weight: 700;
+            letter-spacing: 0.3px;
+            font-family: var(--font-body);
         }
 
-        .footer-links li {
-            margin-bottom: 0.75rem;
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.8);
-            transition: color 0.3s ease;
+        .footer-links ul li {
+            margin-bottom: 0.6rem;
+            color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
-        }
-
-        .footer-links a:hover {
-            color: var(--gold);
-        }
-
-        .contact-info li {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.9rem;
-        }
-
-        .contact-info svg {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            color: var(--accent-blue);
-            margin-top: 2px;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.85rem;
-        }
-
-        /* AI Chatbot Widget (Reused) */
-        .chatbot-wrapper {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 9999;
-        }
-
-        .chat-toggle {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background-color: var(--navy);
-            color: white;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 15px rgba(11, 32, 69, 0.3);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .chat-toggle:hover {
-            transform: scale(1.05);
-        }
-
-        .chat-window {
-            position: absolute;
-            bottom: 80px;
-            right: 0;
-            width: 380px;
-            height: 500px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            transform-origin: bottom right;
-            transition: all 0.3s ease;
-            opacity: 0;
-            visibility: hidden;
-            transform: scale(0.9);
-        }
-
-        .chat-window.active {
-            opacity: 1;
-            visibility: visible;
-            transform: scale(1);
-        }
-
-        .chat-header {
-            background: var(--navy);
-            color: white;
-            padding: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .chat-title {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.4rem;
         }
 
-        .chat-logo {
-            width: 32px;
-            height: 32px;
-            background: white;
-            color: var(--navy);
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-
-        .chat-title-text strong {
-            display: block;
-            font-size: 0.95rem;
-            line-height: 1.2;
-        }
-
-        .chat-title-text span {
+        .footer-links ul li::before {
+            content: '\2022';
+            color: rgba(255, 255, 255, 0.4);
             font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.8);
-            display: flex;
-            align-items: center;
         }
 
-        .status-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            margin-right: 4px;
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
         }
 
-        .chat-close {
-            background: none;
-            border: none;
+        .footer-links ul li a:hover {
             color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-            opacity: 0.8;
-            line-height: 1;
         }
 
-        .chat-close:hover {
-            opacity: 1;
-        }
-
-        .chat-messages {
-            flex-grow: 1;
-            padding: 1rem;
-            overflow-y: auto;
-            background: var(--bg-offwhite);
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .message {
-            max-width: 85%;
-            padding: 0.75rem 1rem;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            line-height: 1.4;
-            word-wrap: break-word;
-        }
-
-        .message.bot {
-            background: white;
-            color: var(--navy);
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        }
-
-        .message.user {
-            background: var(--accent-blue);
-            color: white;
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
-        }
-
-        .chat-input-area {
-            padding: 1rem;
-            background: white;
-            border-top: 1px solid var(--border);
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        .chat-input-area input {
-            flex-grow: 1;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            outline: none;
-            font-size: 0.9rem;
-            font-family: inherit;
-        }
-
-        .chat-input-area button {
-            background: var(--accent-blue);
-            color: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        /* Responsive Breakpoints */
-        @media (max-width: 1024px) {
-            .cards-container {
-                gap: 1.5rem;
-            }
-        }
-
+        /* Responsive */
         @media (max-width: 900px) {
-            .top-bar-left span:last-child {
-                display: none;
-            }
-
-            .mobile-toggle {
-                display: block;
-            }
-
-            .nav-menu {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 2rem;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-                clip-path: circle(0% at 100% 0%);
-                transition: all 0.4s ease-in-out;
-            }
-
-            .nav-menu.active {
-                clip-path: circle(150% at 100% 0%);
-            }
-
-            .nav-links,
-            .nav-actions {
-                flex-direction: column;
-                width: 100%;
-                gap: 1.5rem;
-            }
-
-            .nav-actions {
-                padding-top: 1.5rem;
-                border-top: 1px solid var(--border);
-            }
-
-            .btn-blue {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .top-bar-right {
-                display: none;
-            }
-
             .cards-container {
                 grid-template-columns: 1fr;
             }
-
-            .info-strip {
-                flex-direction: column;
-                gap: 2rem;
-                padding: 2rem 1.5rem 0;
-                border: none;
+            
+            .features-grid {
+                grid-template-columns: 1fr;
             }
 
-            .info-block {
-                border: none;
-                padding: 0;
+            .feature-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 1.5rem 0;
             }
 
-            .info-strip {
-                border-top: 1px solid var(--border);
+            .feature-item:last-child {
+                border-bottom: none;
             }
 
             .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 2.5rem;
             }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-
-            .chat-window {
-                width: calc(100vw - 2rem);
-                right: -1rem;
-                bottom: 70px;
-                height: 400px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .hero-title {
-                font-size: 1.75rem;
-            }
-
-            .choice-card {
-                padding: 1.5rem;
+            
+            .nav-links {
+                display: none;
             }
         }
     </style>
@@ -1020,204 +576,187 @@
 
 <body>
 
-    <!-- 1. Top Bar -->
-    <div class="top-bar">
-        <div class="top-bar-content">
-            <div class="top-bar-left">
-                <span>📞 +63 085 9759840</span>
-                <span>✉ vpadmin@urios.edu.ph</span>
-            </div>
-            <div class="top-bar-right">
-                Father Saturnino Urios University — Strategic Community Office
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. Navbar -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
-                </div>
-                <div class="logo-text">
-                    <div class="logo-title">SCO <span>Nexus</span></div>
-                    <div class="logo-subtitle">FSUU · Strategic Community Office</div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <img src="fsuu-logo.png" alt="FSUU Crest" class="nav-logo">
+                <div class="nav-brand-text">
+                    <h1>Reserve and Booking System</h1>
                 </div>
             </a>
-
-            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
-                <span class="hamburger"></span>
-            </button>
-
-            <div class="nav-menu" id="nav-menu">
-                <div class="nav-links">
-                    <a href="explore.html#availability">Availability</a>
-                    <a href="explore.html#track">Track Booking</a>
-                    <a href="explore.html#policies">Policies</a>
-                </div>
-                <div class="nav-actions">
-                    <a href="index.html#login" class="nav-login" style="font-weight: 500;">Staff Login</a>
-                    <a href="#hub" class="btn-blue">Start Booking</a>
-                </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html#policies">Policies</a>
+                <a href="explore.html#availability">Availability</a>
+                <a href="explore.html#track">Track Booking</a>
+                <a href="staff-login.html">Login</a>
+                <a href="booking-hub.html" class="btn-blue">Start Booking</a>
             </div>
         </div>
     </nav>
 
-    <!-- 3. Page Hero -->
-    <section class="hero fade-up" id="hub">
+    <!-- Hero Area -->
+    <section class="hero">
+        <img src="campus-booking-portal.png" alt="Campus Background" class="hero-bg">
+        
         <div class="container">
-            <div class="hero-pill">SCO Nexus · Booking Hub</div>
-            <h1 class="hero-title">What would you like to reserve?</h1>
-            <p class="hero-subtext">Choose a booking type below. All reservations are managed by the Strategic Community
-                Office of FSUU.</p>
+            <div class="hero-content">
+                <h2>What would you like <span>to reserve?</span></h2>
+                <p>Streamlined booking for University facilities and technical equipment. Choose your path to begin the reservation process.</p>
+            </div>
+
+            <div class="cards-container">
+                <!-- Venue Booking Card -->
+                <div class="booking-card">
+                    <div class="card-icon icon-navy">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </div>
+                    <span class="card-badge badge-blue">AVR & Studio Rooms</span>
+                    <h3>Venue Booking</h3>
+                    <p>Reserve AVR rooms and studio spaces at FSUU's Main campus for events, classes, and presentations.</p>
+
+                    <div class="status-box">
+                        <div class="status-header">
+                            <div class="status-dot"></div> Live Availability
+                        </div>
+                        <div class="status-list">
+                            <div class="status-item">
+                                <div>
+                                    <span class="item-name">AVR 1</span>
+                                    <span class="item-sub">Main Campus • 150 pax</span>
+                                </div>
+                                <span class="status-label label-avail" id="avr1-status">AVAILABLE</span>
+                            </div>
+                            <div class="status-item">
+                                <div>
+                                    <span class="item-name">AVR 2</span>
+                                    <span class="item-sub">Main Campus • 150 pax</span>
+                                </div>
+                                <span class="status-label label-avail" id="avr2-status">AVAILABLE</span>
+                            </div>
+                            <div class="status-item">
+                                <div>
+                                    <span class="item-name">HAGGENBURG</span>
+                                    <span class="item-sub">Main Campus • TBD pax</span>
+                                </div>
+                                <span class="status-label label-booked">BOOKED</span>
+                            </div>
+                            <div class="status-item">
+                                <div>
+                                    <span class="item-name">WEBCAST STUDIO</span>
+                                    <span class="item-sub">Main/Morelos Campus • 15 pax</span>
+                                </div>
+                                <span class="status-label label-booked">BOOKED</span>
+                            </div>
+                            <div class="status-item">
+                                <div>
+                                    <span class="item-name">MINI THEATER</span>
+                                    <span class="item-sub">Morelos Campus • 200 pax</span>
+                                </div>
+                                <span class="status-label label-avail">AVAILABLE</span>
+                            </div>
+                        </div>
+                        <div class="status-footer">
+                            Statuses refresh every few seconds
+                        </div>
+                    </div>
+
+                    <a href="avr-booking.html" class="btn-card btn-primary-blue">
+                        Book a Venue &rarr;
+                    </a>
+                </div>
+
+                <!-- Equipment Borrowing Card -->
+                <div class="booking-card">
+                    <div class="card-icon icon-gold">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <span class="card-badge badge-orange">Projector - Mic - Camera - Sound</span>
+                    <h3>Equipment Borrowing</h3>
+                    <p>Borrow multimedia equipment including projectors, microphones, cameras, and sound systems for your academic or organizational needs.</p>
+
+                    <div class="status-box">
+                        <div class="status-header">
+                            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            Equipment Inventory
+                        </div>
+                        <div class="status-list">
+                            <div class="status-item">
+                                <span class="item-name">Projector</span>
+                                <span class="status-label label-blue" id="qty-proj">3 units available</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="item-name">Microphone</span>
+                                <span class="status-label label-blue" id="qty-mic">8 units available</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="item-name">Camera</span>
+                                <span class="status-label label-blue" id="qty-cam">3 units available</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="item-name">Sound System</span>
+                                <span class="status-label label-booked" id="qty-sound">0 units available</span>
+                            </div>
+                        </div>
+                        <div class="status-footer">
+                            Inventory updates dynamically
+                        </div>
+                    </div>
+
+                    <a href="eq-booking.html" class="btn-card btn-primary-orange">
+                        Borrow Equipment &rarr;
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- 4. Booking Choice Section -->
-    <section class="booking-choice">
-        <div class="container cards-container">
-
-            <!-- Card A: Venue Booking -->
-            <div class="choice-card fade-up" style="transition-delay: 0.1s;">
-                <div class="card-icon-box icon-navy">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
-                        <path d="M9 22v-4h6v4"></path>
-                        <path d="M8 6h.01"></path>
-                        <path d="M16 6h.01"></path>
-                        <path d="M12 6h.01"></path>
-                        <path d="M12 10h.01"></path>
-                        <path d="M12 14h.01"></path>
-                        <path d="M16 10h.01"></path>
-                        <path d="M16 14h.01"></path>
-                        <path d="M8 10h.01"></path>
-                        <path d="M8 14h.01"></path>
-                    </svg>
-                </div>
-                <div class="card-tag tag-blue">AVR & Studio Rooms</div>
-                <h3>Venue Booking</h3>
-                <p>Reserve AVR rooms and studio spaces at FSUU's Main and Morelos campuses for events, classes, and
-                    presentations.</p>
-
-                <div class="live-preview">
-                    <div class="live-preview-header">
-                        <div class="live-dot"></div> Live Availability
-                    </div>
-                    <div class="live-row">
-                        <div>
-                            <span class="live-label">AVR 1</span>
-                            <span class="live-sub">Morelos Campus · 80 pax</span>
-                        </div>
-                        <span class="status-badge badge-avail" id="avr1-status">AVAILABLE</span>
-                    </div>
-                    <div class="live-row">
-                        <div>
-                            <span class="live-label">AVR 2</span>
-                            <span class="live-sub">Main Campus · 150 pax</span>
-                        </div>
-                        <span class="status-badge badge-avail" id="avr2-status">AVAILABLE</span>
-                    </div>
-                    <div class="refresh-note">Statuses refresh every few seconds</div>
-                </div>
-
-                <a href="avr-booking.html" class="btn-card btn-navy">Book a Venue &rarr;</a>
-            </div>
-
-            <!-- Card B: Equipment Borrowing -->
-            <div class="choice-card fade-up" style="transition-delay: 0.2s;">
-                <div class="card-icon-box icon-gold">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path
-                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-                        </path>
-                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                    </svg>
-                </div>
-                <div class="card-tag tag-gold">Projector · Mic · Camera · Sound</div>
-                <h3>Equipment Borrowing</h3>
-                <p>Borrow multimedia equipment including projectors, microphones, cameras, and sound systems for your
-                    academic or organizational needs.</p>
-
-                <div class="live-preview">
-                    <div class="live-preview-header">
-                        📦 Equipment Inventory
-                    </div>
-                    <div class="live-row">
-                        <span class="live-label">Projector</span>
-                        <span class="qty-badge" id="qty-proj">3 units available</span>
-                    </div>
-                    <div class="live-row">
-                        <span class="live-label">Microphone</span>
-                        <span class="qty-badge" id="qty-mic">5 units available</span>
-                    </div>
-                    <div class="live-row">
-                        <span class="live-label">Camera</span>
-                        <span class="qty-badge" id="qty-cam">2 units available</span>
-                    </div>
-                    <div class="live-row">
-                        <span class="live-label">Sound System</span>
-                        <span class="qty-badge" id="qty-sound">1 unit available</span>
-                    </div>
-                    <div class="refresh-note">Inventory updates dynamically</div>
-                </div>
-
-                <a href="equipment-booking.html" class="btn-card btn-gold-action">Borrow Equipment &rarr;</a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- 5. Info Strip -->
-    <section class="container fade-up" style="transition-delay: 0.3s;">
-        <div class="info-strip">
-            <div class="info-block">
-                <div class="info-icon">
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                </div>
-                <div class="info-text">
+    <!-- Features Strip -->
+    <section class="features-strip">
+        <div class="features-grid">
+            <div class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <div class="feature-text">
                     <h4>Book 3 Days in Advance</h4>
                     <p>All reservations require at least 3 days notice for processing.</p>
                 </div>
             </div>
-            <div class="info-block">
-                <div class="info-icon">
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                </div>
-                <div class="info-text">
+            <div class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <div class="feature-text">
                     <h4>15–20 Min Grace Period</h4>
                     <p>Late arrivals without excuse will have bookings auto-cancelled.</p>
                 </div>
             </div>
-            <div class="info-block">
-                <div class="info-icon">
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                </div>
-                <div class="info-text">
+            <div class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <div class="feature-text">
                     <h4>Digital Confirmation Slip</h4>
                     <p>Receive your reservation slip instantly upon SCO approval.</p>
                 </div>
@@ -1225,157 +764,36 @@
         </div>
     </section>
 
-    <!-- 6. Need Help Banner -->
-    <section class="help-banner-wrapper fade-up" style="transition-delay: 0.4s;">
-        <div class="help-banner">
-            <div class="icon">💬</div>
-            <p>Not sure which to choose? Our SCO Assistant can help you.</p>
-            <button class="btn-outline-blue" onclick="document.getElementById('chat-toggle').click();">Ask the
-                Assistant</button>
-        </div>
-    </section>
-
-    <!-- 7. Footer -->
-    <footer>
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="logo"
-                        style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
-                        <div class="logo-icon"
-                            style="width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 1.1rem; color: white;">
-                            S
-                        </div>
-                        <div class="logo-text">
-                            <div class="logo-title" style="font-size: 1.25rem;">SCO <span>Nexus</span></div>
-                            <div class="logo-subtitle">FSUU · Strategic Community Office</div>
-                        </div>
-                    </a>
-                    <p>The official Venue and Equipment Reservation System of Father Saturnino Urios University, Butuan
-                        City.</p>
+                    <h2>SCO Reservation and Booking</h2>
+                    <p>The official venue and equipment reservation platform for the Father Saturnino Urios University community.</p>
                 </div>
-                <div>
-                    <h4 class="footer-title">Quick Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="explore.html#availability">Availability</a></li>
-                        <li><a href="explore.html#policies">Policies</a></li>
-                        <li><a href="explore.html#track">Track Booking</a></li>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="explore.html" onclick="switchTab('availability')">Live Availability</a></li>
+                        <li><a href="explore.html" onclick="switchTab('policies')">Guidelines &amp; Policies</a></li>
+                        <li><a href="explore.html" onclick="switchTab('track')">Track Booking Status</a></li>
                         <li><a href="staff-login.html">Staff Login</a></li>
                     </ul>
                 </div>
-                <div>
-                    <h4 class="footer-title">Contact Us</h4>
-                    <ul class="contact-info">
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                            </svg>
-                            +63 085 9759840
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                <polyline points="22,6 12,13 2,6" />
-                            </svg>
-                            vpadmin@urios.edu.ph
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                <circle cx="12" cy="10" r="3" />
-                            </svg>
-                            <div>
-                                Main Campus: San Francisco Street<br>
-                                Morelos Campus: Brgy. Libertad<br>
-                                Butuan City, Philippines
-                            </div>
-                        </li>
+                <div class="footer-links">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><a href="#">Strategic Community Office</a></li>
+                        <li><a href="tel:+63950555636">+63 950 5555636</a></li>
+                        <li><a href="mailto:admin@urios.edu.ph">admin@urios.edu.ph</a></li>
                     </ul>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 SCO Nexus · Father Saturnino Urios University · All rights reserved.</p>
-                <p>Strategic Community Office, Butuan City</p>
             </div>
         </div>
     </footer>
 
-    <!-- AI Chatbot Widget -->
-    <div class="chatbot-wrapper">
-        <button id="chat-toggle" class="chat-toggle" aria-label="Open chat">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
-                </path>
-            </svg>
-        </button>
-        <div id="chat-window" class="chat-window">
-            <div class="chat-header">
-                <div class="chat-title">
-                    <div class="chat-logo">S</div>
-                    <div class="chat-title-text">
-                        <strong>SCO Assistant</strong>
-                        <span><span class="status-dot"></span> Online</span>
-                    </div>
-                </div>
-                <button id="chat-close" class="chat-close">&times;</button>
-            </div>
-            <div id="chat-messages" class="chat-messages">
-                <div class="message bot">
-                    Hi! 👋 I'm the SCO Nexus Assistant. I can help you choose between Venue Booking and Equipment
-                    Borrowing, or answer any policy questions.
-                </div>
-            </div>
-            <div class="chat-input-area">
-                <input type="text" id="chat-input" placeholder="Type your message..." />
-                <button id="chat-send" aria-label="Send message">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        // Intersection Observer for scroll animations
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.fade-up').forEach(element => {
-            observer.observe(element);
-        });
-
-        // Navbar blur and shadow on scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 10) {
-                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
-            } else {
-                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
-            }
-        });
-
-        // Mobile Menu Toggle
-        const mobileToggle = document.getElementById('mobile-toggle');
-        const navMenu = document.getElementById('nav-menu');
-
-        mobileToggle.addEventListener('click', () => {
-            mobileToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
         // Live Simulation: AVR Statuses
         const avrStatuses = [
             document.getElementById('avr1-status'),
@@ -1388,10 +806,10 @@
                 setTimeout(() => {
                     const isAvailable = Math.random() > 0.3; // 70% chance available
                     if (isAvailable) {
-                        el.className = 'status-badge badge-avail';
+                        el.className = 'status-label label-avail';
                         el.textContent = 'AVAILABLE';
                     } else {
-                        el.className = 'status-badge badge-booked';
+                        el.className = 'status-label label-booked';
                         el.textContent = 'BOOKED';
                     }
                     el.style.opacity = '1'; // fade in
@@ -1403,8 +821,7 @@
         const eqItems = [
             { el: document.getElementById('qty-proj'), base: 3 },
             { el: document.getElementById('qty-mic'), base: 5 },
-            { el: document.getElementById('qty-cam'), base: 2 },
-            { el: document.getElementById('qty-sound'), base: 1 }
+            { el: document.getElementById('qty-cam'), base: 2 }
         ];
 
         setInterval(() => {
@@ -1419,16 +836,6 @@
                 }, 300);
             });
         }, 10000);
-
-        // Simple Chatbot Toggle (Full API Logic can be copied from avr-booking if needed)
-        const chatToggle = document.getElementById('chat-toggle');
-        const chatWindow = document.getElementById('chat-window');
-        const chatClose = document.getElementById('chat-close');
-
-        chatToggle.addEventListener('click', () => chatWindow.classList.toggle('active'));
-        chatClose.addEventListener('click', () => chatWindow.classList.remove('active'));
-
     </script>
 </body>
-
 </html>
